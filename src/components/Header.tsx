@@ -15,17 +15,7 @@ const topNavLinks = [
   { name: 'Blog', href: '/inspirations/blog' },
 ];
 
-const mobileNavLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Vendors', href: '/vendors' },
-    { name: 'Store', href: '/store' },
-    { name: 'Inspirations', href: '/inspirations' },
-    { name: 'Profile', href: '/profile' },
-];
-
-
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-20 bg-white shadow-sm">
@@ -87,41 +77,13 @@ export function Header() {
             </Link>
           </div>
           <div className="flex items-center">
-             <div className="flex items-center space-x-2 mr-2">
+             <div className="flex items-center space-x-2">
                 <Search className="text-gray-600 cursor-pointer" />
                 <ShoppingBag className="text-gray-600" />
             </div>
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
           </div>
         </div>
       </div>
-
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {mobileNavLinks.map((link) => (
-              <Link key={link.name} href={link.href} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
-                  {link.name}
-              </Link>
-            ))}
-          </div>
-          <div className="pt-4 pb-3 border-t border-gray-200">
-            <div className="flex items-center px-5">
-                <div className="relative">
-                    <Bell className="text-gray-600 cursor-pointer" />
-                    <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
-                </div>
-                 <div className="relative ml-4">
-                    <MessageCircle className="text-gray-600 cursor-pointer" />
-                    <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
-                </div>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
