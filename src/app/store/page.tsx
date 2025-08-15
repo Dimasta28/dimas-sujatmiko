@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/Header';
 
 const categories = [
-    { name: 'All Inclusive Package', icon: <Heart className="w-6 h-6" />, link: '/store/all-inclusive' },
+    { name: 'All Inclusive', icon: <Heart className="w-6 h-6" />, link: '/store/all-inclusive' },
     { name: 'Venue Deals', icon: <Building className="w-6 h-6" />, link: '#' },
     { name: 'Deals', icon: <Percent className="w-6 h-6" />, link: '#' },
     { name: 'All Products', icon: <Package className="w-6 h-6" />, link: '#' },
@@ -101,7 +101,7 @@ export default function StorePage() {
                 }}
             >
               <CarouselContent className="-ml-2 md:-ml-4">
-                  <CarouselItem className="pl-2 md:pl-4">
+                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -122,7 +122,7 @@ export default function StorePage() {
                       </Card>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-2 md:pl-4">
+                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -144,7 +144,7 @@ export default function StorePage() {
                       </Card>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-2 md:pl-4">
+                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -170,15 +170,17 @@ export default function StorePage() {
               <CarouselNext className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
             </Carousel>
             
-            <div className="px-4 grid grid-cols-4 gap-2 text-center md:flex md:justify-around md:gap-4">
-                {categories.map((category, index) => (
-                    <Link href={category.link} key={index} className="flex flex-col items-center space-y-2">
-                          <div className="bg-primary/10 text-primary rounded-full p-4 md:p-3 w-14 h-14 md:w-16 md:h-16 flex items-center justify-center">
-                            {category.icon}
-                          </div>
-                          <span className="text-xs text-center">{category.name}</span>
-                    </Link>
-                ))}
+             <div className="px-4 md:px-8">
+                <div className="grid grid-cols-4 gap-2 text-center md:flex md:justify-start md:gap-4">
+                    {categories.map((category, index) => (
+                        <Link href={category.link} key={index} className="flex flex-col items-center space-y-2 md:flex-row md:space-y-0 md:space-x-2 md:bg-primary/10 md:text-primary md:px-3 md:py-2 md:rounded-lg">
+                              <div className="bg-primary/10 text-primary rounded-full p-4 w-14 h-14 flex items-center justify-center md:bg-transparent md:p-0 md:w-auto md:h-auto">
+                                {category.icon}
+                              </div>
+                              <span className="text-xs text-center md:text-sm">{category.name}</span>
+                        </Link>
+                    ))}
+                </div>
             </div>
             
             <div className="space-y-4">
