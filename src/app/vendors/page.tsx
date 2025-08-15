@@ -10,7 +10,7 @@ import React, { useState } from "react";
 import { Header } from "@/components/Header";
 
 const categories = [
-    { name: "Bridestory Exclusive Offer", image: "https://placehold.co/300x200.png", hint: "exclusive offer", icon: <span className="font-bold text-lg text-white">b</span> },
+    { name: "Bride Exclusive Offer", image: "https://placehold.co/300x200.png", hint: "exclusive offer", icon: <span className="font-bold text-lg text-white">b</span> },
     { name: "Wedding Accessories", image: "https://placehold.co/300x200.png", hint: "wedding accessories", icon: <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5"/><path d="M18.3 12a.3.3 0 0 1-.3-.3V7a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v4.7a.3.3 0 0 1-.3.3.3.3 0 0 1-.3-.3V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4.7a.3.3 0 0 1-.3.3Z"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m12 12 1 3 2-2.5-2-2.5-2 2.5 2 2.5Z"/></svg> },
     { name: "Favor & Gifts", image: "https://placehold.co/300x200.png", hint: "wedding favor", icon: <Gift size={48} className="text-white" /> },
     { name: "Dress & Attire", image: "https://placehold.co/300x200.png", hint: "wedding dress", icon: <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg> },

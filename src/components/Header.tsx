@@ -23,7 +23,7 @@ export function Header() {
         <div className="flex justify-between items-center h-16 border-b">
           <div className="flex items-center space-x-8">
             <Link href="/" className="text-2xl font-bold text-foreground lowercase">
-              bridestory
+              Bride
             </Link>
           </div>
           <div className="flex-1 max-w-lg">
@@ -58,7 +58,7 @@ export function Header() {
                     Hilda
                 </Link>
                  <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-                    Unduh Bridestory App
+                    Unduh Bride App
                 </Link>
                  <Link href="#" className="text-sm text-muted-foreground hover:text-primary flex items-center">
                     Promo <span className="ml-1 bg-red-500 text-white text-xs px-2 py-0.5 rounded-md">Baru</span>

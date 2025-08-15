@@ -67,7 +67,7 @@ const packages = [
 const filterOptions = ['All', 'Wedding Package', 'Engagement Package', 'Honeymoon', 'Photoshoot'];
 
 const categories = [
-    { name: 'Bridestory Exclusive Offer', icon: <span className="font-bold text-lg">b</span> },
+    { name: 'Bride Exclusive Offer', icon: <span className="font-bold text-lg">b</span> },
     { name: 'Wedding Accessories', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5"/><path d="M18.3 12a.3.3 0 0 1-.3-.3V7a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v4.7a.3.3 0 0 1-.3.3.3.3 0 0 1-.3-.3V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4.7a.3.3 0 0 1-.3.3Z"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m12 12 1 3 2-2.5-2-2.5-2 2.5 2 2.5Z"/></svg> },
     { name: 'Favor & Gifts', icon: <Gift size={24} /> },
     { name: 'Dress & Attire', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg> },
@@ -164,7 +164,7 @@ export default function AllInclusivePackagePage() {
                                     data-ai-hint="wedding deals promotion"
                                   />
                                    <div className="absolute inset-0 bg-black bg-opacity-10 flex flex-col items-start justify-center p-6">
-                                     <h2 className="text-foreground font-bold text-2xl md:text-3xl">bridestory<span className="text-yellow-500">deals</span></h2>
+                                     <h2 className="text-foreground font-bold text-2xl md:text-3xl">Bride<span className="text-yellow-500">deals</span></h2>
                                      <p className="text-gray-700 text-md md:text-lg mt-1">Produk & Jasa Pernikahan Serba Untung!</p>
                                      <Button className="mt-4 bg-yellow-400 text-black hover:bg-yellow-500 rounded-full text-xs md:text-sm">Cari Deals Sekarang!</Button>
                                   </div>
@@ -186,7 +186,7 @@ export default function AllInclusivePackagePage() {
                                   />
                                    <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-white p-6 text-center">
                                       <p className="text-xs tracking-widest">The Leading Wedding Exhibition in Indonesia</p>
-                                      <h2 className="font-bold text-3xl md:text-5xl mt-2">bridestory<span className="font-light">market</span></h2>
+                                      <h2 className="font-bold text-3xl md:text-5xl mt-2">Bride<span className="font-light">market</span></h2>
                                       <p className="text-lg md:text-2xl mt-4">4 – 7 SEPT 2025</p>
                                       <p className="text-sm md:text-lg">Hall 3 - 3A, ICE BSD</p>
                                    </div>
@@ -208,8 +208,8 @@ export default function AllInclusivePackagePage() {
                                   />
                                     <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-end justify-center text-right p-6 text-white">
                                         <h2 className="font-bold text-2xl md:text-3xl">hilda</h2>
-                                        <p className="text-sm md:text-md">by Bridestory</p>
-                                        <p className="text-lg md:text-2xl mt-4 max-w-xs">Wujudkan Perayaan Pernikahan Impianmu bersama Hilda by Bridestory</p>
+                                        <p className="text-sm md:text-md">by Bride</p>
+                                        <p className="text-lg md:text-2xl mt-4 max-w-xs">Wujudkan Perayaan Pernikahan Impianmu bersama Hilda by Bride</p>
                                     </div>
                                 </CardContent>
                               </Card>
@@ -256,10 +256,8 @@ export default function AllInclusivePackagePage() {
                                 </Button>
                             </SheetTrigger>
                             <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh] md:w-1/2 md:mx-auto md:h-auto">
-                                <SheetHeader className="text-left relative py-4">
-                                   <div className="flex justify-center items-center relative">
-                                    <h3 className="text-lg font-semibold">Filters</h3>
-                                   </div>
+                                <SheetHeader className="text-center py-4 relative">
+                                  <SheetTitle>Filters</SheetTitle>
                                 </SheetHeader>
                                 <div className="flex-grow space-y-4 px-4">
                                     <div className="flex justify-between items-center cursor-pointer">
