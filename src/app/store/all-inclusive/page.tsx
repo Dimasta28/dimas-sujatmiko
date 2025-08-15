@@ -9,7 +9,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,12 +21,12 @@ const featuredContent = [
 ];
 
 const packages = [
-    { 
-        name: 'Bunga Rampai Menteng All in Package', 
+    {
+        name: 'Bunga Rampai Menteng All in Package',
         vendor: 'by ELOIS Wedding&EventPlanner-PartyDesign - Wedding Package',
-        originalPrice: 'IDR 74,900,000', 
-        discountedPrice: 'IDR 71,155,000', 
-        image: 'https://placehold.co/400x400.png', 
+        originalPrice: 'IDR 74,900,000',
+        discountedPrice: 'IDR 71,155,000',
+        image: 'https://placehold.co/400x400.png',
         hint: 'modern restaurant wedding',
         save: '3.7jt',
         location: 'Jakarta, ID',
@@ -35,12 +34,12 @@ const packages = [
         bestPrice: true,
         type: 'Wedding Package',
     },
-    { 
-        name: 'Barn Event Hire Surabaya All in Package', 
+    {
+        name: 'Barn Event Hire Surabaya All in Package',
         vendor: 'by ELOIS Wedding&EventPlanner-PartyDesign - Wedding Package',
-        originalPrice: '', 
-        discountedPrice: '', 
-        image: 'https://placehold.co/400x400.png', 
+        originalPrice: '',
+        discountedPrice: '',
+        image: 'https://placehold.co/400x400.png',
         hint: 'rustic outdoor wedding',
         save: '6.2jt',
         location: 'Surabaya, ID',
@@ -48,12 +47,12 @@ const packages = [
         bestPrice: true,
         type: 'Wedding Package',
     },
-    { 
-        name: 'Romantic Engagement at The Beach', 
+    {
+        name: 'Romantic Engagement at The Beach',
         vendor: 'by Bali Event Planners - Engagement Package',
-        originalPrice: 'IDR 25,000,000', 
-        discountedPrice: 'IDR 22,500,000', 
-        image: 'https://placehold.co/400x400.png', 
+        originalPrice: 'IDR 25,000,000',
+        discountedPrice: 'IDR 22,500,000',
+        image: 'https://placehold.co/400x400.png',
         hint: 'beach engagement',
         save: '2.5jt',
         location: 'Bali, ID',
@@ -109,8 +108,8 @@ export default function AllInclusivePackagePage() {
                     <Link href="/store">
                       <ArrowLeft className="cursor-pointer" />
                     </Link>
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
+                    <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
+                        <SheetTrigger asChild>
                             <Button variant="ghost" className="p-0 h-auto">
                                 <div className="flex flex-col items-start">
                                     <span className="text-xs text-gray-500">Category</span>
@@ -120,14 +119,23 @@ export default function AllInclusivePackagePage() {
                                     </div>
                                 </div>
                             </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent onSelect={(e) => e.preventDefault()}>
-                            <DropdownMenuItem onSelect={() => setSelectedCategory('All Inclusive Package')}>All Inclusive Package</DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => setSelectedCategory('Venue')}>Venue</DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => setSelectedCategory('Catering')}>Catering</DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => setSelectedCategory('Decor')}>Decor</DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                        </SheetTrigger>
+                        <SheetContent side="bottom" className="rounded-t-2xl h-[90vh]">
+                            <SheetHeader className="text-left">
+                                <SheetTitle className="text-center">Select Category</SheetTitle>
+                            </SheetHeader>
+                            <div className="grid grid-cols-4 gap-4 py-4 text-center">
+                                {categories.map((category) => (
+                                    <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setSheetOpen(false); }}>
+                                        <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
+                                            {category.icon}
+                                        </div>
+                                        <span className="text-xs mt-2">{category.name}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </SheetContent>
+                    </Sheet>
                 </div>
                 <Search className="text-gray-600 cursor-pointer" onClick={() => console.log('Search clicked')} />
             </header>
@@ -189,28 +197,6 @@ export default function AllInclusivePackagePage() {
                 </div>
 
                 <div className="px-3 flex space-x-2">
-                    <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
-                        <SheetTrigger asChild>
-                            <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8">
-                                <Filter size={16} className="mr-1" /> Filter
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent side="bottom" className="rounded-t-2xl h-[90vh]">
-                            <SheetHeader className="text-left">
-                                <SheetTitle className="text-center">Select Category</SheetTitle>
-                            </SheetHeader>
-                            <div className="grid grid-cols-4 gap-4 py-4 text-center">
-                                {categories.map((category) => (
-                                    <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { console.log(category.name); setSheetOpen(false); }}>
-                                        <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
-                                            {category.icon}
-                                        </div>
-                                        <span className="text-xs mt-2">{category.name}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </SheetContent>
-                    </Sheet>
                     <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Sort clicked')}>
                         <ArrowUpDown size={16} className="mr-1" /> Recommendation
                     </Button>
