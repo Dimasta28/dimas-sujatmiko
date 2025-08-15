@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, Search, ShoppingBag, Bell, MessageCircle } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Search, ShoppingBag, Bell, MessageCircle, List, Percent, Package, MapPin, Building } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import {
@@ -10,21 +10,45 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import React, { useState } from 'react';
+import { Button } from '@/components/ui/button';
 
-const featuredProducts = [
-    { name: 'Elegant Wedding Gown', price: 'IDR 25,000,000', image: 'https://placehold.co/600x300.png', hint: 'wedding gown' },
-    { name: 'Classic Tuxedo', price: 'IDR 8,000,000', image: 'https://placehold.co/600x300.png', hint: 'tuxedo' },
-    { name: 'Diamond Wedding Ring', price: 'IDR 50,000,000', image: 'https://placehold.co/600x300.png', hint: 'wedding ring' },
+const featuredContent = [
+    { title: 'Trend, Inspirasi, & Tips Pernikahan', subtitle: 'Hanya di The Bridestory Blog', image: 'https://placehold.co/600x300.png', hint: 'wedding inspiration' },
+    { title: 'Belanja Produk Pernikahan', subtitle: 'Diskon hingga Jutaan Rupiah', image: 'https://placehold.co/600x300.png', hint: 'wedding shopping' },
 ];
 
-const products = [
-    { name: 'Elegant Wedding Gown', price: 'IDR 25,000,000', image: 'https://placehold.co/400x600.png', hint: 'wedding gown' },
-    { name: 'Classic Tuxedo', price: 'IDR 8,000,000', image: 'https://placehold.co/400x600.png', hint: 'tuxedo' },
-    { name: 'Diamond Wedding Ring', price: 'IDR 50,000,000', image: 'https://placehold.co/400x600.png', hint: 'wedding ring' },
-    { name: 'Floral Bridesmaid Dress', price: 'IDR 2,000,000', image: 'https://placehold.co/400x600.png', hint: 'bridesmaid dress' },
-    { name: 'Wedding Souvenirs', price: 'IDR 50,000', image: 'https://placehold.co/400x600.png', hint: 'wedding souvenir' },
-    { name: 'Invitation Cards', price: 'IDR 25,000', image: 'https://placehold.co/400x600.png', hint: 'invitation card' },
+const categories = [
+    { name: 'All Inclusive Package', icon: <Heart className="w-6 h-6" /> },
+    { name: 'Venue Deals', icon: <Building className="w-6 h-6" /> },
+    { name: 'Deals', icon: <Percent className="w-6 h-6" /> },
+    { name: 'All Products', icon: <Package className="w-6 h-6" /> },
 ]
+
+const allInclusivePackages = [
+    { 
+        name: 'All In Premium Package', 
+        vendor: 'by FIOR - Wedding Package',
+        originalPrice: 'IDR 350,000,000', 
+        discountedPrice: 'IDR 332,500,000', 
+        image: 'https://placehold.co/400x400.png', 
+        hint: 'premium wedding package',
+        save: '17.5jt',
+        location: 'Jakarta, ID',
+        tags: ['Include WO', 'Decoration', '+5']
+    },
+    { 
+        name: 'Java Paragon Hotel', 
+        vendor: 'by ELOIS Wedding&E',
+        originalPrice: 'IDR 151,350,000', 
+        discountedPrice: 'IDR 143,782,500', 
+        image: 'https://placehold.co/400x400.png', 
+        hint: 'hotel wedding package',
+        save: '7.6jt',
+        location: 'Surabaya, ID',
+        tags: ['200 pax', 'All in Pa']
+    },
+]
+
 
 export default function StorePage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -55,25 +79,25 @@ export default function StorePage() {
             </div>
         </header>
 
-        <main className="p-4 space-y-6">
-            <Carousel className="w-full mb-6 -mx-0.5">
+        <main className="space-y-6">
+            <Carousel className="w-full">
                 <CarouselContent>
-                    {featuredProducts.map((product, index) => (
+                    {featuredContent.map((content, index) => (
                         <CarouselItem key={index}>
-                            <div className="p-0.5">
-                                <Card>
-                                    <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
+                            <div className="p-2">
+                                <Card className="overflow-hidden rounded-lg">
+                                    <CardContent className="relative flex aspect-video items-center justify-center p-0">
                                         <Image
-                                          src={product.image}
-                                          alt={product.name}
+                                          src={content.image}
+                                          alt={content.title}
                                           width={600}
                                           height={300}
                                           className="w-full h-full object-cover"
-                                          data-ai-hint={product.hint}
+                                          data-ai-hint={content.hint}
                                         />
-                                        <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-3">
-                                            <h3 className="text-white font-bold text-lg">{product.name}</h3>
-                                            <p className="text-white">{product.price}</p>
+                                        <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-start justify-end p-4">
+                                            <p className="text-white text-sm">{content.subtitle}</p>
+                                            <h3 className="text-white font-bold text-xl">{content.title}</h3>
                                         </div>
                                     </CardContent>
                                 </Card>
@@ -83,16 +107,60 @@ export default function StorePage() {
                 </CarouselContent>
             </Carousel>
             
-            <div className="grid grid-cols-2 gap-4">
-                {products.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase())).map((product, index) => (
-                    <Card key={index} className="rounded-lg overflow-hidden">
-                        <Image src={product.image} alt={product.name} width={400} height={400} className="w-full object-cover aspect-square" data-ai-hint={product.hint} />
-                        <CardContent className="p-2">
-                            <h3 className="text-sm font-semibold truncate">{product.name}</h3>
-                            <p className="text-sm font-bold">{product.price}</p>
-                        </CardContent>
-                    </Card>
+            <div className="px-4">
+                <Button variant="outline" className="w-full justify-center text-gray-700">
+                    <List className="mr-2" /> My Order
+                </Button>
+            </div>
+
+            <div className="px-4 grid grid-cols-4 gap-2 text-center">
+                {categories.map((category, index) => (
+                    <div key={index} className="flex flex-col items-center">
+                        <div className="bg-pink-100 text-pink-500 rounded-lg p-3 aspect-square flex items-center justify-center w-full">
+                           {category.icon}
+                        </div>
+                        <span className="text-xs mt-1">{category.name}</span>
+                    </div>
                 ))}
+            </div>
+            
+            <div className="space-y-4">
+                <div className="flex justify-between items-center px-4">
+                    <h2 className="font-bold text-lg">All Inclusive Package</h2>
+                    <Button variant="link" className="text-pink-500">View All</Button>
+                </div>
+                <Carousel
+                    opts={{
+                        align: "start",
+                        loop: false,
+                    }}
+                    className="w-full"
+                >
+                    <CarouselContent className="-ml-2">
+                        {allInclusivePackages.map((pkg, index) => (
+                             <CarouselItem key={index} className="pl-4 basis-3/4">
+                                <Card className="rounded-lg overflow-hidden relative">
+                                    <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
+                                    <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-square" data-ai-hint={pkg.hint} />
+                                    <CardContent className="p-3 space-y-1">
+                                        <div className="flex items-center text-xs text-gray-500">
+                                            <MapPin size={12} className="mr-1" /> {pkg.location}
+                                        </div>
+                                        <h3 className="text-sm font-bold truncate">{pkg.name}</h3>
+                                        <p className="text-xs text-gray-500">{pkg.vendor}</p>
+                                        <p className="text-xs text-gray-400 line-through">{pkg.originalPrice}</p>
+                                        <p className="text-sm font-bold text-red-600">{pkg.discountedPrice}</p>
+                                        <div className="flex items-center space-x-2 pt-1">
+                                            {pkg.tags.map((tag, i) => (
+                                                <span key={i} className="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded">{tag}</span>
+                                            ))}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                </Carousel>
             </div>
         </main>
 
