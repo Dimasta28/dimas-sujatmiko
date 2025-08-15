@@ -2,75 +2,24 @@
 'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Search, SlidersHorizontal, MapPin, ShoppingBag, Bell, MessageCircle } from "lucide-react";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { Search, ShoppingBag, Bell, MessageCircle, ChevronRight, Flower2, Utensils } from "lucide-react";
 import Image from "next/image";
 import Link from 'next/link';
 import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
-import React, { useState } from "react";
+import React from "react";
 
-
-const vendors = [
-  {
-    name: "The Ritz-Carlton",
-    category: "Venue",
-    location: "Jakarta",
-    price: "IDR 500,000,000",
-    image: "https://placehold.co/600x400.png",
-    hint: "luxury hotel"
-  },
-  {
-    name: "Hotel Mulia Senayan",
-    category: "Venue",
-    location: "Jakarta",
-    price: "IDR 600,000,000",
-    image: "https://placehold.co/600x400.png",
-    hint: "modern ballroom"
-  },
-    {
-    name: "Axioo Photography",
-    category: "Photography",
-    location: "Jakarta",
-    price: "IDR 50,000,000",
-    image: "https://placehold.co/600x400.png",
-    hint: "wedding photography"
-  },
-  {
-    name: "Caterindo",
-    category: "Catering",
-    location: "Jakarta",
-    price: "IDR 150,000/pax",
-    image: "https://placehold.co/600x400.png",
-    hint: "wedding food"
-  },
-  {
-    name: "Al's Catering",
-    category: "Catering",
-    location: "Jakarta",
-    price: "IDR 250,000/pax",
-    image: "https://placehold.co/600x400.png",
-    hint: "gourmet catering"
-  },
-  {
-    name: "Glamour Decor",
-    category: "Decoration",
-    location: "Jakarta",
-    price: "IDR 100,000,000",
-    image: "https://placehold.co/600x400.png",
-    hint: "wedding decoration"
-  },
+const categories = [
+    { name: "All Vendors", image: "https://placehold.co/300x200.png", hint: "wedding guests" },
+    { name: "Boutonnieres & Corsages", image: "https://placehold.co/300x200.png", hint: "corsage flower", icon: <Flower2 size={48} className="text-white" /> },
+    { name: "Bridal", image: "https://placehold.co/300x200.png", hint: "bride portrait", icon: <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-dress"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg> },
+    { name: "Catering", image: "https://placehold.co/300x200.png", hint: "wedding catering", icon: <Utensils size={48} className="text-white" /> },
+    { name: "Venue", image: "https://placehold.co/300x200.png", hint: "wedding venue" },
+    { name: "Photography", image: "https://placehold.co/300x200.png", hint: "wedding photography" },
 ];
 
-const categories = [...new Set(vendors.map(vendor => vendor.category))];
-
 export default function VendorsPage() {
-
-  const vendorsByCategory = categories.reduce((acc, category) => {
-    acc[category] = vendors.filter(vendor => vendor.category === category);
-    return acc;
-  }, {} as Record<string, typeof vendors>);
-
-
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
       <header className="flex justify-between items-center p-2">
@@ -92,27 +41,48 @@ export default function VendorsPage() {
         </header>
 
       <main className="p-4 space-y-6">
-        {categories.map(category => (
-          <div key={category}>
-            <h2 className="text-lg font-bold mb-4">{category}</h2>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-6">
-              {vendorsByCategory[category].map((vendor, index) => (
-                  <Card key={index} className="overflow-hidden">
-                      <Image src={vendor.image} alt={vendor.name} width={300} height={200} className="w-full object-cover" data-ai-hint={vendor.hint}/>
-                      <CardContent className="p-2">
-                          <p className="text-xs text-pink-500">{vendor.category}</p>
-                          <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
-                          <div className="flex items-center text-xs text-gray-500 mt-1">
-                              <MapPin size={12} className="mr-1"/>
-                              <span>{vendor.location}</span>
-                          </div>
-                          <p className="text-sm font-semibold mt-1">{vendor.price}</p>
-                      </CardContent>
-                  </Card>
-              ))}
-            </div>
+        <div>
+          <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
+          <div className="space-y-3">
+            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full">
+              All Categories <ChevronRight size={20} />
+            </Button>
+            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full">
+              Indonesia <ChevronRight size={20} />
+            </Button>
+            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full">
+              All Budgets <ChevronRight size={20} />
+            </Button>
+            
+            <RadioGroup defaultValue="none" className="space-y-3">
+              <div className="flex items-center justify-between w-full p-3 border rounded-full">
+                <Label htmlFor="bridestory-pay" className="font-normal text-gray-600">Show Bridestory Pay vendors only</Label>
+                <RadioGroupItem value="bridestory-pay" id="bridestory-pay" />
+              </div>
+              <div className="flex items-center justify-between w-full p-3 border rounded-full">
+                <Label htmlFor="deals-only" className="font-normal text-gray-600">Only show vendors with Deals</Label>
+                <RadioGroupItem value="deals-only" id="deals-only" />
+              </div>
+            </RadioGroup>
+
+            <Button className="w-full bg-primary text-primary-foreground rounded-full h-12">Search Vendors</Button>
           </div>
-        ))}
+        </div>
+
+        <div>
+          <h2 className="text-lg font-bold mb-4">Browse Categories</h2>
+          <div className="grid grid-cols-2 gap-4">
+            {categories.map((category, index) => (
+              <Card key={index} className="overflow-hidden rounded-lg relative aspect-square">
+                <Image src={category.image} alt={category.name} width={300} height={300} className="w-full h-full object-cover" data-ai-hint={category.hint}/>
+                <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center p-2 text-center">
+                  {category.icon}
+                  <h3 className="text-white font-semibold mt-2">{category.name}</h3>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
         
       </main>
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
