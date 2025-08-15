@@ -31,11 +31,11 @@ export default function Home() {
         </div>
       </header>
       
-      <main className="p-0.5">
-        <Carousel className="w-full">
+      <main className="p-4 space-y-6">
+        <Carousel className="w-full -mx-4">
           <CarouselContent>
             <CarouselItem>
-              <div className="p-0.5">
+              <div className="px-4">
                 <Card>
                   <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
                     <Image
@@ -53,7 +53,7 @@ export default function Home() {
               </div>
             </CarouselItem>
             <CarouselItem>
-              <div className="p-0.5">
+              <div className="px-4">
                 <Card>
                   <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
                     <Image
@@ -71,7 +71,7 @@ export default function Home() {
               </div>
             </CarouselItem>
             <CarouselItem>
-              <div className="p-0.5">
+              <div className="px-4">
                 <Card>
                   <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
                     <Image
@@ -91,7 +91,7 @@ export default function Home() {
           </CarouselContent>
         </Carousel>
         
-        <div className="px-2 py-4">
+        <div>
           <div className="grid grid-cols-4 gap-2 text-center">
             <div className="flex flex-col items-center">
               <div className="bg-pink-100 rounded-full p-3">
@@ -120,7 +120,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="px-2 py-4">
+        <div>
           <div className="flex justify-between items-center mb-2">
               <h2 className="font-bold">Find Vendors</h2>
               <Button variant="link" className="text-pink-500">See all</Button>
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="px-2 py-4">
+        <div>
           <h2 className="font-bold mb-2">Venue Recommendations</h2>
           <div className="space-y-2">
               {[
