@@ -7,12 +7,13 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight, Switch } from "lucide-react";
+import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 
 const featuredContent = [
     { title: 'Trend, Inspirasi, & Tips Pernikahan', subtitle: 'Hanya di The Bridestory Blog', image: 'https://placehold.co/600x300.png', hint: 'wedding inspiration' },
@@ -105,39 +106,35 @@ export default function AllInclusivePackagePage() {
     return (
         <div className="bg-gray-50 text-gray-800 font-sans min-h-screen pb-20 relative">
             <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm">
-                <div className="flex items-center gap-2">
-                    <Link href="/store">
-                      <ArrowLeft className="cursor-pointer" />
-                    </Link>
-                    <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
-                        <SheetTrigger asChild>
-                            <Button variant="ghost" className="p-0 h-auto">
-                                <div className="flex flex-col items-start">
-                                    <span className="text-xs text-gray-500">Category</span>
-                                    <div className="flex items-center">
-                                      <h1 className="text-lg font-bold">{selectedCategory}</h1>
-                                      <ChevronDown className="h-4 w-4 ml-1" />
-                                    </div>
+                <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
+                    <SheetTrigger asChild>
+                        <Button variant="ghost" className="p-0 h-auto flex items-center gap-2">
+                            <ArrowLeft className="cursor-pointer" />
+                            <div className="flex flex-col items-start">
+                                <span className="text-xs text-gray-500">Category</span>
+                                <div className="flex items-center">
+                                  <h1 className="text-lg font-bold">{selectedCategory}</h1>
+                                  <ChevronDown className="h-4 w-4 ml-1" />
                                 </div>
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent side="bottom" className="rounded-t-2xl h-[90vh]">
-                            <SheetHeader className="text-left">
-                                <SheetTitle className="text-center">Select Category</SheetTitle>
-                            </SheetHeader>
-                            <div className="grid grid-cols-4 gap-4 py-4 text-center">
-                                {categories.map((category) => (
-                                    <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
-                                        <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
-                                            {category.icon}
-                                        </div>
-                                        <span className="text-xs mt-2">{category.name}</span>
-                                    </div>
-                                ))}
                             </div>
-                        </SheetContent>
-                    </Sheet>
-                </div>
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent side="bottom" className="rounded-t-2xl h-[90vh]">
+                        <SheetHeader className="text-left">
+                            <SheetTitle className="text-center">Select Category</SheetTitle>
+                        </SheetHeader>
+                        <div className="grid grid-cols-4 gap-4 py-4 text-center">
+                            {categories.map((category) => (
+                                <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
+                                    <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
+                                        {category.icon}
+                                    </div>
+                                    <span className="text-xs mt-2">{category.name}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </SheetContent>
+                </Sheet>
                 <Search className="text-gray-600 cursor-pointer" onClick={() => console.log('Search clicked')} />
             </header>
 
