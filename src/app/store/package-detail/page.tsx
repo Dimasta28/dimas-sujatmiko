@@ -50,8 +50,8 @@ export default function PackageDetailPage() {
     return (
         <div className="bg-background text-foreground">
             <Header />
-            <div className="container mx-auto px-4 py-8">
-                <div className="flex items-center text-sm text-muted-foreground mb-4">
+            <div className="container mx-auto px-0 md:px-4 py-8">
+                <div className="hidden md:flex items-center text-sm text-muted-foreground mb-4">
                     <Link href="/store" className="hover:text-primary">Store</Link>
                     <ChevronRight size={16} className="mx-1" />
                     <Link href="/store/all-inclusive" className="hover:text-primary">All Inclusive Package</Link>
@@ -62,7 +62,7 @@ export default function PackageDetailPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {/* Left Column */}
                     <div className="lg:col-span-2">
-                        <Card className="overflow-hidden">
+                        <Card className="overflow-hidden border-0 md:border md:rounded-lg">
                            <Carousel className="w-full">
                                 <CarouselContent>
                                     {packageData.images.map((img, index) => (
@@ -83,9 +83,9 @@ export default function PackageDetailPage() {
                             </Carousel>
                         </Card>
                         
-                        <div className="mt-6">
-                             <h1 className="text-3xl font-bold">{packageData.name}</h1>
-                            <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
+                        <div className="mt-6 px-4 md:px-0">
+                             <h1 className="text-2xl md:text-3xl font-bold">{packageData.name}</h1>
+                            <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mt-2 text-sm text-muted-foreground">
                                 <span>{packageData.vendor}</span>
                                 <div className="flex items-center gap-1">
                                     <Star size={16} className="text-yellow-500 fill-current" />
@@ -95,100 +95,105 @@ export default function PackageDetailPage() {
                         </div>
 
                         <Tabs defaultValue="overview" className="mt-6">
-                            <TabsList className="grid w-full grid-cols-4 bg-muted">
-                                <TabsTrigger value="overview">Overview</TabsTrigger>
-                                <TabsTrigger value="detail">Detail</TabsTrigger>
-                                <TabsTrigger value="location">Lokasi</TabsTrigger>
-                                <TabsTrigger value="terms">Termin</TabsTrigger>
-                            </TabsList>
-                            <TabsContent value="overview" className="mt-4 text-muted-foreground">
-                               {packageData.overview}
-                            </TabsContent>
-                            <TabsContent value="detail" className="mt-4">
-                                <ul className="space-y-3">
-                                    {packageData.details.map((item, index) => (
-                                        <li key={index} className="flex">
-                                            <span className="font-semibold w-1/3">{item.title}</span>
-                                            <span className="text-muted-foreground w-2/3">{item.description}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </TabsContent>
-                            <TabsContent value="location" className="mt-4 text-muted-foreground">
-                                {packageData.location}
-                            </TabsContent>
-                            <TabsContent value="terms" className="mt-4 text-muted-foreground">
-                                {packageData.terms}
-                            </TabsContent>
+                            <div className="px-4 md:px-0">
+                                <TabsList className="grid w-full grid-cols-4 bg-muted">
+                                    <TabsTrigger value="overview">Overview</TabsTrigger>
+                                    <TabsTrigger value="detail">Detail</TabsTrigger>
+                                    <TabsTrigger value="location">Lokasi</TabsTrigger>
+                                    <TabsTrigger value="terms">Termin</TabsTrigger>
+                                </TabsList>
+                            </div>
+                            <div className="px-4 md:px-0">
+                                <TabsContent value="overview" className="mt-4 text-muted-foreground">
+                                {packageData.overview}
+                                </TabsContent>
+                                <TabsContent value="detail" className="mt-4">
+                                    <ul className="space-y-3">
+                                        {packageData.details.map((item, index) => (
+                                            <li key={index} className="flex">
+                                                <span className="font-semibold w-1/3">{item.title}</span>
+                                                <span className="text-muted-foreground w-2/3">{item.description}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </TabsContent>
+                                <TabsContent value="location" className="mt-4 text-muted-foreground">
+                                    {packageData.location}
+                                </TabsContent>
+                                <TabsContent value="terms" className="mt-4 text-muted-foreground">
+                                    {packageData.terms}
+                                </TabsContent>
+                            </div>
                         </Tabs>
 
                     </div>
 
                     {/* Right Column */}
                     <div className="lg:col-span-1">
-                        <Card className="sticky top-24">
-                           <CardHeader>
-                               <div className="flex justify-between items-center">
-                                    <span className="bg-primary/10 text-primary text-xs font-semibold px-2 py-1 rounded-full">{packageData.pax}</span>
-                                    <div className="flex gap-2">
-                                        <Button variant="outline" size="icon">
-                                            <Share2 size={18} />
-                                        </Button>
-                                        <Button variant="outline" size="icon">
-                                            <Heart size={18} />
-                                        </Button>
-                                    </div>
-                               </div>
+                        <div className="p-4 md:p-0">
+                            <Card className="sticky top-24">
+                            <CardHeader>
+                                <div className="flex justify-between items-center">
+                                        <span className="bg-primary/10 text-primary text-xs font-semibold px-2 py-1 rounded-full">{packageData.pax}</span>
+                                        <div className="flex gap-2">
+                                            <Button variant="outline" size="icon">
+                                                <Share2 size={18} />
+                                            </Button>
+                                            <Button variant="outline" size="icon">
+                                                <Heart size={18} />
+                                            </Button>
+                                        </div>
+                                </div>
                                 <div className="mt-4">
-                                    <span className="text-sm text-muted-foreground line-through">{packageData.originalPrice}</span>
+                                        <span className="text-sm text-muted-foreground line-through">{packageData.originalPrice}</span>
+                                        <div className="flex justify-between items-center">
+                                            <p className="text-2xl font-bold text-primary">{packageData.discountedPrice}</p>
+                                            <div className="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
+                                                <Star size={12} className="mr-1 fill-white" />
+                                                Best Price
+                                            </div>
+                                        </div>
+                                </div>
+                            </CardHeader>
+                            <CardContent>
+                                <Separator />
+                                <Accordion type="single" collapsible className="w-full">
+                                    <AccordionItem value="item-1">
+                                        <AccordionTrigger>Wedding Points</AccordionTrigger>
+                                        <AccordionContent>
+                                        Earn points with this purchase to redeem for other wedding needs.
+                                        </AccordionContent>
+                                    </AccordionItem>
+                                    <AccordionItem value="item-2">
+                                        <AccordionTrigger>0% Installment</AccordionTrigger>
+                                        <AccordionContent>
+                                        Pay with 0% installments using selected credit cards.
+                                        </AccordionContent>
+                                    </AccordionItem>
+                                    </Accordion>
+                                    <Separator className="my-4" />
                                     <div className="flex justify-between items-center">
-                                        <p className="text-2xl font-bold text-primary">{packageData.discountedPrice}</p>
-                                        <div className="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
-                                            <Star size={12} className="mr-1 fill-white" />
-                                            Best Price
+                                        <span className="font-semibold">Jumlah</span>
+                                        <div className="flex items-center gap-2">
+                                            <Button variant="outline" size="icon" className="w-8 h-8">
+                                                <Minus size={16} />
+                                            </Button>
+                                            <span className="font-bold w-8 text-center">1</span>
+                                            <Button variant="outline" size="icon" className="w-8 h-8">
+                                                <Plus size={16} />
+                                            </Button>
                                         </div>
                                     </div>
-                                </div>
-                           </CardHeader>
-                           <CardContent>
-                               <Separator />
-                               <Accordion type="single" collapsible className="w-full">
-                                <AccordionItem value="item-1">
-                                    <AccordionTrigger>Wedding Points</AccordionTrigger>
-                                    <AccordionContent>
-                                    Earn points with this purchase to redeem for other wedding needs.
-                                    </AccordionContent>
-                                </AccordionItem>
-                                <AccordionItem value="item-2">
-                                    <AccordionTrigger>0% Installment</AccordionTrigger>
-                                    <AccordionContent>
-                                    Pay with 0% installments using selected credit cards.
-                                    </AccordionContent>
-                                </AccordionItem>
-                                </Accordion>
-                                <Separator className="my-4" />
-                                 <div className="flex justify-between items-center">
-                                    <span className="font-semibold">Jumlah</span>
-                                    <div className="flex items-center gap-2">
-                                        <Button variant="outline" size="icon" className="w-8 h-8">
-                                            <Minus size={16} />
-                                        </Button>
-                                        <span className="font-bold w-8 text-center">1</span>
-                                         <Button variant="outline" size="icon" className="w-8 h-8">
-                                            <Plus size={16} />
-                                        </Button>
-                                    </div>
-                                </div>
-                           </CardContent>
-                           <CardFooter className="flex flex-col gap-3">
-                               <Button variant="outline" className="w-full">Chat</Button>
-                               <Button className="w-full bg-primary">Pesan Sekarang</Button>
-                           </CardFooter>
-                        </Card>
+                            </CardContent>
+                            <CardFooter className="flex flex-col gap-3">
+                                <Button variant="outline" className="w-full">Chat</Button>
+                                <Button className="w-full bg-primary">Pesan Sekarang</Button>
+                            </CardFooter>
+                            </Card>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     );
 }
-
