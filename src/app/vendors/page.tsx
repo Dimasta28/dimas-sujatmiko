@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Search, ShoppingBag, Bell, MessageCircle, ChevronRight, Flower2, Utensils } from "lucide-react";
+import { Search, ShoppingBag, Bell, MessageCircle, ChevronRight, Flower2, Utensils, Building, Camera } from "lucide-react";
 import Image from "next/image";
 import Link from 'next/link';
 import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
@@ -12,11 +12,11 @@ import React, { useState } from "react";
 
 const categories = [
     { name: "All Vendors", image: "https://placehold.co/300x200.png", hint: "wedding guests" },
-    { name: "Boutonnieres & Corsages", image: "https://placehold.co/300x200.png", hint: "corsage flower", icon: <Flower2 size={48} className="text-white" /> },
     { name: "Bridal", image: "https://placehold.co/300x200.png", hint: "bride portrait", icon: <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-dress"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg> },
     { name: "Catering", image: "https://placehold.co/300x200.png", hint: "wedding catering", icon: <Utensils size={48} className="text-white" /> },
-    { name: "Venue", image: "https://placehold.co/300x200.png", hint: "wedding venue" },
-    { name: "Photography", image: "https://placehold.co/300x200.png", hint: "wedding photography" },
+    { name: "Venue", image: "https://placehold.co/300x200.png", hint: "wedding venue", icon: <Building size={48} className="text-white" /> },
+    { name: "Photography", image: "https://placehold.co/300x200.png", hint: "wedding photography", icon: <Camera size={48} className="text-white" /> },
+    { name: "Boutonnieres & Corsages", image: "https://placehold.co/300x200.png", hint: "corsage flower" },
 ];
 
 export default function VendorsPage() {
@@ -24,17 +24,7 @@ export default function VendorsPage() {
     category: 'All Categories',
     location: 'Indonesia',
     budget: 'All Budgets',
-    bridestoryPay: 'none',
-    dealsOnly: 'none',
   });
-
-  const handleBridestoryPayChange = (value: string) => {
-    setSearchOptions(prev => ({...prev, bridestoryPay: value}));
-  }
-
-  const handleDealsOnlyChange = (value: string) => {
-    setSearchOptions(prev => ({...prev, dealsOnly: value}));
-  }
 
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
