@@ -10,8 +10,8 @@ import Image from 'next/image';
 export default function Home() {
   return (
     <div className="bg-white text-gray-800 font-sans">
-      <div className="container mx-auto max-w-md">
-        <header className="flex justify-between items-center p-2">
+      <div className="container mx-auto">
+        <header className="flex justify-between items-center p-1.5">
           <div className="flex items-center bg-gray-100 rounded-full px-2 py-1 w-full mr-2">
             <Search className="text-gray-500" size={20} />
             <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
@@ -56,8 +56,8 @@ export default function Home() {
           </Carousel>
         </main>
         
-        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t max-w-md mx-auto">
-          <div className="flex justify-around py-2">
+        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t mx-auto">
+          <div className="flex justify-around py-2.5">
             <a href="#" className="flex flex-col items-center text-pink-500">
               <HomeIcon size={24} />
               <span className="text-xs mt-1">Home</span>
