@@ -2,12 +2,12 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Filter, MessageSquareQuote } from 'lucide-react';
+import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, MessageSquareQuote } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
 
-const articles = [
+const allArticles = [
     {
         category: 'Real Weddings',
         title: 'Zetira & Raul: Inspirasi Foto Prewedding Adat Minang di Rumah Makan Padang',
@@ -16,31 +16,46 @@ const articles = [
         image: 'https://placehold.co/600x400.png',
         hint: 'traditional prewedding photoshoot',
         description: 'Ketika cinta dan budaya bertemu, seperti sesi foto prewedding dari pasangan Zetira dan Raul. Mengangkat Adat...',
-        isFeatured: true,
+    },
+    {
+        category: 'Real Weddings',
+        title: 'Sebuah Panggung Cinta Bernuansa Maroon dari Sepasang Profesional Industri Pernikahan, Calvin dan Revi',
+        date: 'Jul 30, 2025',
+        views: '189 views',
+        image: 'https://placehold.co/600x400.png',
+        hint: 'wedding stage maroon',
+        description: 'Pernikahan Calvin dan Revi adalah perayaan cinta yang megah dengan nuansa maroon yang hangat dan romantis...',
     },
     {
         category: 'Wedding Ideas',
         title: 'Balacuik Malapeh Bujang: Tradisi Pelepasan Masa Lajang Calon Pengan...',
         date: 'Aug 08, 2025',
         views: '15 views',
-        image: 'https://placehold.co/200x200.png',
+        image: 'https://placehold.co/600x400.png',
         hint: 'wedding tradition',
-        isFeatured: false,
+        description: 'Menyelami keindahan tradisi Balacuik Malapeh Bujang, sebuah upacara adat yang penuh makna dan haru.',
     },
     {
         category: 'Pre-Weddings',
         title: 'Narrel & Tristan: Inspirasi Prewedding dengan Konsep Nusantara yang...',
         date: 'Aug 06, 2025',
         views: '10 views',
-        image: 'https://placehold.co/200x200.png',
+        image: 'https://placehold.co/600x400.png',
         hint: 'couple prewedding',
-        isFeatured: false,
+        description: 'Konsep Nusantara menjadi pilihan Narrel & Tristan untuk mengabadikan momen cinta mereka sebelum pernikahan.',
     },
 ];
 
 export default function InspirationsPage() {
     const [activeTab, setActiveTab] = useState('Inspirations');
     const [activeFilter, setActiveFilter] = useState('All Articles');
+
+    const filteredArticles = allArticles.filter(article => {
+        if (activeFilter === 'All Articles') {
+            return true;
+        }
+        return article.category === activeFilter;
+    });
 
     return (
         <div className="bg-gray-50 text-gray-800 font-sans min-h-screen pb-20 relative">
@@ -89,51 +104,32 @@ export default function InspirationsPage() {
                     ))}
                 </div>
 
-                {articles.map((article, index) => {
-                    if (article.isFeatured) {
-                        return (
-                            <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                                <CardContent className="p-0">
-                                    <div className="relative">
-                                        <Image src={article.image} alt={article.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={article.hint}/>
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                                        <div className="absolute bottom-0 left-0 p-4 text-white">
-                                            <p className="text-sm">{article.category}</p>
-                                            <h2 className="text-xl font-bold">{article.title}</h2>
-                                            <p className="text-xs mt-1">{article.date} | {article.views}</p>
-                                        </div>
-                                    </div>
-                                    <div className="p-4 bg-white">
-                                        <p className="text-sm text-gray-600">
-                                            {article.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
-                                        </p>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        );
-                    }
-                    return (
-                        <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                            <CardContent className="flex p-0">
-                                <div className="w-1/3">
-                                  <Image src={article.image} alt={article.title} width={200} height={200} className="w-full h-full object-cover" data-ai-hint={article.hint}/>
+                {filteredArticles.map((article, index) => (
+                    <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
+                        <CardContent className="p-0">
+                            <div className="relative">
+                                <Image src={article.image} alt={article.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={article.hint}/>
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                <div className="absolute bottom-0 left-0 p-4 text-white">
+                                    <p className="text-sm">{article.category}</p>
+                                    <h2 className="text-xl font-bold">{article.title}</h2>
+                                    <p className="text-xs mt-1">{article.date} | {article.views}</p>
                                 </div>
-                                <div className="w-2/3 p-3 bg-white">
-                                    <p className="text-xs text-gray-500">{article.category}</p>
-                                    <h3 className="font-semibold leading-tight mt-1">{article.title}</h3>
-                                    <p className="text-xs text-gray-400 mt-2">{article.date} | {article.views}</p>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    );
-                })}
+                            </div>
+                            <div className="p-4 bg-white">
+                                <p className="text-sm text-gray-600">
+                                    {article.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
+                                </p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                ))}
             </main>
 
-            <div className="fixed bottom-20 right-4 z-20 flex flex-col items-center space-y-3">
-                 <Button className="rounded-full bg-primary shadow-lg pl-5 pr-6 h-11">
-                    <Filter size={20} className="mr-2" />
-                    Filter
-                 </Button>
+            <div className="fixed bottom-24 right-4 z-20">
+                <Button variant="ghost" className="rounded-full bg-pink-100 text-primary w-14 h-14 shadow-lg">
+                    <MessageSquareQuote size={32} />
+                </Button>
             </div>
 
 
