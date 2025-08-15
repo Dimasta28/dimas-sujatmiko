@@ -1,5 +1,5 @@
 
-import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
+import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Building, ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -7,17 +7,19 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import Image from 'next/image';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="bg-white text-gray-800 font-sans">
+    <div className="bg-white text-gray-800 font-sans pb-20">
       <div className="w-full">
-        <header className="flex justify-between items-center p-2.5">
-          <div className="flex items-center bg-gray-100 rounded-full px-2.5 py-1.5 w-full mr-2.5">
+        <header className="flex justify-between items-center p-2">
+          <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
             <Search className="text-gray-500" size={20} />
-            <input type="text" placeholder="Search" className="bg-transparent ml-2.5 focus:outline-none w-full" />
+            <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
           </div>
-          <div className="flex items-center space-x-2.5">
+          <div className="flex items-center space-x-2">
             <ShoppingBag className="text-gray-600" />
             <div className="relative">
               <Bell className="text-gray-600" />
@@ -30,11 +32,11 @@ export default function Home() {
           </div>
         </header>
         
-        <main className="p-1.5">
+        <main className="p-1">
           <Carousel className="w-full">
             <CarouselContent>
               <CarouselItem>
-                <div className="p-1.5">
+                <div className="p-1">
                   <Card>
                     <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-lg">
                       <Image
@@ -53,30 +55,111 @@ export default function Home() {
               </CarouselItem>
             </CarouselContent>
           </Carousel>
+          
+          <div className="p-2">
+            <div className="grid grid-cols-4 gap-2 text-center">
+              <div className="flex flex-col items-center">
+                <div className="bg-pink-100 rounded-full p-3">
+                  <Building size={24} className="text-pink-500" />
+                </div>
+                <span className="text-xs mt-1">Weddingsite</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="bg-pink-100 rounded-full p-3">
+                  <ListChecks size={24} className="text-pink-500" />
+                </div>
+                <span className="text-xs mt-1">Checklist</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="bg-pink-100 rounded-full p-3">
+                  <Award size={24} className="text-pink-500" />
+                </div>
+                <span className="text-xs mt-1">Points</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="bg-pink-100 rounded-full p-3">
+                  <Sparkles size={24} className="text-pink-500" />
+                </div>
+                <span className="text-xs mt-1">Detail</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-2">
+            <div className="flex justify-between items-center mb-2">
+                <h2 className="font-bold">Find Vendors</h2>
+                <Button variant="link" className="text-pink-500">See all</Button>
+            </div>
+            <div className="grid grid-cols-4 gap-4 text-center">
+                {[
+                    { icon: <Building size={24} />, name: 'Venue' },
+                    { icon: <Camera size={24} />, name: 'Photo' },
+                    { icon: <Flower2 size={24} />, name: 'Decor' },
+                    { icon: <Utensils size={24} />, name: 'Catering' },
+                    { icon: <ListChecks size={24} />, name: 'Planner' },
+                    { icon: <Gift size={24} />, name: 'Gifts' },
+                    { icon: <Mail size={24} />, name: 'Invites' },
+                    { icon: <Sparkles size={24} />, name: 'More' },
+                ].map((item, index) => (
+                    <div key={index} className="flex flex-col items-center">
+                        <div className="bg-gray-100 rounded-lg p-3">{item.icon}</div>
+                        <span className="text-xs mt-1">{item.name}</span>
+                    </div>
+                ))}
+            </div>
+          </div>
+
+          <div className="p-2">
+            <h2 className="font-bold mb-2">Venue Recommendations</h2>
+            <div className="space-y-2">
+                {[
+                    { name: 'The Ritz-Carlton', location: 'Jakarta', rating: '4.9', image: 'https://placehold.co/600x400.png', hint: 'luxury hotel' },
+                    { name: 'Hotel Mulia Senayan', location: 'Jakarta', rating: '4.8', image: 'https://placehold.co/600x400.png', hint: 'modern ballroom' },
+                    { name: 'Grand Hyatt', location: 'Jakarta', rating: '4.8', image: 'https://placehold.co/600x400.png', hint: 'elegant venue' },
+                ].map((venue, index) => (
+                    <Card key={index} className="overflow-hidden">
+                        <CardContent className="p-0 flex">
+                           <div className="w-1/3">
+                            <Image src={venue.image} alt={venue.name} width={200} height={200} className="object-cover h-full w-full" data-ai-hint={venue.hint} />
+                           </div>
+                           <div className="p-2 w-2/3">
+                                <h3 className="font-bold">{venue.name}</h3>
+                                <p className="text-xs text-gray-500">{venue.location}</p>
+                                <div className="flex items-center mt-1">
+                                    <Heart size={12} className="text-yellow-500 fill-current" />
+                                    <span className="text-xs ml-1">{venue.rating}</span>
+                                </div>
+                           </div>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+          </div>
+
         </main>
         
         <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
-          <div className="flex justify-around py-2.5">
-            <a href="#" className="flex flex-col items-center text-pink-500">
+          <div className="flex justify-around py-2">
+            <Link href="/" className="flex flex-col items-center text-pink-500">
               <HomeIcon size={24} />
               <span className="text-xs mt-1">Home</span>
-            </a>
-            <a href="#" className="flex flex-col items-center text-gray-500">
+            </Link>
+            <Link href="/vendors" className="flex flex-col items-center text-gray-500">
               <Users size={24} />
               <span className="text-xs mt-1">Vendors</span>
-            </a>
-            <a href="#" className="flex flex-col items-center text-gray-500">
+            </Link>
+            <Link href="/store" className="flex flex-col items-center text-gray-500">
               <Store size={24} />
               <span className="text-xs mt-1">Store</span>
-            </a>
-            <a href="#" className="flex flex-col items-center text-gray-500">
+            </Link>
+            <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
               <Heart size={24} />
               <span className="text-xs mt-1">Inspirations</span>
-            </a>
-            <a href="#" className="flex flex-col items-center text-gray-500">
+            </Link>
+            <Link href="/profile" className="flex flex-col items-center text-gray-500">
               <User size={24} />
               <span className="text-xs mt-1">Profile</span>
-            </a>
+            </Link>
           </div>
         </nav>
       </div>

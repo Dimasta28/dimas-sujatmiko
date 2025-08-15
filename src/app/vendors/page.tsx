@@ -1,0 +1,101 @@
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Search, SlidersHorizontal, MapPin } from "lucide-react";
+import Image from "next/image";
+import Link from 'next/link';
+import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
+
+
+const vendors = [
+  {
+    name: "The Ritz-Carlton",
+    category: "Venue",
+    location: "Jakarta",
+    price: "IDR 500,000,000",
+    image: "https://placehold.co/600x400.png",
+    hint: "luxury hotel"
+  },
+  {
+    name: "Caterindo",
+    category: "Catering",
+    location: "Jakarta",
+    price: "IDR 150,000/pax",
+    image: "https://placehold.co/600x400.png",
+    hint: "wedding food"
+  },
+  {
+    name: "Glamour Decor",
+    category: "Decoration",
+    location: "Jakarta",
+    price: "IDR 100,000,000",
+    image: "https://placehold.co/600x400.png",
+    hint: "wedding decoration"
+  },
+    {
+    name: "Axioo Photography",
+    category: "Photography",
+    location: "Jakarta",
+    price: "IDR 50,000,000",
+    image: "https://placehold.co/600x400.png",
+    hint: "wedding photography"
+  },
+];
+
+export default function VendorsPage() {
+  return (
+    <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
+      <header className="p-4">
+        <h1 className="text-xl font-bold text-center">Vendors</h1>
+        <div className="flex items-center bg-gray-100 rounded-full px-4 py-2 mt-4">
+            <Search className="text-gray-500" size={20} />
+            <Input type="text" placeholder="Search vendors" className="bg-transparent ml-2 focus:outline-none w-full border-none" />
+            <SlidersHorizontal className="text-gray-500" size={20}/>
+        </div>
+      </header>
+      <main className="p-4">
+        <div className="grid grid-cols-2 gap-4">
+          {vendors.map((vendor, index) => (
+            <Card key={index} className="overflow-hidden">
+                <Image src={vendor.image} alt={vendor.name} width={300} height={200} className="w-full object-cover" data-ai-hint={vendor.hint}/>
+                <CardContent className="p-2">
+                    <p className="text-xs text-pink-500">{vendor.category}</p>
+                    <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
+                    <div className="flex items-center text-xs text-gray-500 mt-1">
+                        <MapPin size={12} className="mr-1"/>
+                        <span>{vendor.location}</span>
+                    </div>
+                    <p className="text-sm font-semibold mt-1">{vendor.price}</p>
+                </CardContent>
+            </Card>
+          ))}
+        </div>
+      </main>
+      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
+          <div className="flex justify-around py-2">
+            <Link href="/" className="flex flex-col items-center text-gray-500">
+              <HomeIcon size={24} />
+              <span className="text-xs mt-1">Home</span>
+            </Link>
+            <Link href="/vendors" className="flex flex-col items-center text-pink-500">
+              <Users size={24} />
+              <span className="text-xs mt-1">Vendors</span>
+            </Link>
+            <Link href="/store" className="flex flex-col items-center text-gray-500">
+              <Store size={24} />
+              <span className="text-xs mt-1">Store</span>
+            </Link>
+            <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
+              <Heart size={24} />
+              <span className="text-xs mt-1">Inspirations</span>
+            </Link>
+            <Link href="/profile" className="flex flex-col items-center text-gray-500">
+              <User size={24} />
+              <span className="text-xs mt-1">Profile</span>
+            </Link>
+          </div>
+        </nav>
+    </div>
+  );
+}

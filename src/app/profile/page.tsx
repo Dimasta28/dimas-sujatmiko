@@ -1,0 +1,85 @@
+
+import Link from 'next/link';
+import { Home as HomeIcon, Users, Store, Heart, User, Settings, Shield, Bell, LogOut, ChevronRight } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+
+export default function ProfilePage() {
+  return (
+    <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
+        <header className="p-4 text-center">
+            <h1 className="text-xl font-bold">Profile</h1>
+        </header>
+        <main className="p-4">
+            <div className="flex flex-col items-center">
+                <Avatar className="w-24 h-24 mb-2">
+                    <AvatarImage src="https://placehold.co/100x100.png" alt="User" data-ai-hint="profile picture" />
+                    <AvatarFallback>U</AvatarFallback>
+                </Avatar>
+                <h2 className="text-lg font-semibold">Jane Doe</h2>
+                <p className="text-sm text-gray-500">janedoe@example.com</p>
+                <Button variant="outline" className="mt-4">Edit Profile</Button>
+            </div>
+            
+            <div className="mt-8 space-y-2">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100">
+                    <div className="flex items-center">
+                        <Settings size={20} className="mr-3" />
+                        <span>Account Settings</span>
+                    </div>
+                    <ChevronRight size={20} className="text-gray-400" />
+                </div>
+                <Separator />
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100">
+                    <div className="flex items-center">
+                        <Bell size={20} className="mr-3" />
+                        <span>Notifications</span>
+                    </div>
+                    <ChevronRight size={20} className="text-gray-400" />
+                </div>
+                 <Separator />
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100">
+                    <div className="flex items-center">
+                        <Shield size={20} className="mr-3" />
+                        <span>Privacy & Security</span>
+                    </div>
+                    <ChevronRight size={20} className="text-gray-400" />
+                </div>
+                 <Separator />
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 text-red-500">
+                    <div className="flex items-center">
+                        <LogOut size={20} className="mr-3" />
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
+          <div className="flex justify-around py-2">
+            <Link href="/" className="flex flex-col items-center text-gray-500">
+              <HomeIcon size={24} />
+              <span className="text-xs mt-1">Home</span>
+            </Link>
+            <Link href="/vendors" className="flex flex-col items-center text-gray-500">
+              <Users size={24} />
+              <span className="text-xs mt-1">Vendors</span>
+            </Link>
+            <Link href="/store" className="flex flex-col items-center text-gray-500">
+              <Store size={24} />
+              <span className="text-xs mt-1">Store</span>
+            </Link>
+            <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
+              <Heart size={24} />
+              <span className="text-xs mt-1">Inspirations</span>
+            </Link>
+            <Link href="/profile" className="flex flex-col items-center text-pink-500">
+              <User size={24} />
+              <span className="text-xs mt-1">Profile</span>
+            </Link>
+          </div>
+        </nav>
+    </div>
+  );
+}
