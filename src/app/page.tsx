@@ -57,6 +57,8 @@ export default function Home() {
                       data-ai-hint="wedding planning"
                     />
                     <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-3">
+                       <h3 className="text-white font-bold text-lg">Your Wedding Checklist</h3>
+                       <p className="text-white text-sm">Stay organized and on track</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -75,6 +77,8 @@ export default function Home() {
                       data-ai-hint="wedding invitation"
                     />
                     <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-3">
+                       <h3 className="text-white font-bold text-lg">Digital Invitation</h3>
+                       <p className="text-white text-sm">Create and share beautiful invitations</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -93,6 +97,8 @@ export default function Home() {
                       data-ai-hint="wedding decoration"
                     />
                     <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-3">
+                      <h3 className="text-white font-bold text-lg">Wedding Inspiration</h3>
+                      <p className="text-white text-sm">Discover ideas for your big day</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -159,24 +165,29 @@ export default function Home() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="font-bold">Venue Recommendations</h2>
+          <div className="flex justify-between items-center">
+            <h2 className="font-bold">Vendor Recommendations</h2>
+             <Link href="/vendors">
+                <Button variant="link" className="text-pink-500">See all</Button>
+              </Link>
+          </div>
           <div className="space-y-2">
               {[
-                  { name: 'The Ritz-Carlton', location: 'Jakarta', rating: '4.9', image: 'https://placehold.co/600x400.png', hint: 'luxury hotel' },
-                  { name: 'Hotel Mulia Senayan', location: 'Jakarta', rating: '4.8', image: 'https://placehold.co/600x400.png', hint: 'modern ballroom' },
-                  { name: 'Grand Hyatt', location: 'Jakarta', rating: '4.8', image: 'https://placehold.co/600x400.png', hint: 'elegant venue' },
-              ].map((venue, index) => (
+                  { name: 'Elois Wedding Planner', category: 'Wedding Planner', rating: '5.0', image: 'https://placehold.co/600x400.png', hint: 'wedding planner flatlay' },
+                  { name: 'The Ritz-Carlton', category: 'Venue', rating: '4.9', image: 'https://placehold.co/600x400.png', hint: 'luxury hotel ballroom' },
+                  { name: 'Axioo Photography', category: 'Photographer', rating: '4.9', image: 'https://placehold.co/600x400.png', hint: 'wedding photography' },
+              ].map((vendor, index) => (
                   <Card key={index} className="overflow-hidden rounded-sm">
                       <CardContent className="p-0 flex">
                          <div className="w-1/3">
-                          <Image src={venue.image} alt={venue.name} width={200} height={200} className="object-cover h-full w-full" data-ai-hint={venue.hint} />
+                          <Image src={vendor.image} alt={vendor.name} width={200} height={200} className="object-cover h-full w-full" data-ai-hint={vendor.hint} />
                          </div>
                          <div className="p-2 w-2/3">
-                              <h3 className="font-bold">{venue.name}</h3>
-                              <p className="text-xs text-gray-500">{venue.location}</p>
+                              <h3 className="font-bold">{vendor.name}</h3>
+                              <p className="text-xs text-gray-500">{vendor.category}</p>
                               <div className="flex items-center mt-1">
                                   <Heart size={12} className="text-yellow-500 fill-current" />
-                                  <span className="text-xs ml-1">{venue.rating}</span>
+                                  <span className="text-xs ml-1">{vendor.rating}</span>
                               </div>
                          </div>
                       </CardContent>
