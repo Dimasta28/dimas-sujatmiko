@@ -18,10 +18,10 @@ const featuredContent = [
 ];
 
 const categories = [
-    { name: 'All Inclusive Package', icon: <Heart className="w-6 h-6" /> },
-    { name: 'Venue Deals', icon: <Building className="w-6 h-6" /> },
-    { name: 'Deals', icon: <Percent className="w-6 h-6" /> },
-    { name: 'All Products', icon: <Package className="w-6 h-6" /> },
+    { name: 'All Inclusive Package', icon: <Heart className="w-6 h-6" />, link: '/store/all-inclusive' },
+    { name: 'Venue Deals', icon: <Building className="w-6 h-6" />, link: '#' },
+    { name: 'Deals', icon: <Percent className="w-6 h-6" />, link: '#' },
+    { name: 'All Products', icon: <Package className="w-6 h-6" />, link: '#' },
 ]
 
 const allInclusivePackages = [
@@ -115,19 +115,23 @@ export default function StorePage() {
 
             <div className="px-4 grid grid-cols-4 gap-2 text-center">
                 {categories.map((category, index) => (
-                    <div key={index} className="flex flex-col items-center">
-                        <div className="bg-pink-100 text-pink-500 rounded-lg p-3 aspect-square flex items-center justify-center w-full">
-                           {category.icon}
-                        </div>
-                        <span className="text-xs mt-1">{category.name}</span>
-                    </div>
+                    <Link href={category.link} key={index}>
+                      <div className="flex flex-col items-center">
+                          <div className="bg-pink-100 text-pink-500 rounded-lg p-3 aspect-square flex items-center justify-center w-full">
+                            {category.icon}
+                          </div>
+                          <span className="text-xs mt-1">{category.name}</span>
+                      </div>
+                    </Link>
                 ))}
             </div>
             
             <div className="space-y-4">
                 <div className="flex justify-between items-center px-4">
                     <h2 className="font-bold text-lg">All Inclusive Package</h2>
-                    <Button variant="link" className="text-pink-500">View All</Button>
+                    <Link href="/store/all-inclusive">
+                      <Button variant="link" className="text-pink-500">View All</Button>
+                    </Link>
                 </div>
                 <Carousel
                     opts={{
