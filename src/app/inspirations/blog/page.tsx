@@ -116,8 +116,8 @@ export default function BlogPage() {
                   className="w-full"
                 >
                   <CarouselContent>
-                    {filters.map((filter) => (
-                      <CarouselItem key={filter} className="basis-auto pl-1 first:pl-4 last:pr-4">
+                    {filters.map((filter, index) => (
+                      <CarouselItem key={filter} className={`basis-auto pl-1 ${index === 0 ? 'ml-4' : ''} ${index === filters.length - 1 ? 'mr-4' : ''}`}>
                         <Button
                           variant={activeFilter === filter ? "default" : "outline"}
                           className={`rounded-full text-sm font-normal h-8 px-4 ${

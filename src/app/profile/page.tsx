@@ -10,11 +10,11 @@ export default function ProfilePage() {
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen">
       <Header />
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <header className="p-2 text-center sticky top-0 bg-white z-10 shadow-sm md:py-4 md:hidden">
             <h1 className="text-xl font-bold">Profile</h1>
         </header>
-        <main className="p-4 md:flex md:gap-8">
+        <main className="p-4 md:flex md:gap-8 md:mt-8">
             <div className="flex flex-col items-center md:w-1/3 md:border-r md:pr-8">
                 <Avatar className="w-24 h-24 mb-2">
                     <AvatarImage src="https://placehold.co/100x100.png" alt="User" data-ai-hint="profile picture" />

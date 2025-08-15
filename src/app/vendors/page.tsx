@@ -43,60 +43,61 @@ export default function VendorsPage() {
     <div className="bg-white text-gray-800 font-sans min-h-screen">
       <Header />
 
-      <main className="p-4 md:grid md:grid-cols-3 md:gap-8 md:max-w-7xl md:mx-auto lg:grid-cols-4">
-        <aside className="hidden md:block md:col-span-1 lg:col-span-1">
-          <div className="sticky top-20">
-            <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
-            <div className="space-y-3">
-              <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
-                {searchOptions.category} <ChevronRight size={20} />
-              </Button>
-              <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Location clicked')}>
-                {searchOptions.location} <ChevronRight size={20} />
-              </Button>
-              <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
-                {searchOptions.budget} <ChevronRight size={20} />
-              </Button>
-              
-              <Button className="w-full bg-primary text-primary-foreground rounded-full h-12" onClick={() => console.log('Search Vendors:', searchOptions)}>Search Vendors</Button>
-            </div>
-          </div>
-        </aside>
-
-        <div className="md:hidden space-y-6">
-          <div>
-            <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
-            <div className="space-y-3">
-              <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
-                {searchOptions.category} <ChevronRight size={20} />
-              </Button>
-              <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Location clicked')}>
-                {searchOptions.location} <ChevronRight size={20} />
-              </Button>
-              <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
-                {searchOptions.budget} <ChevronRight size={20} />
-              </Button>
-              
-              <Button className="w-full bg-primary text-primary-foreground rounded-full h-12" onClick={() => console.log('Search Vendors:', searchOptions)}>Search Vendors</Button>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-6 md:mt-0 md:col-span-2 lg:col-span-3">
-          <h2 className="text-lg font-bold mb-4">Browse Categories</h2>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {categories.map((category, index) => (
-              <Card key={index} className="overflow-hidden rounded-lg relative aspect-square cursor-pointer hover:shadow-lg transition-shadow">
-                <Image src={category.image} alt={category.name} width={300} height={300} className="w-full h-full object-cover" data-ai-hint={category.hint}/>
-                <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center p-2 text-center">
-                  {category.icon}
-                  <h3 className="text-white font-semibold mt-2">{category.name}</h3>
+      <main className="md:max-w-7xl md:mx-auto">
+        <div className="p-4 md:grid md:grid-cols-3 md:gap-8 lg:grid-cols-4">
+            <aside className="hidden md:block md:col-span-1 lg:col-span-1">
+              <div className="sticky top-36">
+                <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
+                <div className="space-y-3">
+                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
+                    {searchOptions.category} <ChevronRight size={20} />
+                  </Button>
+                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Location clicked')}>
+                    {searchOptions.location} <ChevronRight size={20} />
+                  </Button>
+                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
+                    {searchOptions.budget} <ChevronRight size={20} />
+                  </Button>
+                  
+                  <Button className="w-full bg-primary text-primary-foreground rounded-full h-12" onClick={() => console.log('Search Vendors:', searchOptions)}>Search Vendors</Button>
                 </div>
-              </Card>
-            ))}
-          </div>
+              </div>
+            </aside>
+
+            <div className="md:hidden space-y-6">
+              <div>
+                <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
+                <div className="space-y-3">
+                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
+                    {searchOptions.category} <ChevronRight size={20} />
+                  </Button>
+                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Location clicked')}>
+                    {searchOptions.location} <ChevronRight size={20} />
+                  </Button>
+                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
+                    {searchOptions.budget} <ChevronRight size={20} />
+                  </Button>
+                  
+                  <Button className="w-full bg-primary text-primary-foreground rounded-full h-12" onClick={() => console.log('Search Vendors:', searchOptions)}>Search Vendors</Button>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 md:mt-0 md:col-span-2 lg:col-span-3">
+              <h2 className="text-lg font-bold mb-4">Browse Categories</h2>
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                {categories.map((category, index) => (
+                  <Card key={index} className="overflow-hidden rounded-lg relative aspect-square cursor-pointer hover:shadow-lg transition-shadow">
+                    <Image src={category.image} alt={category.name} width={300} height={300} className="w-full h-full object-cover" data-ai-hint={category.hint}/>
+                    <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center p-2 text-center">
+                      {category.icon}
+                      <h3 className="text-white font-semibold mt-2">{category.name}</h3>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
         </div>
-        
       </main>
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t md:hidden">
           <div className="flex justify-around py-2">

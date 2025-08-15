@@ -10,13 +10,12 @@ import {
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import React, { useState } from 'react';
+import React from 'react';
 import { Header } from '@/components/Header';
 import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
 
 
 export default function Home() {
-  const [searchQuery, setSearchQuery] = useState('');
   
   return (
     <div className="bg-white text-gray-800 font-sans w-full">
@@ -30,7 +29,7 @@ export default function Home() {
                   <Card>
                     <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
                       <Image
-                        src="https://placehold.co/600x300.png"
+                        src="https://placehold.co/1200x600.png"
                         alt="Wedding Checklist"
                         width={1200}
                         height={600}
@@ -50,7 +49,7 @@ export default function Home() {
                   <Card>
                     <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
                       <Image
-                        src="https://placehold.co/600x300.png"
+                        src="https://placehold.co/1200x600.png"
                         alt="Digital Invitation"
                         width={1200}
                         height={600}
@@ -70,7 +69,7 @@ export default function Home() {
                   <Card>
                     <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
                       <Image
-                        src="https://placehold.co/600x300.png"
+                        src="https://placehold.co/1200x600.png"
                         alt="Wedding Inspiration"
                         width={1200}
                         height={600}

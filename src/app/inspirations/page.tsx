@@ -99,9 +99,9 @@ export default function InspirationsPage() {
                       }}
                       className="w-full"
                     >
-                      <CarouselContent className="px-4">
-                        {filterOptions.map((filter) => (
-                          <CarouselItem key={filter} className="basis-auto pl-1 first:pl-4 last:pr-4">
+                      <CarouselContent>
+                        {filterOptions.map((filter, index) => (
+                          <CarouselItem key={filter} className={`basis-auto pl-1 ${index === 0 ? 'ml-4' : ''} ${index === filterOptions.length - 1 ? 'mr-4' : ''}`}>
                             <Button
                               variant={activeFilter === filter ? "default" : "outline"}
                               className={`rounded-full text-sm font-normal h-8 px-4 ${

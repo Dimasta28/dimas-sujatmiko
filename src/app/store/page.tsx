@@ -9,7 +9,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import React, { useState } from 'react';
+import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/Header';
 
@@ -63,7 +63,6 @@ const allInclusivePackages = [
 
 
 export default function StorePage() {
-  const [searchQuery, setSearchQuery] = useState('');
 
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen">
