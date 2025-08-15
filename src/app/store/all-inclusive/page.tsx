@@ -32,6 +32,7 @@ const packages = [
         pax: '30 pax',
         bestPrice: true,
         type: 'Wedding Package',
+        slug: 'bunga-rampai-menteng'
     },
     {
         name: 'Barn Event Hire Surabaya All in Package',
@@ -45,6 +46,7 @@ const packages = [
         pax: '',
         bestPrice: true,
         type: 'Wedding Package',
+        slug: 'barn-event-hire'
     },
     {
         name: 'Romantic Engagement at The Beach',
@@ -58,6 +60,7 @@ const packages = [
         pax: '2 pax',
         bestPrice: false,
         type: 'Engagement Package',
+        slug: 'romantic-engagement'
     },
 ];
 
@@ -161,7 +164,7 @@ export default function AllInclusivePackagePage() {
                                     data-ai-hint="wedding deals promotion"
                                   />
                                    <div className="absolute inset-0 bg-black bg-opacity-10 flex flex-col items-start justify-center p-6">
-                                     <h2 className="text-gray-800 font-bold text-2xl md:text-3xl">bridestory<span className="text-yellow-500">deals</span></h2>
+                                     <h2 className="text-foreground font-bold text-2xl md:text-3xl">bridestory<span className="text-yellow-500">deals</span></h2>
                                      <p className="text-gray-700 text-md md:text-lg mt-1">Produk & Jasa Pernikahan Serba Untung!</p>
                                      <Button className="mt-4 bg-yellow-400 text-black hover:bg-yellow-500 rounded-full text-xs md:text-sm">Cari Deals Sekarang!</Button>
                                   </div>
@@ -300,32 +303,34 @@ export default function AllInclusivePackagePage() {
 
                     <div className="px-3 md:px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {filteredPackages.map((pkg, index) => (
-                            <Card key={index} className="rounded-lg overflow-hidden shadow-md bg-card">
-                               <div className="relative">
-                                 <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={pkg.hint} />
-                                  <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
-                                  {pkg.bestPrice && (
-                                    <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
-                                        <Star size={12} className="mr-1 fill-white" />
-                                        Best Price
+                            <Link href={`/store/package-detail?package=${pkg.slug}`} key={index}>
+                                <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full">
+                                <div className="relative">
+                                    <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={pkg.hint} />
+                                    <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
+                                    {pkg.bestPrice && (
+                                        <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
+                                            <Star size={12} className="mr-1 fill-white" />
+                                            Best Price
+                                        </div>
+                                    )}
+                                </div>
+                                <CardContent className="p-3 space-y-1">
+                                    <div className="flex items-center text-xs text-muted-foreground">
+                                        <MapPin size={12} className="mr-1" /> {pkg.location}
                                     </div>
-                                  )}
-                               </div>
-                               <CardContent className="p-3 space-y-1">
-                                   <div className="flex items-center text-xs text-muted-foreground">
-                                       <MapPin size={12} className="mr-1" /> {pkg.location}
-                                   </div>
-                                   <h3 className="text-md font-bold">{pkg.name}</h3>
-                                   <p className="text-xs text-muted-foreground truncate">{pkg.vendor}</p>
-                                   {pkg.originalPrice && <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>}
-                                   {pkg.discountedPrice && <p className="text-lg font-bold text-foreground">{pkg.discountedPrice}</p>}
-                                   {pkg.pax && (
-                                     <div className="pt-2">
-                                       <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full">{pkg.pax}</span>
-                                     </div>
-                                   )}
-                               </CardContent>
-                            </Card>
+                                    <h3 className="text-md font-bold">{pkg.name}</h3>
+                                    <p className="text-xs text-muted-foreground truncate">{pkg.vendor}</p>
+                                    {pkg.originalPrice && <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>}
+                                    {pkg.discountedPrice && <p className="text-lg font-bold text-foreground">{pkg.discountedPrice}</p>}
+                                    {pkg.pax && (
+                                        <div className="pt-2">
+                                        <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full">{pkg.pax}</span>
+                                        </div>
+                                    )}
+                                </CardContent>
+                                </Card>
+                            </Link>
                         ))}
                     </div>
                 </main>
