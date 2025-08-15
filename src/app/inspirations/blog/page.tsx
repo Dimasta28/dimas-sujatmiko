@@ -121,7 +121,7 @@ export default function BlogPage() {
                 </div>
             </header>
 
-            <main className="p-4 space-y-4">
+            <main className="space-y-4 pt-4">
                  <Carousel
                   opts={{
                     align: "start",
@@ -129,8 +129,8 @@ export default function BlogPage() {
                   }}
                   className="w-full"
                 >
-                  <CarouselContent>
-                    {filters.map((filter) => (
+                  <CarouselContent className="px-4">
+                    {filters.map((filter, index) => (
                       <CarouselItem key={filter} className="basis-auto">
                         <Button
                           variant={activeFilter === filter ? "default" : "outline"}
@@ -148,44 +148,45 @@ export default function BlogPage() {
                   </CarouselContent>
                 </Carousel>
 
-                {featuredArticle && (
-                    <Card className="overflow-hidden rounded-lg shadow-sm">
-                        <CardContent className="p-0">
-                            <div className="relative">
-                                <Image src={featuredArticle.image} alt={featuredArticle.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={featuredArticle.hint}/>
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                                <div className="absolute bottom-0 left-0 p-4 text-white">
-                                    <p className="text-sm">{featuredArticle.category}</p>
-                                    <h2 className="text-xl font-bold">{featuredArticle.title}</h2>
-                                    <p className="text-xs mt-1">{featuredArticle.date} | {featuredArticle.views}</p>
+                <div className="p-4 space-y-4">
+                    {featuredArticle && (
+                        <Card className="overflow-hidden rounded-lg shadow-sm">
+                            <CardContent className="p-0">
+                                <div className="relative">
+                                    <Image src={featuredArticle.image} alt={featuredArticle.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={featuredArticle.hint}/>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                    <div className="absolute bottom-0 left-0 p-4 text-white">
+                                        <p className="text-sm">{featuredArticle.category}</p>
+                                        <h2 className="text-xl font-bold">{featuredArticle.title}</h2>
+                                        <p className="text-xs mt-1">{featuredArticle.date} | {featuredArticle.views}</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="p-4 bg-white">
-                                <p className="text-sm text-gray-600">
-                                    {featuredArticle.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
-                                </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                )}
-
-                <div className="space-y-4">
-                    {otherArticles.map((article, index) => (
-                        <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                           <CardContent className="p-0 flex">
-                               <div className="w-1/3">
-                                <Image src={article.image} alt={article.title} width={300} height={200} className="object-cover h-full w-full" data-ai-hint={article.hint}/>
-                               </div>
-                               <div className="p-3 w-2/3 bg-white">
-                                    <p className="text-xs text-gray-500">{article.category}</p>
-                                    <h3 className="text-sm font-semibold leading-tight mt-1">{article.title}</h3>
-                                    <p className="text-xs text-gray-400 mt-1">{article.date} | {article.views}</p>
-                               </div>
-                           </CardContent>
+                                <div className="p-4 bg-white">
+                                    <p className="text-sm text-gray-600">
+                                        {featuredArticle.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
+                                    </p>
+                                </div>
+                            </CardContent>
                         </Card>
-                    ))}
-                </div>
+                    )}
 
+                    <div className="space-y-4">
+                        {otherArticles.map((article, index) => (
+                            <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
+                               <CardContent className="p-0 flex">
+                                   <div className="w-1/3">
+                                    <Image src={article.image} alt={article.title} width={300} height={200} className="object-cover h-full w-full" data-ai-hint={article.hint}/>
+                                   </div>
+                                   <div className="p-3 w-2/3 bg-white">
+                                        <p className="text-xs text-gray-500">{article.category}</p>
+                                        <h3 className="text-sm font-semibold leading-tight mt-1">{article.title}</h3>
+                                        <p className="text-xs text-gray-400 mt-1">{article.date} | {article.views}</p>
+                                   </div>
+                               </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                </div>
             </main>
 
             <div className="fixed bottom-24 right-4 z-20">

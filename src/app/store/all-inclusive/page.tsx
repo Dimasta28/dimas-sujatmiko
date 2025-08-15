@@ -168,7 +168,7 @@ export default function AllInclusivePackagePage() {
                     </CarouselContent>
                 </Carousel>
                 
-                <div className="px-3">
+                
                    <Carousel
                     opts={{
                       align: "start",
@@ -176,7 +176,7 @@ export default function AllInclusivePackagePage() {
                     }}
                     className="w-full"
                   >
-                    <CarouselContent>
+                    <CarouselContent className="px-3">
                       {filterOptions.map((filter) => (
                         <CarouselItem key={filter} className="basis-auto">
                           <Button
@@ -194,7 +194,7 @@ export default function AllInclusivePackagePage() {
                       ))}
                     </CarouselContent>
                   </Carousel>
-                </div>
+                
 
                 <div className="px-3 flex space-x-2">
                     <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>

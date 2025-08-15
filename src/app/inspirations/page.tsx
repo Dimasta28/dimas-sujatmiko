@@ -105,7 +105,7 @@ export default function InspirationsPage() {
                 </div>
             </header>
 
-            <main className="p-4 space-y-4">
+            <main className="space-y-4 pt-4">
                 <Carousel
                   opts={{
                     align: "start",
@@ -113,7 +113,7 @@ export default function InspirationsPage() {
                   }}
                   className="w-full"
                 >
-                  <CarouselContent>
+                  <CarouselContent className="px-4">
                     {filterOptions.map((filter) => (
                       <CarouselItem key={filter} className="basis-auto">
                         <Button
@@ -132,26 +132,28 @@ export default function InspirationsPage() {
                   </CarouselContent>
                 </Carousel>
 
-                {filteredArticles.map((article, index) => (
-                    <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                        <CardContent className="p-0">
-                            <div className="relative">
-                                <Image src={article.image} alt={article.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={article.hint}/>
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                                <div className="absolute bottom-0 left-0 p-4 text-white">
-                                    <p className="text-sm">{article.category}</p>
-                                    <h2 className="text-xl font-bold">{article.title}</h2>
-                                    <p className="text-xs mt-1">{article.date} | {article.views}</p>
+                <div className="p-4 space-y-4">
+                    {filteredArticles.map((article, index) => (
+                        <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
+                            <CardContent className="p-0">
+                                <div className="relative">
+                                    <Image src={article.image} alt={article.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={article.hint}/>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                    <div className="absolute bottom-0 left-0 p-4 text-white">
+                                        <p className="text-sm">{article.category}</p>
+                                        <h2 className="text-xl font-bold">{article.title}</h2>
+                                        <p className="text-xs mt-1">{article.date} | {article.views}</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="p-4 bg-white">
-                                <p className="text-sm text-gray-600">
-                                    {article.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
-                                </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                ))}
+                                <div className="p-4 bg-white">
+                                    <p className="text-sm text-gray-600">
+                                        {article.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
+                                    </p>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
             </main>
 
             <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
