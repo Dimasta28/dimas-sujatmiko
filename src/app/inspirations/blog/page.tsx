@@ -38,7 +38,35 @@ const allArticles = [
         description: 'Konsep Nusantara menjadi pilihan Narrel & Tristan untuk mengabadikan momen cinta mereka sebelum pernikahan.',
         featured: false,
     },
+     {
+        category: 'Wedding Ideas',
+        title: 'Top 10 Wedding Color Palettes for 2025',
+        date: 'Aug 01, 2025',
+        views: '120 views',
+        image: 'https://placehold.co/300x200.png',
+        hint: 'wedding color palette',
+        description: 'Get inspired by the latest color trends for your wedding day. From earthy tones to vibrant hues.',
+        featured: false,
+    },
+    {
+        category: 'Real Weddings',
+        title: 'A Modern Fairytale: Sarah & Tom\'s Downtown Wedding',
+        date: 'Jul 28, 2025',
+        views: '250 views',
+        image: 'https://placehold.co/300x200.png',
+        hint: 'modern city wedding',
+        description: 'A beautiful blend of modern architecture and romantic details in the heart of the city.',
+        featured: false,
+    }
 ];
+
+const tabs = [
+    { name: 'Blog', href: '/inspirations/blog' },
+    { name: 'Inspirations', href: '/inspirations' },
+    { name: 'Events', href: '#' },
+];
+
+const filters = ['All Articles', 'Real Weddings', 'Wedding Ideas', 'Pre-Weddings'];
 
 export default function BlogPage() {
     const [activeTab, setActiveTab] = useState('Blog');
@@ -75,25 +103,26 @@ export default function BlogPage() {
                     </div>
                 </div>
                 <div className="flex justify-around border-b">
-                    {['Blog', 'Inspirations', 'Events'].map(tab => (
-                        <button
-                            key={tab}
-                            onClick={() => setActiveTab(tab)}
-                            className={`py-3 text-sm font-medium ${activeTab === tab ? 'text-primary border-b-2 border-primary' : 'text-gray-500'}`}
-                        >
-                            {tab}
-                        </button>
+                    {tabs.map(tab => (
+                        <Link key={tab.name} href={tab.href} className="flex-grow">
+                             <button
+                                onClick={() => setActiveTab(tab.name)}
+                                className={`w-full py-3 text-sm font-medium ${activeTab === tab.name ? 'text-primary border-b-2 border-primary' : 'text-gray-500'}`}
+                            >
+                                {tab.name}
+                            </button>
+                        </Link>
                     ))}
                 </div>
             </header>
 
             <main className="p-4 space-y-4">
-                <div className="flex space-x-2">
-                    {['All Articles', 'Real Weddings'].map(filter => (
+                <div className="flex space-x-2 overflow-x-auto pb-2">
+                    {filters.map(filter => (
                         <Button
                             key={filter}
                             variant={activeFilter === filter ? 'default' : 'outline'}
-                            className="rounded-full h-8"
+                            className="rounded-full h-8 flex-shrink-0"
                             onClick={() => setActiveFilter(filter)}
                         >
                             {filter}
