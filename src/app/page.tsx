@@ -53,6 +53,42 @@ export default function Home() {
                   </Card>
                 </div>
               </CarouselItem>
+              <CarouselItem>
+                <div className="p-1">
+                  <Card>
+                    <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-lg">
+                      <Image
+                        src="https://placehold.co/600x300.png"
+                        alt="Digital Invitation"
+                        width={600}
+                        height={300}
+                        className="w-full h-full object-cover"
+                        data-ai-hint="wedding invitation"
+                      />
+                      <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-6">
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+              <CarouselItem>
+                <div className="p-1">
+                  <Card>
+                    <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-lg">
+                      <Image
+                        src="https://placehold.co/600x300.png"
+                        alt="Wedding Inspiration"
+                        width={600}
+                        height={300}
+                        className="w-full h-full object-cover"
+                        data-ai-hint="wedding decoration"
+                      />
+                      <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-6">
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
             </CarouselContent>
           </Carousel>
           
