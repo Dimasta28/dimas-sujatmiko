@@ -171,15 +171,13 @@ export default function StorePage() {
                 </Button>
             </div>
 
-            <div className="px-4 grid grid-cols-4 gap-2 text-center">
+            <div className="px-4 grid grid-cols-4 gap-2 text-center md:flex md:justify-around md:gap-8">
                 {categories.map((category, index) => (
-                    <Link href={category.link} key={index}>
-                      <div className="flex flex-col items-center">
-                          <div className="bg-primary/10 text-primary rounded-lg p-3 aspect-square flex items-center justify-center w-full">
+                    <Link href={category.link} key={index} className="flex flex-col items-center space-y-2">
+                          <div className="bg-primary/10 text-primary rounded-full p-4 md:p-3 flex items-center justify-center">
                             {category.icon}
                           </div>
-                          <span className="text-xs mt-1">{category.name}</span>
-                      </div>
+                          <span className="text-xs text-center">{category.name}</span>
                     </Link>
                 ))}
             </div>
@@ -203,14 +201,14 @@ export default function StorePage() {
                         <CarouselContent className="-ml-2 md:ml-0">
                             {allInclusivePackages.map((pkg, index) => (
                                  <CarouselItem key={index} className="pl-4 basis-3/4 md:basis-1/3 lg:basis-1/5 md:pl-2">
-                                    <Card className="rounded-lg overflow-hidden relative">
+                                    <Card className="rounded-lg overflow-hidden relative bg-card">
                                         <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
                                         <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-square" data-ai-hint={pkg.hint} />
                                         <CardContent className="p-3 space-y-1">
                                             <div className="flex items-center text-xs text-muted-foreground">
                                                 <MapPin size={12} className="mr-1" /> {pkg.location}
                                             </div>
-                                            <h3 className="text-sm font-bold truncate">{pkg.name}</h3>
+                                            <h3 className="text-sm font-bold truncate text-foreground">{pkg.name}</h3>
                                             <p className="text-xs text-muted-foreground">{pkg.vendor}</p>
                                             <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>
                                             <p className="text-sm font-bold text-red-600">{pkg.discountedPrice}</p>
