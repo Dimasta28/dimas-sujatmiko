@@ -7,7 +7,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -206,7 +206,8 @@ export default function AllInclusivePackagePage() {
                         <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh]">
                             <SheetHeader className="text-left relative py-4">
                                <div className="flex justify-center items-center relative">
-                                <SheetTitle>Filters</SheetTitle>
+                                <SheetTitle className="sr-only">Filters</SheetTitle>
+                                <h3 className="text-lg font-semibold">Filters</h3>
                                </div>
                                <Button variant="ghost" onClick={() => setFilterSheetOpen(false)} className="absolute top-2 right-2 px-2 py-1 h-auto">
                                 <X size={20} />
@@ -281,6 +282,3 @@ export default function AllInclusivePackagePage() {
             </main>
         </div>
     );
-
-    
-    
