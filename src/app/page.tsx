@@ -13,7 +13,7 @@ import Link from 'next/link';
 export default function Home() {
   return (
     <div className="bg-white text-gray-800 font-sans pb-20 w-full">
-      <header className="flex justify-between items-center p-1">
+      <header className="flex justify-between items-center p-2">
         <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
           <Search className="text-gray-500" size={20} />
           <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
@@ -31,7 +31,7 @@ export default function Home() {
         </div>
       </header>
       
-      <main className="p-4 space-y-6">
+      <main className="space-y-6 p-4">
         <Carousel className="w-full -mx-4">
           <CarouselContent>
             <CarouselItem>
@@ -91,7 +91,7 @@ export default function Home() {
           </CarouselContent>
         </Carousel>
         
-        <div>
+        <div className="space-y-4">
           <div className="grid grid-cols-4 gap-2 text-center">
             <div className="flex flex-col items-center">
               <div className="bg-pink-100 rounded-full p-3">
@@ -120,7 +120,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div>
+        <div className="space-y-4">
           <div className="flex justify-between items-center mb-2">
               <h2 className="font-bold">Find Vendors</h2>
               <Button variant="link" className="text-pink-500">See all</Button>
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div>
+        <div className="space-y-4">
           <h2 className="font-bold mb-2">Venue Recommendations</h2>
           <div className="space-y-2">
               {[
