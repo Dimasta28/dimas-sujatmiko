@@ -1,4 +1,5 @@
 
+'use client';
 import Link from 'next/link';
 import { Home as HomeIcon, Users, Store, Heart, User, Search, ShoppingBag, Bell, MessageCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -8,6 +9,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import React, { useState } from 'react';
 
 const featuredProducts = [
     { name: 'Elegant Wedding Gown', price: 'IDR 25,000,000', image: 'https://placehold.co/600x300.png', hint: 'wedding gown' },
@@ -25,21 +27,29 @@ const products = [
 ]
 
 export default function StorePage() {
+  const [searchQuery, setSearchQuery] = useState('');
+
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
         <header className="flex justify-between items-center p-2 sticky top-0 bg-white z-10 shadow-sm">
             <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
                 <Search className="text-gray-500" size={20} />
-                <input type="text" placeholder="Search in Store" className="bg-transparent ml-2 focus:outline-none w-full" />
+                <input 
+                  type="text" 
+                  placeholder="Search in Store" 
+                  className="bg-transparent ml-2 focus:outline-none w-full"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
             </div>
             <div className="flex items-center space-x-2">
-                <ShoppingBag className="text-gray-600" />
+                <ShoppingBag className="text-gray-600" onClick={() => console.log('Shopping bag clicked')} />
                 <div className="relative">
-                    <Bell className="text-gray-600" />
+                    <Bell className="text-gray-600" onClick={() => console.log('Notifications clicked')} />
                     <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
                 </div>
                 <div className="relative">
-                    <MessageCircle className="text-gray-600" />
+                    <MessageCircle className="text-gray-600" onClick={() => console.log('Messages clicked')} />
                     <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
                 </div>
             </div>
@@ -74,7 +84,7 @@ export default function StorePage() {
             </Carousel>
             
             <div className="grid grid-cols-2 gap-4">
-                {products.map((product, index) => (
+                {products.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase())).map((product, index) => (
                     <Card key={index} className="rounded-lg overflow-hidden">
                         <Image src={product.image} alt={product.name} width={400} height={400} className="w-full object-cover aspect-square" data-ai-hint={product.hint} />
                         <CardContent className="p-2">
