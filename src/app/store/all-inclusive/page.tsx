@@ -88,6 +88,7 @@ const categories = [
     { name: 'Honeymoon', icon: <Plane size={24} /> },
 ];
 
+
 export default function AllInclusivePackagePage() {
     const [activeFilter, setActiveFilter] = useState('All');
     const [selectedCategory, setSelectedCategory] = useState('All Inclusive Package');
@@ -112,7 +113,7 @@ export default function AllInclusivePackagePage() {
                         <DropdownMenuTrigger asChild>
                             <Button variant="ghost" className="p-0 h-auto">
                                 <div className="flex flex-col items-start">
-                                    <span className="text-xs text-gray-500">Vendor Category</span>
+                                    <span className="text-xs text-gray-500">Category</span>
                                     <div className="flex items-center">
                                       <h1 className="text-lg font-bold">{selectedCategory}</h1>
                                       <ChevronDown className="h-4 w-4 ml-1" />
