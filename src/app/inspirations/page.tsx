@@ -2,6 +2,11 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
 import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, MessageSquareQuote } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -52,6 +57,8 @@ const tabs = [
     { name: 'Events', href: '#' },
 ];
 
+const filterOptions = ['All Articles', 'Real Weddings', 'Wedding Ideas', 'Pre-Weddings'];
+
 
 export default function InspirationsPage() {
     const [activeTab, setActiveTab] = useState('Inspirations');
@@ -99,18 +106,31 @@ export default function InspirationsPage() {
             </header>
 
             <main className="p-4 space-y-4">
-                <div className="flex space-x-2 overflow-x-auto pb-2">
-                    {['All Articles', 'Real Weddings', 'Wedding Ideas', 'Pre-Weddings'].map(filter => (
+                <Carousel
+                  opts={{
+                    align: "start",
+                    dragFree: true,
+                  }}
+                  className="w-full"
+                >
+                  <CarouselContent>
+                    {filterOptions.map((filter) => (
+                      <CarouselItem key={filter} className="basis-auto">
                         <Button
-                            key={filter}
-                            variant={activeFilter === filter ? 'default' : 'outline'}
-                            className="rounded-full h-8 flex-shrink-0"
-                            onClick={() => setActiveFilter(filter)}
+                          variant={activeFilter === filter ? "default" : "outline"}
+                          className={`rounded-full text-sm font-normal h-8 px-4 ${
+                            activeFilter === filter
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-white text-gray-700"
+                          }`}
+                          onClick={() => setActiveFilter(filter)}
                         >
-                            {filter}
+                          {filter}
                         </Button>
+                      </CarouselItem>
                     ))}
-                </div>
+                  </CarouselContent>
+                </Carousel>
 
                 {filteredArticles.map((article, index) => (
                     <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
