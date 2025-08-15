@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/carousel";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ChevronRight, Heart, Minus, Plus, Share2, Star } from "lucide-react";
+import { ChevronRight, Heart, Minus, Plus, Share2, Star, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -50,7 +50,23 @@ export default function PackageDetailPage() {
     return (
         <div className="bg-background text-foreground">
             <Header />
-            <div className="container mx-auto px-0 md:px-4 py-8">
+             <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
+                    <div className="flex items-center gap-4">
+                        <Link href="/store/all-inclusive">
+                            <ArrowLeft className="cursor-pointer" />
+                        </Link>
+                        <h1 className="text-lg font-semibold truncate">{packageData.name}</h1>
+                    </div>
+                     <div className="flex gap-2">
+                        <Button variant="ghost" size="icon">
+                            <Share2 size={20} />
+                        </Button>
+                        <Button variant="ghost" size="icon">
+                            <Heart size={20} />
+                        </Button>
+                    </div>
+                </header>
+            <div className="container mx-auto px-0 md:px-4 md:py-8">
                 <div className="hidden md:flex items-center text-sm text-muted-foreground mb-4">
                     <Link href="/store" className="hover:text-primary">Store</Link>
                     <ChevronRight size={16} className="mx-1" />
@@ -84,7 +100,7 @@ export default function PackageDetailPage() {
                         </Card>
                         
                         <div className="mt-6 px-4 md:px-0">
-                             <h1 className="text-2xl md:text-3xl font-bold">{packageData.name}</h1>
+                             <h1 className="text-2xl md:text-3xl font-bold hidden md:block">{packageData.name}</h1>
                             <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mt-2 text-sm text-muted-foreground">
                                 <span>{packageData.vendor}</span>
                                 <div className="flex items-center gap-1">
@@ -103,7 +119,7 @@ export default function PackageDetailPage() {
                                     <TabsTrigger value="terms">Termin</TabsTrigger>
                                 </TabsList>
                             </div>
-                            <div className="px-4 md:px-0">
+                            <div className="px-4 md:px-0 py-4">
                                 <TabsContent value="overview" className="mt-4 text-muted-foreground">
                                 {packageData.overview}
                                 </TabsContent>
@@ -131,68 +147,74 @@ export default function PackageDetailPage() {
                     {/* Right Column */}
                     <div className="lg:col-span-1">
                         <div className="p-4 md:p-0">
-                            <Card className="sticky top-24">
-                            <CardHeader>
-                                <div className="flex justify-between items-center">
-                                        <span className="bg-primary/10 text-primary text-xs font-semibold px-2 py-1 rounded-full">{packageData.pax}</span>
-                                        <div className="flex gap-2">
-                                            <Button variant="outline" size="icon">
-                                                <Share2 size={18} />
-                                            </Button>
-                                            <Button variant="outline" size="icon">
-                                                <Heart size={18} />
-                                            </Button>
-                                        </div>
-                                </div>
-                                <div className="mt-4">
-                                        <span className="text-sm text-muted-foreground line-through">{packageData.originalPrice}</span>
+                            <div className="hidden md:block">
+                               <Card className="sticky top-24">
+                                <CardHeader>
+                                    <div className="flex justify-between items-center">
+                                            <span className="bg-primary/10 text-primary text-xs font-semibold px-2 py-1 rounded-full">{packageData.pax}</span>
+                                            <div className="flex gap-2">
+                                                <Button variant="outline" size="icon">
+                                                    <Share2 size={18} />
+                                                </Button>
+                                                <Button variant="outline" size="icon">
+                                                    <Heart size={18} />
+                                                </Button>
+                                            </div>
+                                    </div>
+                                    <div className="mt-4">
+                                            <span className="text-sm text-muted-foreground line-through">{packageData.originalPrice}</span>
+                                            <div className="flex justify-between items-center">
+                                                <p className="text-2xl font-bold text-primary">{packageData.discountedPrice}</p>
+                                                <div className="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
+                                                    <Star size={12} className="mr-1 fill-white" />
+                                                    Best Price
+                                                </div>
+                                            </div>
+                                    </div>
+                                </CardHeader>
+                                <CardContent>
+                                    <Separator />
+                                    <Accordion type="single" collapsible className="w-full">
+                                        <AccordionItem value="item-1">
+                                            <AccordionTrigger>Wedding Points</AccordionTrigger>
+                                            <AccordionContent>
+                                            Earn points with this purchase to redeem for other wedding needs.
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                        <AccordionItem value="item-2">
+                                            <AccordionTrigger>0% Installment</AccordionTrigger>
+                                            <AccordionContent>
+                                            Pay with 0% installments using selected credit cards.
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                        </Accordion>
+                                        <Separator className="my-4" />
                                         <div className="flex justify-between items-center">
-                                            <p className="text-2xl font-bold text-primary">{packageData.discountedPrice}</p>
-                                            <div className="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
-                                                <Star size={12} className="mr-1 fill-white" />
-                                                Best Price
+                                            <span className="font-semibold">Jumlah</span>
+                                            <div className="flex items-center gap-2">
+                                                <Button variant="outline" size="icon" className="w-8 h-8">
+                                                    <Minus size={16} />
+                                                </Button>
+                                                <span className="font-bold w-8 text-center">1</span>
+                                                <Button variant="outline" size="icon" className="w-8 h-8">
+                                                    <Plus size={16} />
+                                                </Button>
                                             </div>
                                         </div>
-                                </div>
-                            </CardHeader>
-                            <CardContent>
-                                <Separator />
-                                <Accordion type="single" collapsible className="w-full">
-                                    <AccordionItem value="item-1">
-                                        <AccordionTrigger>Wedding Points</AccordionTrigger>
-                                        <AccordionContent>
-                                        Earn points with this purchase to redeem for other wedding needs.
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                    <AccordionItem value="item-2">
-                                        <AccordionTrigger>0% Installment</AccordionTrigger>
-                                        <AccordionContent>
-                                        Pay with 0% installments using selected credit cards.
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                    </Accordion>
-                                    <Separator className="my-4" />
-                                    <div className="flex justify-between items-center">
-                                        <span className="font-semibold">Jumlah</span>
-                                        <div className="flex items-center gap-2">
-                                            <Button variant="outline" size="icon" className="w-8 h-8">
-                                                <Minus size={16} />
-                                            </Button>
-                                            <span className="font-bold w-8 text-center">1</span>
-                                            <Button variant="outline" size="icon" className="w-8 h-8">
-                                                <Plus size={16} />
-                                            </Button>
-                                        </div>
-                                    </div>
-                            </CardContent>
-                            <CardFooter className="flex flex-col gap-3">
-                                <Button variant="outline" className="w-full">Chat</Button>
-                                <Button className="w-full bg-primary">Pesan Sekarang</Button>
-                            </CardFooter>
-                            </Card>
+                                </CardContent>
+                                <CardFooter className="flex flex-col gap-3">
+                                    <Button variant="outline" className="w-full">Chat</Button>
+                                    <Button className="w-full bg-primary">Pesan Sekarang</Button>
+                                </CardFooter>
+                                </Card>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
+             <div className="md:hidden fixed bottom-0 left-0 right-0 bg-background border-t p-4 flex gap-4">
+                <Button variant="outline" className="w-1/2">Chat</Button>
+                <Button className="w-1/2 bg-primary">Pesan Sekarang</Button>
             </div>
         </div>
     );
