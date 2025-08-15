@@ -8,7 +8,7 @@ import { Search, ShoppingBag, Bell, MessageCircle, ChevronRight, Flower2, Utensi
 import Image from "next/image";
 import Link from 'next/link';
 import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
-import React from "react";
+import React, { useState } from "react";
 
 const categories = [
     { name: "All Vendors", image: "https://placehold.co/300x200.png", hint: "wedding guests" },
@@ -20,6 +20,22 @@ const categories = [
 ];
 
 export default function VendorsPage() {
+  const [searchOptions, setSearchOptions] = useState({
+    category: 'All Categories',
+    location: 'Indonesia',
+    budget: 'All Budgets',
+    bridestoryPay: 'none',
+    dealsOnly: 'none',
+  });
+
+  const handleBridestoryPayChange = (value: string) => {
+    setSearchOptions(prev => ({...prev, bridestoryPay: value}));
+  }
+
+  const handleDealsOnlyChange = (value: string) => {
+    setSearchOptions(prev => ({...prev, dealsOnly: value}));
+  }
+
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
       <header className="flex justify-between items-center p-2">
@@ -44,28 +60,30 @@ export default function VendorsPage() {
         <div>
           <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
           <div className="space-y-3">
-            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full">
-              All Categories <ChevronRight size={20} />
+            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
+              {searchOptions.category} <ChevronRight size={20} />
             </Button>
-            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full">
-              Indonesia <ChevronRight size={20} />
+            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Location clicked')}>
+              {searchOptions.location} <ChevronRight size={20} />
             </Button>
-            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full">
-              All Budgets <ChevronRight size={20} />
+            <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
+              {searchOptions.budget} <ChevronRight size={20} />
             </Button>
             
-            <RadioGroup defaultValue="none" className="space-y-3">
+            <RadioGroup value={searchOptions.bridestoryPay} onValueChange={handleBridestoryPayChange} className="space-y-3">
               <div className="flex items-center justify-between w-full p-3 border rounded-full">
                 <Label htmlFor="bridestory-pay" className="font-normal text-gray-600">Show Bridestory Pay vendors only</Label>
                 <RadioGroupItem value="bridestory-pay" id="bridestory-pay" />
               </div>
+            </RadioGroup>
+            <RadioGroup value={searchOptions.dealsOnly} onValueChange={handleDealsOnlyChange} className="space-y-3">
               <div className="flex items-center justify-between w-full p-3 border rounded-full">
                 <Label htmlFor="deals-only" className="font-normal text-gray-600">Only show vendors with Deals</Label>
                 <RadioGroupItem value="deals-only" id="deals-only" />
               </div>
             </RadioGroup>
 
-            <Button className="w-full bg-primary text-primary-foreground rounded-full h-12">Search Vendors</Button>
+            <Button className="w-full bg-primary text-primary-foreground rounded-full h-12" onClick={() => console.log('Search Vendors:', searchOptions)}>Search Vendors</Button>
           </div>
         </div>
 
