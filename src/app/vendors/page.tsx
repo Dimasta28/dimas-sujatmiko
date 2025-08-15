@@ -70,19 +70,6 @@ export default function VendorsPage() {
               {searchOptions.budget} <ChevronRight size={20} />
             </Button>
             
-            <RadioGroup value={searchOptions.bridestoryPay} onValueChange={handleBridestoryPayChange} className="space-y-3">
-              <div className="flex items-center justify-between w-full p-3 border rounded-full">
-                <Label htmlFor="bridestory-pay" className="font-normal text-gray-600">Show Bridestory Pay vendors only</Label>
-                <RadioGroupItem value="bridestory-pay" id="bridestory-pay" />
-              </div>
-            </RadioGroup>
-            <RadioGroup value={searchOptions.dealsOnly} onValueChange={handleDealsOnlyChange} className="space-y-3">
-              <div className="flex items-center justify-between w-full p-3 border rounded-full">
-                <Label htmlFor="deals-only" className="font-normal text-gray-600">Only show vendors with Deals</Label>
-                <RadioGroupItem value="deals-only" id="deals-only" />
-              </div>
-            </RadioGroup>
-
             <Button className="w-full bg-primary text-primary-foreground rounded-full h-12" onClick={() => console.log('Search Vendors:', searchOptions)}>Search Vendors</Button>
           </div>
         </div>
