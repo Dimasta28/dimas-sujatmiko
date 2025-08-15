@@ -1,4 +1,5 @@
 
+'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -6,6 +7,7 @@ import { Search, SlidersHorizontal, MapPin, ShoppingBag, Bell, MessageCircle } f
 import Image from "next/image";
 import Link from 'next/link';
 import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
+import React, { useState } from "react";
 
 
 const vendors = [
@@ -59,9 +61,15 @@ const vendors = [
   },
 ];
 
-const categories = [...new Set(vendors.map(vendor => vendor.category))];
+const categories = ['All', ...new Set(vendors.map(vendor => vendor.category))];
 
 export default function VendorsPage() {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const filteredVendors = selectedCategory === 'All' 
+    ? vendors 
+    : vendors.filter(vendor => vendor.category === selectedCategory);
+
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
       <header className="flex justify-between items-center p-2">
@@ -81,28 +89,39 @@ export default function VendorsPage() {
             </div>
           </div>
         </header>
-      <main className="p-4 space-y-6">
-        {categories.map(category => (
-            <div key={category}>
-                <h2 className="text-lg font-bold mb-4">{category}</h2>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-6">
-                {vendors.filter(vendor => vendor.category === category).map((vendor, index) => (
-                    <Card key={index} className="overflow-hidden">
-                        <Image src={vendor.image} alt={vendor.name} width={300} height={200} className="w-full object-cover" data-ai-hint={vendor.hint}/>
-                        <CardContent className="p-2">
-                            <p className="text-xs text-pink-500">{vendor.category}</p>
-                            <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
-                            <div className="flex items-center text-xs text-gray-500 mt-1">
-                                <MapPin size={12} className="mr-1"/>
-                                <span>{vendor.location}</span>
-                            </div>
-                            <p className="text-sm font-semibold mt-1">{vendor.price}</p>
-                        </CardContent>
-                    </Card>
+
+        <div className="p-4">
+            <div className="flex space-x-2 overflow-x-auto pb-2">
+                {categories.map(category => (
+                    <Button 
+                        key={category}
+                        variant={selectedCategory === category ? 'default' : 'outline'}
+                        onClick={() => setSelectedCategory(category)}
+                        className="rounded-full whitespace-nowrap"
+                    >
+                        {category}
+                    </Button>
                 ))}
-                </div>
             </div>
+        </div>
+
+      <main className="p-4 space-y-6">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6">
+        {filteredVendors.map((vendor, index) => (
+            <Card key={index} className="overflow-hidden">
+                <Image src={vendor.image} alt={vendor.name} width={300} height={200} className="w-full object-cover" data-ai-hint={vendor.hint}/>
+                <CardContent className="p-2">
+                    <p className="text-xs text-pink-500">{vendor.category}</p>
+                    <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
+                    <div className="flex items-center text-xs text-gray-500 mt-1">
+                        <MapPin size={12} className="mr-1"/>
+                        <span>{vendor.location}</span>
+                    </div>
+                    <p className="text-sm font-semibold mt-1">{vendor.price}</p>
+                </CardContent>
+            </Card>
         ))}
+        </div>
       </main>
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
           <div className="flex justify-around py-2">
