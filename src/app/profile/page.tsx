@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 export default function ProfilePage() {
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
-        <header className="p-4 text-center">
+        <header className="p-2 text-center sticky top-0 bg-white z-10 shadow-sm">
             <h1 className="text-xl font-bold">Profile</h1>
         </header>
         <main className="p-4">

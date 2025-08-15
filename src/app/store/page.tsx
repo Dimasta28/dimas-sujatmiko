@@ -27,7 +27,7 @@ const products = [
 export default function StorePage() {
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
-        <header className="flex justify-between items-center p-1 sticky top-0 bg-white z-10 shadow-sm">
+        <header className="flex justify-between items-center p-2 sticky top-0 bg-white z-10 shadow-sm">
             <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
                 <Search className="text-gray-500" size={20} />
                 <input type="text" placeholder="Search in Store" className="bg-transparent ml-2 focus:outline-none w-full" />
@@ -45,8 +45,8 @@ export default function StorePage() {
             </div>
         </header>
 
-        <main className="p-4">
-            <Carousel className="w-full mb-6">
+        <main className="p-4 space-y-6">
+            <Carousel className="w-full mb-6 -mx-0.5">
                 <CarouselContent>
                     {featuredProducts.map((product, index) => (
                         <CarouselItem key={index}>
