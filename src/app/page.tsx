@@ -139,14 +139,14 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-4 gap-4 text-center">
               {[
-                  { icon: <Building size={24} />, name: 'Venue' },
-                  { icon: <Camera size={24} />, name: 'Photo' },
-                  { icon: <Flower2 size={24} />, name: 'Decor' },
-                  { icon: <Utensils size={24} />, name: 'Catering' },
-                  { icon: <ListChecks size={24} />, name: 'Planner' },
-                  { icon: <Gift size={24} />, name: 'Gifts' },
-                  { icon: <Mail size={24} />, name: 'Invites' },
-                  { icon: <Sparkles size={24} />, name: 'More' },
+                  { icon: <Building size={24} className="text-gray-700" />, name: 'Venue' },
+                  { icon: <Camera size={24} className="text-gray-700" />, name: 'Photo' },
+                  { icon: <Flower2 size={24} className="text-gray-700" />, name: 'Decor' },
+                  { icon: <Utensils size={24} className="text-gray-700" />, name: 'Catering' },
+                  { icon: <ListChecks size={24} className="text-gray-700" />, name: 'Planner' },
+                  { icon: <Gift size={24} className="text-gray-700" />, name: 'Gifts' },
+                  { icon: <Mail size={24} className="text-gray-700" />, name: 'Invites' },
+                  { icon: <Sparkles size={24} className="text-gray-700" />, name: 'More' },
               ].map((item, index) => (
                   <Link href="/vendors" key={index}>
                     <div className="flex flex-col items-center">
@@ -214,5 +214,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
