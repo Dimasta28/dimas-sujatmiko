@@ -27,6 +27,14 @@ const vendors = [
     image: "https://placehold.co/600x400.png",
     hint: "modern ballroom"
   },
+    {
+    name: "Axioo Photography",
+    category: "Photography",
+    location: "Jakarta",
+    price: "IDR 50,000,000",
+    image: "https://placehold.co/600x400.png",
+    hint: "wedding photography"
+  },
   {
     name: "Caterindo",
     category: "Catering",
@@ -51,24 +59,17 @@ const vendors = [
     image: "https://placehold.co/600x400.png",
     hint: "wedding decoration"
   },
-    {
-    name: "Axioo Photography",
-    category: "Photography",
-    location: "Jakarta",
-    price: "IDR 50,000,000",
-    image: "https://placehold.co/600x400.png",
-    hint: "wedding photography"
-  },
 ];
 
-const categories = ['All', ...new Set(vendors.map(vendor => vendor.category))];
+const categories = [...new Set(vendors.map(vendor => vendor.category))];
 
 export default function VendorsPage() {
-  const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const filteredVendors = selectedCategory === 'All' 
-    ? vendors 
-    : vendors.filter(vendor => vendor.category === selectedCategory);
+  const vendorsByCategory = categories.reduce((acc, category) => {
+    acc[category] = vendors.filter(vendor => vendor.category === category);
+    return acc;
+  }, {} as Record<string, typeof vendors>);
+
 
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
@@ -90,38 +91,29 @@ export default function VendorsPage() {
           </div>
         </header>
 
-        <div className="p-4">
-            <div className="flex space-x-2 overflow-x-auto pb-2">
-                {categories.map(category => (
-                    <Button 
-                        key={category}
-                        variant={selectedCategory === category ? 'default' : 'outline'}
-                        onClick={() => setSelectedCategory(category)}
-                        className="rounded-full whitespace-nowrap"
-                    >
-                        {category}
-                    </Button>
-                ))}
-            </div>
-        </div>
-
       <main className="p-4 space-y-6">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-6">
-        {filteredVendors.map((vendor, index) => (
-            <Card key={index} className="overflow-hidden">
-                <Image src={vendor.image} alt={vendor.name} width={300} height={200} className="w-full object-cover" data-ai-hint={vendor.hint}/>
-                <CardContent className="p-2">
-                    <p className="text-xs text-pink-500">{vendor.category}</p>
-                    <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
-                    <div className="flex items-center text-xs text-gray-500 mt-1">
-                        <MapPin size={12} className="mr-1"/>
-                        <span>{vendor.location}</span>
-                    </div>
-                    <p className="text-sm font-semibold mt-1">{vendor.price}</p>
-                </CardContent>
-            </Card>
+        {categories.map(category => (
+          <div key={category}>
+            <h2 className="text-lg font-bold mb-4">{category}</h2>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6">
+              {vendorsByCategory[category].map((vendor, index) => (
+                  <Card key={index} className="overflow-hidden">
+                      <Image src={vendor.image} alt={vendor.name} width={300} height={200} className="w-full object-cover" data-ai-hint={vendor.hint}/>
+                      <CardContent className="p-2">
+                          <p className="text-xs text-pink-500">{vendor.category}</p>
+                          <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
+                          <div className="flex items-center text-xs text-gray-500 mt-1">
+                              <MapPin size={12} className="mr-1"/>
+                              <span>{vendor.location}</span>
+                          </div>
+                          <p className="text-sm font-semibold mt-1">{vendor.price}</p>
+                      </CardContent>
+                  </Card>
+              ))}
+            </div>
+          </div>
         ))}
-        </div>
+        
       </main>
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
           <div className="flex justify-around py-2">
