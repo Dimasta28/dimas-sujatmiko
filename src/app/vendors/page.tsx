@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Search, SlidersHorizontal, MapPin } from "lucide-react";
+import { Search, SlidersHorizontal, MapPin, ShoppingBag, Bell, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from 'next/link';
 import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
@@ -46,13 +46,23 @@ const vendors = [
 export default function VendorsPage() {
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
-      <header className="p-4">
-        <div className="flex items-center bg-gray-100 rounded-full px-4 py-2 mt-4">
+      <header className="flex justify-between items-center p-2">
+          <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
             <Search className="text-gray-500" size={20} />
-            <Input type="text" placeholder="Search vendors" className="bg-transparent ml-2 focus:outline-none w-full border-none" />
-            <SlidersHorizontal className="text-gray-500" size={20}/>
-        </div>
-      </header>
+            <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
+          </div>
+          <div className="flex items-center space-x-2">
+            <ShoppingBag className="text-gray-600" />
+            <div className="relative">
+              <Bell className="text-gray-600" />
+              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+            </div>
+            <div className="relative">
+              <MessageCircle className="text-gray-600" />
+              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+            </div>
+          </div>
+        </header>
       <main className="p-4">
         <div className="grid grid-cols-2 gap-4">
           {vendors.map((vendor, index) => (
