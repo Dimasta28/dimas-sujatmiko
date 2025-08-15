@@ -47,7 +47,6 @@ export default function VendorsPage() {
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
       <header className="p-4">
-        <h1 className="text-xl font-bold text-center">Vendors</h1>
         <div className="flex items-center bg-gray-100 rounded-full px-4 py-2 mt-4">
             <Search className="text-gray-500" size={20} />
             <Input type="text" placeholder="Search vendors" className="bg-transparent ml-2 focus:outline-none w-full border-none" />
