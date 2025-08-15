@@ -1,4 +1,11 @@
 import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -23,7 +30,30 @@ export default function Home() {
         </header>
         
         <main className="p-4">
-          {/* Konten utama akan ditambahkan di sini */}
+          <Carousel className="w-full">
+            <CarouselContent>
+              <CarouselItem>
+                <div className="p-1">
+                  <Card>
+                    <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-lg">
+                      <Image
+                        src="https://placehold.co/600x300.png"
+                        alt="Wedding Checklist"
+                        width={600}
+                        height={300}
+                        className="w-full h-full object-cover"
+                        data-ai-hint="wedding planning"
+                      />
+                      <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-6">
+                        <h2 className="text-white text-2xl font-bold">Your Wedding Checklist</h2>
+                        <p className="text-white text-sm">Stay organized and on track for your big day.</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+            </CarouselContent>
+          </Carousel>
         </main>
         
         <nav className="fixed bottom-0 left-0 right-0 bg-white border-t max-w-md mx-auto">
