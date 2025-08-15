@@ -1,5 +1,5 @@
 
-import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Building, ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail } from 'lucide-react';
+import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Building, ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -96,7 +96,7 @@ export default function Home() {
             <div className="grid grid-cols-4 gap-2 text-center">
               <div className="flex flex-col items-center">
                 <div className="bg-pink-100 rounded-full p-3">
-                  <Building size={24} className="text-pink-500" />
+                  <Globe size={24} className="text-pink-500" />
                 </div>
                 <span className="text-xs mt-1">Weddingsite</span>
               </div>
