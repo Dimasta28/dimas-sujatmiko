@@ -6,14 +6,13 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks } from "lucide-react";
+import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight, Switch } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Label } from "@/components/ui/label";
 
 const featuredContent = [
     { title: 'Trend, Inspirasi, & Tips Pernikahan', subtitle: 'Hanya di The Bridestory Blog', image: 'https://placehold.co/600x300.png', hint: 'wedding inspiration' },
@@ -91,7 +90,9 @@ const categories = [
 export default function AllInclusivePackagePage() {
     const [activeFilter, setActiveFilter] = useState('All');
     const [selectedCategory, setSelectedCategory] = useState('All Inclusive Package');
-    const [isSheetOpen, setSheetOpen] = useState(false);
+    const [isCategorySheetOpen, setCategorySheetOpen] = useState(false);
+    const [isFilterSheetOpen, setFilterSheetOpen] = useState(false);
+    const [flexiReschedule, setFlexiReschedule] = useState(false);
 
     const filteredPackages = packages.filter(pkg => {
         if (activeFilter === 'All') return true;
@@ -108,7 +109,7 @@ export default function AllInclusivePackagePage() {
                     <Link href="/store">
                       <ArrowLeft className="cursor-pointer" />
                     </Link>
-                    <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
+                    <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
                         <SheetTrigger asChild>
                             <Button variant="ghost" className="p-0 h-auto">
                                 <div className="flex flex-col items-start">
@@ -126,7 +127,7 @@ export default function AllInclusivePackagePage() {
                             </SheetHeader>
                             <div className="grid grid-cols-4 gap-4 py-4 text-center">
                                 {categories.map((category) => (
-                                    <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setSheetOpen(false); }}>
+                                    <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
                                         <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
                                             {category.icon}
                                         </div>
@@ -197,6 +198,52 @@ export default function AllInclusivePackagePage() {
                 </div>
 
                 <div className="px-3 flex space-x-2">
+                    <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
+                        <SheetTrigger asChild>
+                            <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8">
+                                <Filter size={16} className="mr-1" /> Filter
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh]">
+                            <SheetHeader className="text-left relative py-4">
+                               <div className="flex justify-center items-center relative">
+                                <h2 className="text-lg font-semibold">Filters</h2>
+                               </div>
+                               <Button variant="ghost" onClick={() => setFilterSheetOpen(false)} className="absolute top-2 right-2 px-2 py-1 h-auto">
+                                <X size={20} />
+                               </Button>
+                            </SheetHeader>
+                            <div className="flex-grow space-y-4 px-4">
+                                <div className="flex justify-between items-center cursor-pointer">
+                                    <Label className="text-base">Location</Label>
+                                    <div className="flex items-center text-gray-500">
+                                        <span>All Cities</span>
+                                        <ChevronRight size={20} />
+                                    </div>
+                                </div>
+                                <div className="flex justify-between items-center cursor-pointer">
+                                    <Label className="text-base">Guests</Label>
+                                    <ChevronRight size={20} className="text-gray-500" />
+                                </div>
+                                <div className="flex justify-between items-center cursor-pointer">
+                                    <Label className="text-base">Price</Label>
+                                    <ChevronRight size={20} className="text-gray-500" />
+                                </div>
+                                <div className="flex justify-between items-center">
+                                    <Label htmlFor="flexi-reschedule" className="text-base">Only show vendors with Flexi Reschedule</Label>
+                                    <Switch
+                                        id="flexi-reschedule"
+                                        checked={flexiReschedule}
+                                        onCheckedChange={setFlexiReschedule}
+                                    />
+                                </div>
+                            </div>
+                            <div className="px-4 py-4">
+                                <Button className="w-full bg-primary" onClick={() => setFilterSheetOpen(false)}>Apply Filters</Button>
+                            </div>
+                        </SheetContent>
+                    </Sheet>
+
                     <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Sort clicked')}>
                         <ArrowUpDown size={16} className="mr-1" /> Recommendation
                     </Button>
@@ -241,4 +288,5 @@ export default function AllInclusivePackagePage() {
             </div>
         </div>
     );
-}
+
+    
