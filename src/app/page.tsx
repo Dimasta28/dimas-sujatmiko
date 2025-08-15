@@ -15,6 +15,7 @@ import Link from 'next/link';
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 
 export default function Home() {
@@ -135,6 +136,8 @@ export default function Home() {
               </div>
             </div>
           </div>
+          
+          <Separator className="my-6" />
 
           <div className="space-y-4 p-4 md:p-0">
             <div className="flex justify-between items-center">
@@ -163,6 +166,8 @@ export default function Home() {
                 ))}
             </div>
           </div>
+
+          <Separator className="my-6" />
 
           <div className="space-y-4 p-4 md:p-0">
             <div className="flex justify-between items-center">

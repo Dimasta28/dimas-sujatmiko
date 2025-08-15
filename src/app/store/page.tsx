@@ -14,6 +14,7 @@ import {
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/Header';
+import { Separator } from '@/components/ui/separator';
 
 const categories = [
     { name: 'All Inclusive', icon: <Heart className="w-6 h-6" />, link: '/store/all-inclusive' },
@@ -189,6 +190,8 @@ export default function StorePage() {
                 </div>
             </div>
             
+            <Separator className="my-6" />
+
             <div className="space-y-4">
                 <div className="flex justify-between items-center px-4">
                     <h2 className="font-bold text-lg">All Inclusive Package</h2>
