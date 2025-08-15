@@ -49,7 +49,9 @@ export default function PackageDetailPage() {
 
     return (
         <div className="bg-background text-foreground">
-            <Header />
+            <div className="hidden md:block">
+              <Header />
+            </div>
              <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-4">
                         <Link href="/store/all-inclusive">
