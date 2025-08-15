@@ -10,10 +10,11 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin } from "lucide-react";
+import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const featuredContent = [
     { title: 'Trend, Inspirasi, & Tips Pernikahan', subtitle: 'Hanya di The Bridestory Blog', image: 'https://placehold.co/600x300.png', hint: 'wedding inspiration' },
@@ -64,9 +65,33 @@ const packages = [
 
 const filterOptions = ['All', 'Wedding Package', 'Engagement Package', 'Honeymoon', 'Photoshoot'];
 
+const categories = [
+    { name: 'Bridestory Exclusive Offer', icon: <span className="font-bold text-lg">b</span> },
+    { name: 'Wedding Accessories', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5"/><path d="M18.3 12a.3.3 0 0 1-.3-.3V7a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v4.7a.3.3 0 0 1-.3.3.3.3 0 0 1-.3-.3V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4.7a.3.3 0 0 1-.3.3Z"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m12 12 1 3 2-2.5-2-2.5-2 2.5 2 2.5Z"/></svg> },
+    { name: 'Favor & Gifts', icon: <Gift size={24} /> },
+    { name: 'Dress & Attire', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg> },
+    { name: 'Bridal', icon: <Heart size={24} /> },
+    { name: 'Online Services', icon: <Tv size={24} /> },
+    { name: 'Men\'s Formal Wear', icon: <Users size={24} /> },
+    { name: 'Wedding Planning', icon: <ListChecks size={24} /> },
+    { name: 'Hair & Makeup', icon: <Brush size={24} /> },
+    { name: 'Photography', icon: <Camera size={24} /> },
+    { name: 'Decoration & Lighting', icon: <Sparkles size={24} /> },
+    { name: 'Entertainment', icon: <Mic size={24} /> },
+    { name: 'Videography', icon: <Film size={24} /> },
+    { name: 'Food & Beverage', icon: <Utensils size={24} /> },
+    { name: 'Invitations', icon: <Briefcase size={24} /> },
+    { name: 'Venue', icon: <Briefcase size={24} /> },
+    { name: 'Men Accessories', icon: <Gem size={24} /> },
+    { name: 'Jewelry', icon: <Gem size={24} /> },
+    { name: 'Event Rentals', icon: <Briefcase size={24} /> },
+    { name: 'Honeymoon', icon: <Plane size={24} /> },
+];
+
 export default function AllInclusivePackagePage() {
     const [activeFilter, setActiveFilter] = useState('All');
     const [selectedCategory, setSelectedCategory] = useState('All Inclusive Package');
+    const [isSheetOpen, setSheetOpen] = useState(false);
 
     const filteredPackages = packages.filter(pkg => {
         if (activeFilter === 'All') return true;
@@ -163,9 +188,28 @@ export default function AllInclusivePackagePage() {
                 </div>
 
                 <div className="px-3 flex space-x-2">
-                    <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Filter clicked')}>
-                        <Filter size={16} className="mr-1" /> Filter
-                    </Button>
+                    <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
+                        <SheetTrigger asChild>
+                            <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8">
+                                <Filter size={16} className="mr-1" /> Filter
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent side="bottom" className="rounded-t-2xl h-[90vh]">
+                            <SheetHeader className="text-left">
+                                <SheetTitle className="text-center">Select Category</SheetTitle>
+                            </SheetHeader>
+                            <div className="grid grid-cols-4 gap-4 py-4 text-center">
+                                {categories.map((category) => (
+                                    <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { console.log(category.name); setSheetOpen(false); }}>
+                                        <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
+                                            {category.icon}
+                                        </div>
+                                        <span className="text-xs mt-2">{category.name}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </SheetContent>
+                    </Sheet>
                     <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Sort clicked')}>
                         <ArrowUpDown size={16} className="mr-1" /> Recommendation
                     </Button>
