@@ -106,35 +106,37 @@ export default function AllInclusivePackagePage() {
     return (
         <div className="bg-gray-50 text-gray-800 font-sans min-h-screen pb-20 relative">
             <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm">
-                <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
-                    <SheetTrigger asChild>
-                        <Button variant="ghost" className="p-0 h-auto flex items-center gap-2">
-                            <ArrowLeft className="cursor-pointer" />
-                            <div className="flex flex-col items-start">
+                <div className="flex items-center gap-2">
+                    <Link href="/store">
+                        <ArrowLeft className="cursor-pointer" />
+                    </Link>
+                    <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
+                        <SheetTrigger asChild>
+                            <Button variant="ghost" className="p-0 h-auto flex flex-col items-start">
                                 <span className="text-xs text-gray-500">Category</span>
                                 <div className="flex items-center">
                                   <h1 className="text-lg font-bold">{selectedCategory}</h1>
                                   <ChevronDown className="h-4 w-4 ml-1" />
                                 </div>
-                            </div>
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent side="bottom" className="rounded-t-2xl h-[90vh]">
-                        <SheetHeader className="text-left">
-                            <SheetTitle className="text-center">Select Category</SheetTitle>
-                        </SheetHeader>
-                        <div className="grid grid-cols-4 gap-4 py-4 text-center">
-                            {categories.map((category) => (
-                                <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
-                                    <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
-                                        {category.icon}
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent side="bottom" className="rounded-t-2xl h-[90vh]">
+                            <SheetHeader className="text-left">
+                                <SheetTitle className="text-center">Select Category</SheetTitle>
+                            </SheetHeader>
+                            <div className="grid grid-cols-4 gap-4 py-4 text-center">
+                                {categories.map((category) => (
+                                    <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
+                                        <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
+                                            {category.icon}
+                                        </div>
+                                        <span className="text-xs mt-2">{category.name}</span>
                                     </div>
-                                    <span className="text-xs mt-2">{category.name}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </SheetContent>
-                </Sheet>
+                                ))}
+                            </div>
+                        </SheetContent>
+                    </Sheet>
+                </div>
                 <Search className="text-gray-600 cursor-pointer" onClick={() => console.log('Search clicked')} />
             </header>
 
