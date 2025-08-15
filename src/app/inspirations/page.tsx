@@ -46,6 +46,13 @@ const allArticles = [
     },
 ];
 
+const tabs = [
+    { name: 'Blog', href: '/inspirations/blog' },
+    { name: 'Inspirations', href: '/inspirations' },
+    { name: 'Events', href: '#' },
+];
+
+
 export default function InspirationsPage() {
     const [activeTab, setActiveTab] = useState('Inspirations');
     const [activeFilter, setActiveFilter] = useState('All Articles');
@@ -78,25 +85,26 @@ export default function InspirationsPage() {
                     </div>
                 </div>
                 <div className="flex justify-around border-b">
-                    {['Blog', 'Inspirations', 'Events'].map(tab => (
-                        <button
-                            key={tab}
-                            onClick={() => setActiveTab(tab)}
-                            className={`py-3 text-sm font-medium ${activeTab === tab ? 'text-primary border-b-2 border-primary' : 'text-gray-500'}`}
-                        >
-                            {tab}
-                        </button>
+                    {tabs.map(tab => (
+                        <Link key={tab.name} href={tab.href} className="flex-grow">
+                             <button
+                                onClick={() => setActiveTab(tab.name)}
+                                className={`w-full py-3 text-sm font-medium ${activeTab === tab.name ? 'text-primary border-b-2 border-primary' : 'text-gray-500'}`}
+                            >
+                                {tab.name}
+                            </button>
+                        </Link>
                     ))}
                 </div>
             </header>
 
             <main className="p-4 space-y-4">
-                <div className="flex space-x-2">
-                    {['All Articles', 'Real Weddings'].map(filter => (
+                <div className="flex space-x-2 overflow-x-auto pb-2">
+                    {['All Articles', 'Real Weddings', 'Wedding Ideas', 'Pre-Weddings'].map(filter => (
                         <Button
                             key={filter}
                             variant={activeFilter === filter ? 'default' : 'outline'}
-                            className="rounded-full h-8"
+                            className="rounded-full h-8 flex-shrink-0"
                             onClick={() => setActiveFilter(filter)}
                         >
                             {filter}
@@ -127,7 +135,7 @@ export default function InspirationsPage() {
             </main>
 
             <div className="fixed bottom-24 right-4 z-20">
-                <Button variant="ghost" className="rounded-full bg-pink-100 text-primary w-14 h-14 shadow-lg">
+                <Button variant="ghost" className="rounded-full bg-pink-100 text-primary w-14 h-14 shadow-lg p-0">
                     <MessageSquareQuote size={32} />
                 </Button>
             </div>
