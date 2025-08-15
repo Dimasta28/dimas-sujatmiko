@@ -24,67 +24,80 @@ export default function Home() {
        <Header />
       <div className="md:px-4">
         <main className="p-4 space-y-6 md:p-0">
-          <Carousel className="w-full"
-            opts={{
-              loop: true,
-            }}
+          <Carousel 
+              className="w-full"
+              opts={{
+                align: "start",
+              }}
           >
             <CarouselContent>
-              <CarouselItem>
-                <div className="relative aspect-[3/1] overflow-hidden rounded-sm">
-                  <Image
-                    src="https://placehold.co/1200x400.png"
-                    alt="Bridestory Deals"
-                    width={1200}
-                    height={400}
-                    className="w-full h-full object-cover"
-                    data-ai-hint="wedding deals promotion"
-                  />
-                   <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-center p-6 md:p-12">
-                     <h2 className="text-white font-bold text-2xl md:text-4xl">bridestory<span className="text-yellow-400">deals</span></h2>
-                     <p className="text-white text-lg md:text-xl mt-2">Produk & Jasa Pernikahan Serba Untung!</p>
-                     <Button className="mt-4 bg-yellow-400 text-black hover:bg-yellow-500">Cari Deals Sekarang!</Button>
+                <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1">
+                    <Card className="overflow-hidden rounded-lg">
+                      <CardContent className="relative flex aspect-[4/3] items-center justify-center p-0">
+                        <Image
+                          src="https://placehold.co/800x600.png"
+                          alt="Bridestory Deals"
+                          width={800}
+                          height={600}
+                          className="w-full h-full object-cover"
+                          data-ai-hint="wedding deals promotion"
+                        />
+                         <div className="absolute inset-0 bg-black bg-opacity-10 flex flex-col items-start justify-center p-6">
+                           <h2 className="text-gray-800 font-bold text-2xl md:text-3xl">bridestory<span className="text-yellow-500">deals</span></h2>
+                           <p className="text-gray-700 text-lg mt-1">Produk & Jasa Pernikahan Serba Untung!</p>
+                           <Button className="mt-4 bg-yellow-400 text-black hover:bg-yellow-500 rounded-full">Cari Deals Sekarang!</Button>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
-                </div>
-              </CarouselItem>
-              <CarouselItem>
-                <div className="relative aspect-[3/1] overflow-hidden rounded-sm">
-                   <Image
-                    src="https://placehold.co/1200x400.png"
-                    alt="Bridestory Market"
-                    width={1200}
-                    height={400}
-                    className="w-full h-full object-cover"
-                    data-ai-hint="wedding exhibition"
-                  />
-                   <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-white p-6">
-                      <p className="text-sm tracking-widest">The Leading Wedding Exhibition in Indonesia</p>
-                      <h2 className="font-bold text-5xl md:text-7xl mt-2">bridestory<span className="font-light">market</span></h2>
-                      <p className="text-2xl md:text-4xl mt-4">4 – 7 SEPT 2025</p>
-                      <p className="text-lg md:text-xl">Hall 3 - 3A, ICE BSD</p>
-                   </div>
-                </div>
-              </CarouselItem>
-              <CarouselItem>
-                 <div className="relative aspect-[3/1] overflow-hidden rounded-sm">
-                   <Image
-                    src="https://placehold.co/1200x400.png"
-                    alt="Hilda by Bridestory"
-                    width={1200}
-                    height={400}
-                    className="w-full h-full object-cover"
-                    data-ai-hint="wedding planning service"
-                  />
-                    <div className="absolute inset-0 bg-black bg-opacity-60 flex flex-col items-end justify-center text-right p-6 md:p-12 text-white">
-                        <h2 className="font-bold text-4xl">hilda</h2>
-                        <p className="text-lg">by Bridestory</p>
-                        <p className="text-2xl md:text-3xl mt-4 max-w-sm">Wujudkan Perayaan Pernikahan Impianmu bersama Hilda by Bridestory</p>
-                    </div>
-                </div>
-              </CarouselItem>
+                </CarouselItem>
+                <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1">
+                    <Card className="overflow-hidden rounded-lg">
+                      <CardContent className="relative flex aspect-[4/3] items-center justify-center p-0">
+                         <Image
+                          src="https://placehold.co/800x600.png"
+                          alt="Bridestory Market"
+                          width={800}
+                          height={600}
+                          className="w-full h-full object-cover"
+                          data-ai-hint="wedding exhibition"
+                        />
+                         <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-white p-6">
+                            <p className="text-xs tracking-widest">The Leading Wedding Exhibition in Indonesia</p>
+                            <h2 className="font-bold text-4xl md:text-5xl mt-2">bridestory<span className="font-light">market</span></h2>
+                            <p className="text-xl md:text-2xl mt-4">4 – 7 SEPT 2025</p>
+                            <p className="text-md md:text-lg">Hall 3 - 3A, ICE BSD</p>
+                         </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CarouselItem>
+                <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1">
+                    <Card className="overflow-hidden rounded-lg">
+                      <CardContent className="relative flex aspect-[4/3] items-center justify-center p-0">
+                         <Image
+                          src="https://placehold.co/800x600.png"
+                          alt="Hilda by Bridestory"
+                          width={800}
+                          height={600}
+                          className="w-full h-full object-cover"
+                          data-ai-hint="wedding planning service"
+                        />
+                          <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-end justify-center text-right p-6 text-white">
+                              <h2 className="font-bold text-3xl">hilda</h2>
+                              <p className="text-md">by Bridestory</p>
+                              <p className="text-xl md:text-2xl mt-4 max-w-xs">Wujudkan Perayaan Pernikahan Impianmu bersama Hilda by Bridestory</p>
+                          </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CarouselItem>
             </CarouselContent>
-            <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 hidden md:flex" />
-            <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 hidden md:flex" />
+            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 hidden md:flex" />
+            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 hidden md:flex" />
           </Carousel>
           
           <div className="space-y-4">
@@ -208,5 +221,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
