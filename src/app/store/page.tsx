@@ -56,6 +56,28 @@ const allInclusivePackages = [
         location: 'Bali, ID',
         tags: ['Beachfront', '5-star', '+8']
     },
+    { 
+        name: 'Garden Party Intimate', 
+        vendor: 'by Jakarta Wedding Co.',
+        originalPrice: 'IDR 120,000,000', 
+        discountedPrice: 'IDR 110,000,000', 
+        image: 'https://placehold.co/400x400.png', 
+        hint: 'intimate garden wedding',
+        save: '10jt',
+        location: 'Jakarta, ID',
+        tags: ['50 pax', 'Outdoor', '+3']
+    },
+    { 
+        name: 'Classic Ballroom Grand', 
+        vendor: 'by Bandung Royal Wedding',
+        originalPrice: 'IDR 250,000,000', 
+        discountedPrice: 'IDR 235,000,000', 
+        image: 'https://placehold.co/400x400.png', 
+        hint: 'grand ballroom wedding',
+        save: '15jt',
+        location: 'Bandung, ID',
+        tags: ['500 pax', 'Indoor', '+7']
+    },
 ]
 
 
@@ -74,7 +96,7 @@ export default function StorePage() {
                 }}
             >
               <CarouselContent className="-ml-2 md:-ml-4">
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                  <CarouselItem className="pl-2 md:pl-4 md:basis-1/3">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -95,7 +117,7 @@ export default function StorePage() {
                       </Card>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                  <CarouselItem className="pl-2 md:pl-4 md:basis-1/3">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -117,7 +139,7 @@ export default function StorePage() {
                       </Card>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                  <CarouselItem className="pl-2 md:pl-4 md:basis-1/3">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -180,7 +202,7 @@ export default function StorePage() {
                     >
                         <CarouselContent className="-ml-2 md:ml-0">
                             {allInclusivePackages.map((pkg, index) => (
-                                 <CarouselItem key={index} className="pl-4 basis-3/4 md:basis-1/3 md:pl-2">
+                                 <CarouselItem key={index} className="pl-4 basis-3/4 md:basis-1/3 lg:basis-1/5 md:pl-2">
                                     <Card className="rounded-lg overflow-hidden relative">
                                         <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
                                         <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-square" data-ai-hint={pkg.hint} />
@@ -211,11 +233,11 @@ export default function StorePage() {
         <div className="pb-20 md:pb-0">
             <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
               <div className="flex justify-around py-2">
-                <Link href="/" className="flex flex-col items-center text-muted-foreground">
+                <Link href="/" className="flex flex-col items-center text-muted-foreground hover:text-primary">
                   <HomeIcon size={24} />
                   <span className="text-xs mt-1">Home</span>
                 </Link>
-                <Link href="/vendors" className="flex flex-col items-center text-muted-foreground">
+                <Link href="/vendors" className="flex flex-col items-center text-muted-foreground hover:text-primary">
                   <Users size={24} />
                   <span className="text-xs mt-1">Vendors</span>
                 </Link>
@@ -223,11 +245,11 @@ export default function StorePage() {
                   <Store size={24} />
                   <span className="text-xs mt-1">Store</span>
                 </Link>
-                <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
+                <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground hover:text-primary">
                   <Heart size={24} />
                   <span className="text-xs mt-1">Inspirations</span>
                 </Link>
-                <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
+                <Link href="/profile" className="flex flex-col items-center text-muted-foreground hover:text-primary">
                   <User size={24} />
                   <span className="text-xs mt-1">Profile</span>
                 </Link>
