@@ -38,7 +38,7 @@ export default function VendorsPage() {
 
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
-      <header className="flex justify-between items-center p-2">
+      <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-2 shadow-sm">
           <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
             <Search className="text-gray-500" size={20} />
             <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
