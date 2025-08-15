@@ -1,4 +1,5 @@
 
+'use client';
 import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Building, ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -9,30 +10,39 @@ import {
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import React, { useState } from 'react';
 
 export default function Home() {
+  const [searchQuery, setSearchQuery] = useState('');
+  
   return (
     <div className="bg-white text-gray-800 font-sans pb-20 w-full">
       <header className="flex justify-between items-center p-2 shadow-sm sticky top-0 bg-white z-10">
         <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
           <Search className="text-gray-500" size={20} />
-          <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
+          <input 
+            type="text" 
+            placeholder="Search" 
+            className="bg-transparent ml-2 focus:outline-none w-full"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </div>
         <div className="flex items-center space-x-2">
-          <ShoppingBag className="text-gray-600" />
+          <ShoppingBag className="text-gray-600 cursor-pointer" onClick={() => console.log('Shopping bag clicked')} />
           <div className="relative">
-            <Bell className="text-gray-600" />
+            <Bell className="text-gray-600 cursor-pointer" onClick={() => console.log('Notifications clicked')} />
             <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
           </div>
           <div className="relative">
-            <MessageCircle className="text-gray-600" />
+            <MessageCircle className="text-gray-600 cursor-pointer" onClick={() => console.log('Messages clicked')} />
             <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
           </div>
         </div>
       </header>
       
       <main className="p-4 space-y-6">
-        <Carousel className="w-full -mx-0.5">
+        <Carousel className="w-full">
           <CarouselContent>
             <CarouselItem>
               <div className="px-0.5">
@@ -93,25 +103,25 @@ export default function Home() {
         
         <div className="space-y-4">
           <div className="grid grid-cols-4 gap-2 text-center">
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Weddingsite clicked')}>
               <div className="bg-pink-100 rounded-full p-3">
                 <Globe size={24} className="text-pink-500" />
               </div>
               <span className="text-xs mt-1">Weddingsite</span>
             </div>
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Checklist clicked')}>
               <div className="bg-pink-100 rounded-full p-3">
                 <ListChecks size={24} className="text-pink-500" />
               </div>
               <span className="text-xs mt-1">Checklist</span>
             </div>
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Points clicked')}>
               <div className="bg-pink-100 rounded-full p-3">
                 <Award size={24} className="text-pink-500" />
               </div>
               <span className="text-xs mt-1">Points</span>
             </div>
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Detail clicked')}>
               <div className="bg-pink-100 rounded-full p-3">
                 <Sparkles size={24} className="text-pink-500" />
               </div>
@@ -123,7 +133,9 @@ export default function Home() {
         <div className="space-y-4">
           <div className="flex justify-between items-center">
               <h2 className="font-bold">Find Vendors</h2>
-              <Button variant="link" className="text-pink-500">See all</Button>
+              <Link href="/vendors">
+                <Button variant="link" className="text-pink-500">See all</Button>
+              </Link>
           </div>
           <div className="grid grid-cols-4 gap-4 text-center">
               {[
@@ -136,10 +148,12 @@ export default function Home() {
                   { icon: <Mail size={24} />, name: 'Invites' },
                   { icon: <Sparkles size={24} />, name: 'More' },
               ].map((item, index) => (
-                  <div key={index} className="flex flex-col items-center">
-                      <div className="bg-gray-100 rounded-lg p-3">{item.icon}</div>
-                      <span className="text-xs mt-1">{item.name}</span>
-                  </div>
+                  <Link href="/vendors" key={index}>
+                    <div className="flex flex-col items-center">
+                        <div className="bg-gray-100 rounded-lg p-3">{item.icon}</div>
+                        <span className="text-xs mt-1">{item.name}</span>
+                    </div>
+                  </Link>
               ))}
           </div>
         </div>
@@ -200,3 +214,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
