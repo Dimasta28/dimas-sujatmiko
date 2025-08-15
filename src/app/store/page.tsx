@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, List, Percent, Package, MapPin, Building } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Percent, Package, MapPin, Building } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import {
@@ -96,7 +96,7 @@ export default function StorePage() {
                 }}
             >
               <CarouselContent className="-ml-2 md:-ml-4">
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-1/3">
+                  <CarouselItem className="pl-2 md:pl-4">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -117,7 +117,7 @@ export default function StorePage() {
                       </Card>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-1/3">
+                  <CarouselItem className="pl-2 md:pl-4">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -139,7 +139,7 @@ export default function StorePage() {
                       </Card>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-1/3">
+                  <CarouselItem className="pl-2 md:pl-4">
                     <div className="p-1">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
@@ -165,12 +165,6 @@ export default function StorePage() {
               <CarouselNext className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
             </Carousel>
             
-            <div className="px-4">
-                <Button variant="outline" className="w-full justify-center text-foreground">
-                    <List className="mr-2" /> My Order
-                </Button>
-            </div>
-
             <div className="px-4 grid grid-cols-4 gap-2 text-center md:flex md:justify-around md:gap-8">
                 {categories.map((category, index) => (
                     <Link href={category.link} key={index} className="flex flex-col items-center space-y-2">
