@@ -30,7 +30,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 bg-white shadow-sm">
       {/* Desktop Header */}
-      <div className="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="hidden md:block px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 border-b">
           <div className="flex items-center space-x-8">
             <Link href="/" className="text-2xl font-bold text-gray-800 lowercase">
@@ -79,7 +79,7 @@ export function Header() {
       </div>
 
       {/* Mobile Header */}
-      <div className="md:hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="md:hidden px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
             <Link href="/" className="text-2xl font-bold text-primary">

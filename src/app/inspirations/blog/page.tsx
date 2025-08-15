@@ -91,7 +91,7 @@ export default function BlogPage() {
     return (
         <div className="bg-gray-50 text-gray-800 font-sans min-h-screen">
           <Header />
-          <div className="max-w-7xl mx-auto">
+          <div>
             <header className="sticky top-0 z-10 bg-white shadow-sm md:hidden">
                 <div className="flex justify-around border-b">
                     {tabs.map(tab => (

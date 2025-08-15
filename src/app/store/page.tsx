@@ -67,7 +67,7 @@ export default function StorePage() {
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen">
        <Header />
-      <div className="max-w-7xl mx-auto">
+      <div>
         <main className="space-y-6">
             <div className="p-2 md:p-4">
                 <Carousel className="w-full">

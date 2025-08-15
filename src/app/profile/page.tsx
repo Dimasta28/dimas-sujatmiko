@@ -10,7 +10,7 @@ export default function ProfilePage() {
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen">
       <Header />
-      <div className="max-w-7xl mx-auto">
+      <div>
         <header className="p-2 text-center sticky top-0 bg-white z-10 shadow-sm md:py-4 md:hidden">
             <h1 className="text-xl font-bold">Profile</h1>
         </header>

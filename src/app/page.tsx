@@ -20,7 +20,7 @@ export default function Home() {
   return (
     <div className="bg-white text-gray-800 font-sans w-full">
        <Header />
-      <div className="max-w-7xl mx-auto">
+      <div>
         <main className="p-4 space-y-6">
           <Carousel className="w-full">
             <CarouselContent>

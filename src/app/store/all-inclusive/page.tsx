@@ -107,7 +107,7 @@ export default function AllInclusivePackagePage() {
     return (
         <div className="bg-gray-50 text-gray-800 font-sans min-h-screen relative">
             <Header />
-            <div className="max-w-7xl mx-auto">
+            <div>
                  <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
                         <Link href="/store">

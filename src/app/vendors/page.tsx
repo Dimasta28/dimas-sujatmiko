@@ -43,7 +43,7 @@ export default function VendorsPage() {
     <div className="bg-white text-gray-800 font-sans min-h-screen">
       <Header />
 
-      <main className="md:max-w-7xl md:mx-auto">
+      <main>
         <div className="p-4 md:grid md:grid-cols-3 md:gap-8 lg:grid-cols-4">
             <aside className="hidden md:block md:col-span-1 lg:col-span-1">
               <div className="sticky top-36">
