@@ -30,6 +30,7 @@ const packages = [
         location: 'Jakarta, ID',
         pax: '30 pax',
         bestPrice: true,
+        type: 'Wedding Package',
     },
     { 
         name: 'Barn Event Hire Surabaya All in Package', 
@@ -42,18 +43,38 @@ const packages = [
         location: 'Surabaya, ID',
         pax: '',
         bestPrice: true,
+        type: 'Wedding Package',
+    },
+    { 
+        name: 'Romantic Engagement at The Beach', 
+        vendor: 'by Bali Event Planners - Engagement Package',
+        originalPrice: 'IDR 25,000,000', 
+        discountedPrice: 'IDR 22,500,000', 
+        image: 'https://placehold.co/400x400.png', 
+        hint: 'beach engagement',
+        save: '2.5jt',
+        location: 'Bali, ID',
+        pax: '2 pax',
+        bestPrice: false,
+        type: 'Engagement Package',
     },
 ];
 
 export default function AllInclusivePackagePage() {
     const [activeFilter, setActiveFilter] = useState('All');
+    const [selectedCategory, setSelectedCategory] = useState('All Inclusive Package');
+
+    const filteredPackages = packages.filter(pkg => {
+        if (activeFilter === 'All') return true;
+        return pkg.type === activeFilter;
+    });
 
     return (
         <div className="bg-gray-50 text-gray-800 font-sans min-h-screen pb-20 relative">
             <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm">
                 <div className="flex items-center gap-2">
                     <Link href="/store">
-                      <ArrowLeft />
+                      <ArrowLeft className="cursor-pointer" />
                     </Link>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -61,20 +82,21 @@ export default function AllInclusivePackagePage() {
                                 <div className="flex flex-col items-start">
                                     <span className="text-xs text-gray-500">Category</span>
                                     <div className="flex items-center">
-                                      <h1 className="text-lg font-bold">All Inclusive Package</h1>
+                                      <h1 className="text-lg font-bold">{selectedCategory}</h1>
                                       <ChevronDown className="h-4 w-4 ml-1" />
                                     </div>
                                 </div>
                             </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent>
-                            <DropdownMenuItem>Venue</DropdownMenuItem>
-                            <DropdownMenuItem>Catering</DropdownMenuItem>
-                            <DropdownMenuItem>Decor</DropdownMenuItem>
+                        <DropdownMenuContent onSelect={(e) => e.preventDefault()}>
+                            <DropdownMenuItem onSelect={() => setSelectedCategory('All Inclusive Package')}>All Inclusive Package</DropdownMenuItem>
+                            <DropdownMenuItem onSelect={() => setSelectedCategory('Venue')}>Venue</DropdownMenuItem>
+                            <DropdownMenuItem onSelect={() => setSelectedCategory('Catering')}>Catering</DropdownMenuItem>
+                            <DropdownMenuItem onSelect={() => setSelectedCategory('Decor')}>Decor</DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
-                <Search className="text-gray-600" />
+                <Search className="text-gray-600 cursor-pointer" onClick={() => console.log('Search clicked')} />
             </header>
 
             <main className="space-y-4">
@@ -119,16 +141,16 @@ export default function AllInclusivePackagePage() {
                 </div>
 
                 <div className="px-3 flex space-x-2">
-                    <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8">
+                    <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Filter clicked')}>
                         <Filter size={16} className="mr-1" /> Filter
                     </Button>
-                    <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8">
+                    <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Sort clicked')}>
                         <ArrowUpDown size={16} className="mr-1" /> Recommendation
                     </Button>
                 </div>
 
                 <div className="px-3 grid grid-cols-1 gap-4">
-                    {packages.map((pkg, index) => (
+                    {filteredPackages.map((pkg, index) => (
                         <Card key={index} className="rounded-lg overflow-hidden shadow-md bg-white">
                            <div className="relative">
                              <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={pkg.hint} />
@@ -160,7 +182,7 @@ export default function AllInclusivePackagePage() {
             </main>
 
             <div className="fixed bottom-24 right-4 z-20">
-              <Button className="rounded-full w-14 h-14 bg-primary shadow-lg">
+              <Button className="rounded-full w-14 h-14 bg-primary shadow-lg" onClick={() => console.log('Chat support clicked')}>
                 <MessageCircle className="text-white w-7 h-7" />
               </Button>
             </div>
