@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Forever Starts Here",
+  title: "WOKU",
   description: "Your personal wedding planning assistant.",
 };
 

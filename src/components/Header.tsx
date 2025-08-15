@@ -23,7 +23,7 @@ export function Header() {
         <div className="flex justify-between items-center h-16 border-b">
           <div className="flex items-center space-x-8">
             <Link href="/" className="text-2xl font-bold text-foreground lowercase">
-              Bride
+              WOKU
             </Link>
           </div>
           <div className="flex-1 max-w-lg">
