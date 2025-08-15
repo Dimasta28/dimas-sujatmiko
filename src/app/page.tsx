@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="bg-white text-gray-800 font-sans">
       <div className="container mx-auto max-w-md">
-        <header className="flex justify-between items-center p-4">
+        <header className="flex justify-between items-center p-2">
           <div className="flex items-center bg-gray-100 rounded-full px-4 py-2 w-full mr-4">
             <Search className="text-gray-500" size={20} />
             <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
@@ -29,7 +29,7 @@ export default function Home() {
           </div>
         </header>
         
-        <main className="p-4">
+        <main className="p-2">
           <Carousel className="w-full">
             <CarouselContent>
               <CarouselItem>
