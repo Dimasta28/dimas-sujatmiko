@@ -2,7 +2,7 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Filter, MessageSquareQuestion } from 'lucide-react';
+import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Filter, MessageSquareQuote } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
@@ -131,7 +131,7 @@ export default function InspirationsPage() {
 
             <div className="fixed bottom-20 right-4 z-20 flex flex-col items-center space-y-3">
                  <Button className="rounded-full w-12 h-12 bg-white text-primary shadow-lg p-0">
-                    <MessageSquareQuestion size={24} />
+                    <MessageSquareQuote size={24} />
                  </Button>
                  <Button className="rounded-full bg-primary shadow-lg pl-5 pr-6 h-11">
                     <Filter size={20} className="mr-2" />
