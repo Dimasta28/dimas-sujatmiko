@@ -1,11 +1,13 @@
+
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Newspaper, Heart, Package, Users } from 'lucide-react';
+import { LayoutDashboard, Newspaper, Heart, Package, Users, Image as ImageIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/admin/banners', label: 'Banners', icon: ImageIcon },
     { href: '/admin/blog', label: 'Blog', icon: Newspaper },
     { href: '/admin/inspirations', label: 'Inspirations', icon: Heart },
     { href: '/admin/packages', label: 'Packages', icon: Package },
