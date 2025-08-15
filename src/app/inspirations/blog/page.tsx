@@ -7,10 +7,11 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Filter as FilterIcon } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Filter as FilterIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
+import { Header } from '@/components/Header';
 
 const allArticles = [
     {
@@ -89,25 +90,9 @@ export default function BlogPage() {
 
     return (
         <div className="bg-gray-50 text-gray-800 font-sans min-h-screen">
+          <Header />
           <div className="max-w-7xl mx-auto">
-            <header className="sticky top-0 z-10 bg-white shadow-sm">
-                <div className="flex justify-between items-center p-2 md:px-4">
-                    <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
-                        <Search className="text-gray-500" size={20} />
-                        <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
-                    </div>
-                    <div className="flex items-center space-x-2">
-                        <ShoppingBag className="text-gray-600" />
-                        <div className="relative">
-                            <Bell className="text-gray-600" />
-                            <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-                        </div>
-                        <div className="relative">
-                            <MessageCircle className="text-gray-600" />
-                            <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-                        </div>
-                    </div>
-                </div>
+            <header className="sticky top-0 z-10 bg-white shadow-sm md:hidden">
                 <div className="flex justify-around border-b">
                     {tabs.map(tab => (
                         <Link key={tab.name} href={tab.href} className="flex-grow">
@@ -130,9 +115,9 @@ export default function BlogPage() {
                   }}
                   className="w-full"
                 >
-                  <CarouselContent className="px-4">
+                  <CarouselContent>
                     {filters.map((filter) => (
-                      <CarouselItem key={filter} className="basis-auto">
+                      <CarouselItem key={filter} className="basis-auto pl-1 first:pl-4 last:pr-4">
                         <Button
                           variant={activeFilter === filter ? "default" : "outline"}
                           className={`rounded-full text-sm font-normal h-8 px-4 ${

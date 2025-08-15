@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, Search, ShoppingBag, Bell, MessageCircle, List, Percent, Package, MapPin, Building } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, List, Percent, Package, MapPin, Building } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import {
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/carousel";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Header } from '@/components/Header';
 
 const featuredContent = [
     { title: 'Trend, Inspirasi, & Tips Pernikahan', subtitle: 'Hanya di The Bridestory Blog', image: 'https://placehold.co/600x300.png', hint: 'wedding inspiration' },
@@ -66,31 +67,8 @@ export default function StorePage() {
 
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen">
+       <Header />
       <div className="max-w-7xl mx-auto">
-        <header className="flex justify-between items-center p-2 sticky top-0 bg-white z-10 shadow-sm md:px-4">
-            <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
-                <Search className="text-gray-500" size={20} />
-                <input 
-                  type="text" 
-                  placeholder="Search in Store" 
-                  className="bg-transparent ml-2 focus:outline-none w-full"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-            </div>
-            <div className="flex items-center space-x-2">
-                <ShoppingBag className="text-gray-600" onClick={() => console.log('Shopping bag clicked')} />
-                <div className="relative">
-                    <Bell className="text-gray-600" onClick={() => console.log('Notifications clicked')} />
-                    <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-                </div>
-                <div className="relative">
-                    <MessageCircle className="text-gray-600" onClick={() => console.log('Messages clicked')} />
-                    <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-                </div>
-            </div>
-        </header>
-
         <main className="space-y-6">
             <div className="p-2 md:p-4">
                 <Carousel className="w-full">

@@ -1,6 +1,6 @@
 
 'use client';
-import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Building, ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe } from 'lucide-react';
+import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -11,37 +11,17 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import React, { useState } from 'react';
+import { Header } from '@/components/Header';
+import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
+
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   
   return (
     <div className="bg-white text-gray-800 font-sans w-full">
+       <Header />
       <div className="max-w-7xl mx-auto">
-        <header className="flex justify-between items-center p-2 shadow-sm sticky top-0 bg-white z-10 md:px-4">
-          <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
-            <Search className="text-gray-500" size={20} />
-            <input 
-              type="text" 
-              placeholder="Search" 
-              className="bg-transparent ml-2 focus:outline-none w-full"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </div>
-          <div className="flex items-center space-x-2">
-            <ShoppingBag className="text-gray-600 cursor-pointer" onClick={() => console.log('Shopping bag clicked')} />
-            <div className="relative">
-              <Bell className="text-gray-600 cursor-pointer" onClick={() => console.log('Notifications clicked')} />
-              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-            </div>
-            <div className="relative">
-              <MessageCircle className="text-gray-600 cursor-pointer" onClick={() => console.log('Messages clicked')} />
-              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-            </div>
-          </div>
-        </header>
-        
         <main className="p-4 space-y-6">
           <Carousel className="w-full">
             <CarouselContent>

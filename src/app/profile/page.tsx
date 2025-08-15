@@ -4,12 +4,14 @@ import { Home as HomeIcon, Users, Store, Heart, User, Settings, Shield, Bell, Lo
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { Header } from '@/components/Header';
 
 export default function ProfilePage() {
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen">
+      <Header />
       <div className="max-w-4xl mx-auto">
-        <header className="p-2 text-center sticky top-0 bg-white z-10 shadow-sm md:py-4">
+        <header className="p-2 text-center sticky top-0 bg-white z-10 shadow-sm md:py-4 md:hidden">
             <h1 className="text-xl font-bold">Profile</h1>
         </header>
         <main className="p-4 md:flex md:gap-8">

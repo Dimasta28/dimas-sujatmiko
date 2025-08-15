@@ -2,11 +2,12 @@
 'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Search, ShoppingBag, Bell, MessageCircle, ChevronRight, Flower2, Utensils, Building, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, Heart } from "lucide-react";
+import { ChevronRight, Flower2, Utensils, Building, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, Heart } from "lucide-react";
 import Image from "next/image";
 import Link from 'next/link';
 import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User } from 'lucide-react';
 import React, { useState } from "react";
+import { Header } from "@/components/Header";
 
 const categories = [
     { name: "Bridestory Exclusive Offer", image: "https://placehold.co/300x200.png", hint: "exclusive offer", icon: <span className="font-bold text-lg text-white">b</span> },
@@ -40,23 +41,7 @@ export default function VendorsPage() {
 
   return (
     <div className="bg-white text-gray-800 font-sans min-h-screen">
-      <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-2 shadow-sm md:px-6">
-          <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2 md:w-auto md:flex-grow md:max-w-md">
-            <Search className="text-gray-500" size={20} />
-            <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
-          </div>
-          <div className="flex items-center space-x-2">
-            <ShoppingBag className="text-gray-600" />
-            <div className="relative">
-              <Bell className="text-gray-600" />
-              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-            </div>
-            <div className="relative">
-              <MessageCircle className="text-gray-600" />
-              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-            </div>
-          </div>
-        </header>
+      <Header />
 
       <main className="p-4 md:grid md:grid-cols-3 md:gap-8 md:max-w-7xl md:mx-auto lg:grid-cols-4">
         <aside className="hidden md:block md:col-span-1 lg:col-span-1">

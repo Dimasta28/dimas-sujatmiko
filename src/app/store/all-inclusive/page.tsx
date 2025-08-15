@@ -7,13 +7,15 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Header } from "@/components/Header";
+
 
 const featuredContent = [
     { title: 'Trend, Inspirasi, & Tips Pernikahan', subtitle: 'Hanya di The Bridestory Blog', image: 'https://placehold.co/600x300.png', hint: 'wedding inspiration' },
@@ -104,8 +106,9 @@ export default function AllInclusivePackagePage() {
 
     return (
         <div className="bg-gray-50 text-gray-800 font-sans min-h-screen relative">
+            <Header />
             <div className="max-w-7xl mx-auto">
-                <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm md:px-4">
+                 <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
                         <Link href="/store">
                             <ArrowLeft className="cursor-pointer" />
@@ -137,7 +140,6 @@ export default function AllInclusivePackagePage() {
                             </Sheet>
                         </div>
                     </div>
-                    <Search className="text-gray-600 cursor-pointer" onClick={() => console.log('Search clicked')} />
                 </header>
 
                 <main className="space-y-4">
@@ -178,7 +180,7 @@ export default function AllInclusivePackagePage() {
                       >
                         <CarouselContent className="px-3 md:px-4">
                           {filterOptions.map((filter) => (
-                            <CarouselItem key={filter} className="basis-auto">
+                            <CarouselItem key={filter} className="basis-auto pl-1 first:pl-3 last:pr-3">
                               <Button
                                 variant={activeFilter === filter ? "default" : "outline"}
                                 className={`rounded-full text-sm font-normal h-8 px-4 ${
