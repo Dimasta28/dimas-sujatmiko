@@ -1,10 +1,11 @@
 
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, Settings, Shield, Bell, LogOut, ChevronRight } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Settings, Shield, Bell, LogOut, ChevronRight, Palette } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Header } from '@/components/Header';
+import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 
 export default function ProfilePage() {
   return (
@@ -47,6 +48,14 @@ export default function ProfilePage() {
                         <span>Privacy & Security</span>
                     </div>
                     <ChevronRight size={20} className="text-gray-400" />
+                </div>
+                 <Separator />
+                 <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 cursor-pointer">
+                    <div className="flex items-center">
+                        <Palette size={20} className="mr-3" />
+                        <span>Appearance</span>
+                    </div>
+                    <ThemeSwitcher />
                 </div>
                  <Separator />
                 <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 text-red-500 cursor-pointer">
