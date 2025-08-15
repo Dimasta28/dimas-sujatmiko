@@ -6,6 +6,8 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowLeft, ChevronDown, Search, Filter, ArrowUpDown, Star, MessageCircle, MapPin } from "lucide-react";
@@ -60,13 +62,18 @@ const packages = [
     },
 ];
 
+const filterOptions = ['All', 'Wedding Package', 'Engagement Package', 'Honeymoon', 'Photoshoot'];
+
 export default function AllInclusivePackagePage() {
     const [activeFilter, setActiveFilter] = useState('All');
     const [selectedCategory, setSelectedCategory] = useState('All Inclusive Package');
 
     const filteredPackages = packages.filter(pkg => {
         if (activeFilter === 'All') return true;
-        return pkg.type === activeFilter;
+        if (activeFilter === 'Wedding Package' && pkg.type === 'Wedding Package') return true;
+        if (activeFilter === 'Engagement Package' && pkg.type === 'Engagement Package') return true;
+        // Add filtering logic for other new categories if needed
+        return false;
     });
 
     return (
@@ -127,17 +134,32 @@ export default function AllInclusivePackagePage() {
                     </CarouselContent>
                 </Carousel>
                 
-                <div className="px-3 flex space-x-2">
-                    {['All', 'Engagement Package', 'Wedding Package'].map(filter => (
-                         <Button 
-                            key={filter}
-                            variant={activeFilter === filter ? 'default' : 'outline'}
-                            className={`rounded-full text-sm font-normal h-8 px-4 ${activeFilter === filter ? 'bg-primary text-primary-foreground' : 'bg-white text-gray-700'}`}
+                <div className="px-3">
+                   <Carousel
+                    opts={{
+                      align: "start",
+                      dragFree: true,
+                    }}
+                    className="w-full"
+                  >
+                    <CarouselContent>
+                      {filterOptions.map((filter) => (
+                        <CarouselItem key={filter} className="basis-auto">
+                          <Button
+                            variant={activeFilter === filter ? "default" : "outline"}
+                            className={`rounded-full text-sm font-normal h-8 px-4 ${
+                              activeFilter === filter
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-white text-gray-700"
+                            }`}
                             onClick={() => setActiveFilter(filter)}
-                         >
+                          >
                             {filter}
-                         </Button>
-                    ))}
+                          </Button>
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                  </Carousel>
                 </div>
 
                 <div className="px-3 flex space-x-2">
