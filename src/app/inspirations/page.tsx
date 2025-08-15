@@ -134,13 +134,6 @@ export default function InspirationsPage() {
                 ))}
             </main>
 
-            <div className="fixed bottom-24 right-4 z-20">
-                <Button variant="ghost" className="rounded-full bg-pink-100 text-primary w-14 h-14 shadow-lg p-0">
-                    <MessageSquareQuote size={32} />
-                </Button>
-            </div>
-
-
             <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
                 <div className="flex justify-around py-2">
                     <Link href="/" className="flex flex-col items-center text-gray-500">

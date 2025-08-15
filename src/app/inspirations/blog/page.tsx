@@ -170,10 +170,7 @@ export default function BlogPage() {
 
             </main>
 
-            <div className="fixed bottom-24 right-4 z-20 flex flex-col items-center space-y-3">
-                <Button variant="ghost" className="rounded-full bg-pink-100 text-primary w-14 h-14 shadow-lg p-0">
-                    <MessageSquareQuote size={32} />
-                </Button>
+            <div className="fixed bottom-24 right-4 z-20">
                 <Button variant="default" className="rounded-full shadow-lg h-10 bg-primary">
                     <FilterIcon size={16} className="mr-2" />
                     Filter
