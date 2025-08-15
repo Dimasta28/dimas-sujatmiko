@@ -130,9 +130,6 @@ export default function InspirationsPage() {
             </main>
 
             <div className="fixed bottom-20 right-4 z-20 flex flex-col items-center space-y-3">
-                 <Button className="rounded-full w-12 h-12 bg-white text-primary shadow-lg p-0">
-                    <MessageSquareQuote size={24} />
-                 </Button>
                  <Button className="rounded-full bg-primary shadow-lg pl-5 pr-6 h-11">
                     <Filter size={20} className="mr-2" />
                     Filter
