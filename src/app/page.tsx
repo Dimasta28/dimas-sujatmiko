@@ -46,8 +46,6 @@ export default function Home() {
                         data-ai-hint="wedding planning"
                       />
                       <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-6">
-                        <h2 className="text-white text-2xl font-bold">Your Wedding Checklist</h2>
-                        <p className="text-white text-sm">Stay organized and on track for your big day.</p>
                       </div>
                     </CardContent>
                   </Card>
