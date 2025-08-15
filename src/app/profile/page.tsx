@@ -10,7 +10,7 @@ import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 
 export default function ProfilePage() {
   return (
-    <div className="bg-background text-foreground font-sans min-h-screen">
+    <div className="bg-background text-foreground min-h-screen">
       <Header />
       <div>
         <header className="p-2 text-center sticky top-0 bg-background z-10 shadow-sm md:py-4 md:hidden">

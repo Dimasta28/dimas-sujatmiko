@@ -84,7 +84,7 @@ const allInclusivePackages = [
 export default function StorePage() {
 
   return (
-    <div className="bg-background text-foreground font-sans min-h-screen">
+    <div className="bg-background text-foreground min-h-screen">
        <Header />
       <div>
         <main className="space-y-6 md:pt-6">

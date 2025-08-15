@@ -105,7 +105,7 @@ export default function AllInclusivePackagePage() {
     });
 
     return (
-        <div className="bg-background text-foreground font-sans min-h-screen relative">
+        <div className="bg-background text-foreground min-h-screen relative">
             <Header />
             <div>
                  <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">

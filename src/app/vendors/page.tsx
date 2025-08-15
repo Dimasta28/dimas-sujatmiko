@@ -40,7 +40,7 @@ export default function VendorsPage() {
   });
 
   return (
-    <div className="bg-background text-foreground font-sans min-h-screen">
+    <div className="bg-background text-foreground min-h-screen">
       <Header />
 
       <main>

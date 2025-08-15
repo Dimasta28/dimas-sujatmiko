@@ -91,7 +91,7 @@ export default function BlogPage() {
     const otherArticles = filteredArticles.filter(a => !a.featured);
 
     return (
-        <div className="bg-background text-foreground font-sans min-h-screen">
+        <div className="bg-background text-foreground min-h-screen">
           <Header />
           <div>
             <header className="sticky top-0 z-10 bg-background shadow-sm md:hidden">

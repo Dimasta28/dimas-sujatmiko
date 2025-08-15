@@ -20,7 +20,7 @@ import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
 export default function Home() {
   
   return (
-    <div className="bg-background text-foreground font-sans w-full">
+    <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:px-4">
         <main className="space-y-6 md:pt-6">
