@@ -12,7 +12,6 @@ export default function ProfilePage() {
       <Header />
       <div>
         <header className="p-2 text-center sticky top-0 bg-white z-10 shadow-sm md:py-4 md:hidden">
-            <h1 className="text-xl font-bold">Profile</h1>
         </header>
         <main className="p-4 md:flex md:gap-8 md:mt-8">
             <div className="flex flex-col items-center md:w-1/3 md:border-r md:pr-8">
