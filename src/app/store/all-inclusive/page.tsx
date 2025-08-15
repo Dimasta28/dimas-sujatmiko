@@ -256,14 +256,8 @@ export default function AllInclusivePackagePage() {
                                 </Button>
                             </SheetTrigger>
                             <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh] md:w-1/2 md:mx-auto md:h-auto">
-                                <SheetHeader className="text-left relative py-4">
-                                   <div className="flex justify-center items-center relative">
-                                    <SheetTitle className="sr-only">Filters</SheetTitle>
-                                    <h3 className="text-lg font-semibold">Filters</h3>
-                                   </div>
-                                   <Button variant="ghost" onClick={() => setFilterSheetOpen(false)} className="absolute top-2 right-2 px-2 py-1 h-auto">
-                                    <X size={20} />
-                                   </Button>
+                                <SheetHeader className="text-center py-4">
+                                  <SheetTitle>Filters</SheetTitle>
                                 </SheetHeader>
                                 <div className="flex-grow space-y-4 px-4">
                                     <div className="flex justify-between items-center cursor-pointer">
