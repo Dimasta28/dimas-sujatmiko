@@ -2,21 +2,33 @@
 'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { Search, ShoppingBag, Bell, MessageCircle, ChevronRight, Flower2, Utensils, Building, Camera } from "lucide-react";
+import { Search, ShoppingBag, Bell, MessageCircle, ChevronRight, Flower2, Utensils, Building, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, Heart } from "lucide-react";
 import Image from "next/image";
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
+import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User } from 'lucide-react';
 import React, { useState } from "react";
 
 const categories = [
-    { name: "All Vendors", image: "https://placehold.co/300x200.png", hint: "wedding guests" },
-    { name: "Bridal", image: "https://placehold.co/300x200.png", hint: "bride portrait", icon: <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-dress"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg> },
-    { name: "Catering", image: "https://placehold.co/300x200.png", hint: "wedding catering", icon: <Utensils size={48} className="text-white" /> },
-    { name: "Venue", image: "https://placehold.co/300x200.png", hint: "wedding venue", icon: <Building size={48} className="text-white" /> },
+    { name: "Bridestory Exclusive Offer", image: "https://placehold.co/300x200.png", hint: "exclusive offer", icon: <span className="font-bold text-lg text-white">b</span> },
+    { name: "Wedding Accessories", image: "https://placehold.co/300x200.png", hint: "wedding accessories", icon: <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5"/><path d="M18.3 12a.3.3 0 0 1-.3-.3V7a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v4.7a.3.3 0 0 1-.3.3.3.3 0 0 1-.3-.3V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4.7a.3.3 0 0 1-.3.3Z"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m12 12 1 3 2-2.5-2-2.5-2 2.5 2 2.5Z"/></svg> },
+    { name: "Favor & Gifts", image: "https://placehold.co/300x200.png", hint: "wedding favor", icon: <Gift size={48} className="text-white" /> },
+    { name: "Dress & Attire", image: "https://placehold.co/300x200.png", hint: "wedding dress", icon: <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg> },
+    { name: "Bridal", image: "https://placehold.co/300x200.png", hint: "bride portrait", icon: <Heart size={48} className="text-white" /> },
+    { name: "Online Services", image: "https://placehold.co/300x200.png", hint: "online service", icon: <Tv size={48} className="text-white" /> },
+    { name: "Men's Formal Wear", image: "https://placehold.co/300x200.png", hint: "tuxedo", icon: <Users size={48} className="text-white" /> },
+    { name: "Wedding Planning", image: "https://placehold.co/300x200.png", hint: "wedding planning", icon: <ListChecks size={48} className="text-white" /> },
+    { name: "Hair & Makeup", image: "https://placehold.co/300x200.png", hint: "makeup artist", icon: <Brush size={48} className="text-white" /> },
     { name: "Photography", image: "https://placehold.co/300x200.png", hint: "wedding photography", icon: <Camera size={48} className="text-white" /> },
-    { name: "Boutonnieres & Corsages", image: "https://placehold.co/300x200.png", hint: "corsage flower" },
+    { name: "Decoration & Lighting", image: "https://placehold.co/300x200.png", hint: "wedding decoration", icon: <Sparkles size={48} className="text-white" /> },
+    { name: "Entertainment", image: "https://placehold.co/300x200.png", hint: "wedding band", icon: <Mic size={48} className="text-white" /> },
+    { name: "Videography", image: "https://placehold.co/300x200.png", hint: "videography", icon: <Film size={48} className="text-white" /> },
+    { name: "Food & Beverage", image: "https://placehold.co/300x200.png", hint: "wedding catering", icon: <Utensils size={48} className="text-white" /> },
+    { name: "Invitations", image: "https://placehold.co/300x200.png", hint: "wedding invitation", icon: <Briefcase size={48} className="text-white" /> },
+    { name: "Venue", image: "https://placehold.co/300x200.png", hint: "wedding venue", icon: <Building size={48} className="text-white" /> },
+    { name: "Men Accessories", image: "https://placehold.co/300x200.png", hint: "cufflinks", icon: <Gem size={48} className="text-white" /> },
+    { name: "Jewelry", image: "https://placehold.co/300x200.png", hint: "wedding rings", icon: <Gem size={48} className="text-white" /> },
+    { name: "Event Rentals", image: "https://placehold.co/300x200.png", hint: "event rentals", icon: <Briefcase size={48} className="text-white" /> },
+    { name: "Honeymoon", image: "https://placehold.co/300x200.png", hint: "honeymoon beach", icon: <Plane size={48} className="text-white" /> },
 ];
 
 export default function VendorsPage() {
@@ -87,7 +99,7 @@ export default function VendorsPage() {
               <span className="text-xs mt-1">Home</span>
             </Link>
             <Link href="/vendors" className="flex flex-col items-center text-pink-500">
-              <Users size={24} />
+              <UsersIcon size={24} />
               <span className="text-xs mt-1">Vendors</span>
             </Link>
             <Link href="/store" className="flex flex-col items-center text-gray-500">
@@ -95,7 +107,7 @@ export default function VendorsPage() {
               <span className="text-xs mt-1">Store</span>
             </Link>
             <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
-              <Heart size={24} />
+              <HeartIcon size={24} />
               <span className="text-xs mt-1">Inspirations</span>
             </Link>
             <Link href="/profile" className="flex flex-col items-center text-gray-500">
