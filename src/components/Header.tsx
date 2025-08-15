@@ -69,19 +69,10 @@ export function Header() {
       </div>
 
       {/* Mobile Header */}
-      <div className="md:hidden px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex-shrink-0">
-            <Link href="/" className="text-2xl font-bold text-primary">
-              Bridestory
-            </Link>
-          </div>
-          <div className="flex items-center">
-             <div className="flex items-center space-x-2">
-                <Search className="text-gray-600 cursor-pointer" />
-                <ShoppingBag className="text-gray-600" />
-            </div>
-          </div>
+      <div className="md:hidden p-4 sm:px-6 lg:px-8 bg-white border-b">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+          <Input placeholder="Cari vendor, produk, dan lain-lain" className="pl-10 w-full bg-gray-100 border-gray-100 rounded-full" />
         </div>
       </div>
     </header>
