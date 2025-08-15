@@ -37,8 +37,8 @@ export default function Home() {
                     <Card className="overflow-hidden rounded-lg">
                       <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                         <Image
-                          src="https://placehold.co/800x350.png"
-                          alt="Bridestory Deals"
+                          src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
+                          alt="Bride Deals"
                           width={800}
                           height={350}
                           className="w-full h-full object-cover"
@@ -58,8 +58,8 @@ export default function Home() {
                     <Card className="overflow-hidden rounded-lg">
                       <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                          <Image
-                          src="https://placehold.co/800x350.png"
-                          alt="Bridestory Market"
+                          src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
+                          alt="Bride Market"
                           width={800}
                           height={350}
                           className="w-full h-full object-cover"
@@ -80,8 +80,8 @@ export default function Home() {
                     <Card className="overflow-hidden rounded-lg">
                       <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                          <Image
-                          src="https://placehold.co/800x350.png"
-                          alt="Hilda by Bridestory"
+                          src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
+                          alt="Hilda by Bride"
                           width={800}
                           height={350}
                           className="w-full h-full object-cover"
@@ -167,9 +167,9 @@ export default function Home() {
             </div>
             <div className="space-y-2 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
                 {[
-                    { name: 'Elois Wedding Planner', category: 'Wedding Planner', rating: '5.0', image: 'https://placehold.co/600x400.png', hint: 'wedding planner flatlay' },
-                    { name: 'The Ritz-Carlton', category: 'Venue', rating: '4.9', image: 'https://placehold.co/600x400.png', hint: 'luxury hotel ballroom' },
-                    { name: 'Axioo Photography', category: 'Photographer', rating: '4.9', image: 'https://placehold.co/600x400.png', hint: 'wedding photography' },
+                    { name: 'Elois Wedding Planner', category: 'Wedding Planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay' },
+                    { name: 'The Ritz-Carlton', category: 'Venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom' },
+                    { name: 'Axioo Photography', category: 'Photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography' },
                 ].map((vendor, index) => (
                     <Card key={index} className="overflow-hidden rounded-sm">
                         <CardContent className="p-0 flex md:flex-col">

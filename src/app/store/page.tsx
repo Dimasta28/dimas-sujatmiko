@@ -28,7 +28,7 @@ const allInclusivePackages = [
         vendor: 'by FIOR - Wedding Package',
         originalPrice: 'IDR 350,000,000', 
         discountedPrice: 'IDR 332,500,000', 
-        image: 'https://placehold.co/400x400.png', 
+        image: 'https://images.unsplash.com/photo-1595843484218-1121d5a499a2?q=80&w=400&h=400&fit=crop', 
         hint: 'premium wedding package',
         save: '17.5jt',
         location: 'Jakarta, ID',
@@ -40,7 +40,7 @@ const allInclusivePackages = [
         vendor: 'by ELOIS Wedding&E',
         originalPrice: 'IDR 151,350,000', 
         discountedPrice: 'IDR 143,782,500', 
-        image: 'https://placehold.co/400x400.png', 
+        image: 'https://images.unsplash.com/photo-1518199249736-6f71a2a41738?q=80&w=400&h=400&fit=crop', 
         hint: 'hotel wedding package',
         save: '7.6jt',
         location: 'Surabaya, ID',
@@ -52,7 +52,7 @@ const allInclusivePackages = [
         vendor: 'by Bali Signature',
         originalPrice: 'IDR 500,000,000', 
         discountedPrice: 'IDR 475,000,000', 
-        image: 'https://placehold.co/400x400.png', 
+        image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=400&h=400&fit=crop', 
         hint: 'luxury beach wedding',
         save: '25jt',
         location: 'Bali, ID',
@@ -64,7 +64,7 @@ const allInclusivePackages = [
         vendor: 'by Jakarta Wedding Co.',
         originalPrice: 'IDR 120,000,000', 
         discountedPrice: 'IDR 110,000,000', 
-        image: 'https://placehold.co/400x400.png', 
+        image: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=400&h=400&fit=crop', 
         hint: 'intimate garden wedding',
         save: '10jt',
         location: 'Jakarta, ID',
@@ -76,7 +76,7 @@ const allInclusivePackages = [
         vendor: 'by Bandung Royal Wedding',
         originalPrice: 'IDR 250,000,000', 
         discountedPrice: 'IDR 235,000,000', 
-        image: 'https://placehold.co/400x400.png', 
+        image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=400&h=400&fit=crop', 
         hint: 'grand ballroom wedding',
         save: '15jt',
         location: 'Bandung, ID',
@@ -106,8 +106,8 @@ export default function StorePage() {
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                           <Image
-                            src="https://placehold.co/800x350.png"
-                            alt="Bridestory Deals"
+                            src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
+                            alt="Bride Deals"
                             width={800}
                             height={350}
                             className="w-full h-full object-cover"
@@ -127,8 +127,8 @@ export default function StorePage() {
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
-                            src="https://placehold.co/800x350.png"
-                            alt="Bridestory Market"
+                            src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
+                            alt="Bride Market"
                             width={800}
                             height={350}
                             className="w-full h-full object-cover"
@@ -149,8 +149,8 @@ export default function StorePage() {
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
-                            src="https://placehold.co/800x350.png"
-                            alt="Hilda by Bridestory"
+                            src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
+                            alt="Hilda by Bride"
                             width={800}
                             height={350}
                             className="w-full h-full object-cover"

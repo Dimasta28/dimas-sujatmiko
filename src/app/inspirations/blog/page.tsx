@@ -21,7 +21,7 @@ const allArticles = [
         title: 'Zetira & Raul: Inspirasi Foto Prewedding Adat Minang di Rumah Makan Padang',
         date: 'Aug 13, 2025',
         views: '71 views',
-        image: 'https://placehold.co/600x400.png',
+        image: 'https://images.unsplash.com/photo-1597864837533-524ac192515b?q=80&w=600&h=400&fit=crop',
         hint: 'traditional prewedding photoshoot',
         description: 'Ketika cinta dan budaya bertemu, seperti sesi foto prewedding dari pasangan Zetira dan Raul. Mengangkat Adat...',
         featured: true,
@@ -31,7 +31,7 @@ const allArticles = [
         title: 'Balacuik Malapeh Bujang: Tradisi Pelepasan Masa Lajang Calon Pengan...',
         date: 'Aug 08, 2025',
         views: '15 views',
-        image: 'https://placehold.co/300x200.png',
+        image: 'https://images.unsplash.com/photo-1522057313587-8452467b2a59?q=80&w=300&h=200&fit=crop',
         hint: 'wedding tradition ceremony',
         description: 'Menyelami keindahan tradisi Balacuik Malapeh Bujang, sebuah upacara adat yang penuh makna dan haru.',
         featured: false,
@@ -41,7 +41,7 @@ const allArticles = [
         title: 'Narrel & Tristan: Inspirasi Prewedding dengan Konsep Nusantara yang...',
         date: 'Aug 06, 2025',
         views: '10 views',
-        image: 'https://placehold.co/300x200.png',
+        image: 'https://images.unsplash.com/photo-1542844827-068d13233b22?q=80&w=300&h=200&fit=crop',
         hint: 'couple prewedding nusantara',
         description: 'Konsep Nusantara menjadi pilihan Narrel & Tristan untuk mengabadikan momen cinta mereka sebelum pernikahan.',
         featured: false,
@@ -51,7 +51,7 @@ const allArticles = [
         title: 'Top 10 Wedding Color Palettes for 2025',
         date: 'Aug 01, 2025',
         views: '120 views',
-        image: 'https://placehold.co/300x200.png',
+        image: 'https://images.unsplash.com/photo-1587823521362-e6133d45541e?q=80&w=300&h=200&fit=crop',
         hint: 'wedding color palette',
         description: 'Get inspired by the latest color trends for your wedding day. From earthy tones to vibrant hues.',
         featured: false,
@@ -61,7 +61,7 @@ const allArticles = [
         title: 'A Modern Fairytale: Sarah & Tom\'s Downtown Wedding',
         date: 'Jul 28, 2025',
         views: '250 views',
-        image: 'https://placehold.co/300x200.png',
+        image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=300&h=200&fit=crop',
         hint: 'modern city wedding',
         description: 'A beautiful blend of modern architecture and romantic details in the heart of the city.',
         featured: false,
@@ -123,8 +123,8 @@ export default function BlogPage() {
                             <Card className="overflow-hidden rounded-lg">
                               <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                 <Image
-                                  src="https://placehold.co/800x350.png"
-                                  alt="Bridestory Deals"
+                                  src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
+                                  alt="Bride Deals"
                                   width={800}
                                   height={350}
                                   className="w-full h-full object-cover"
@@ -144,8 +144,8 @@ export default function BlogPage() {
                             <Card className="overflow-hidden rounded-lg">
                               <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                  <Image
-                                  src="https://placehold.co/800x350.png"
-                                  alt="Bridestory Market"
+                                  src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
+                                  alt="Bride Market"
                                   width={800}
                                   height={350}
                                   className="w-full h-full object-cover"
@@ -166,8 +166,8 @@ export default function BlogPage() {
                             <Card className="overflow-hidden rounded-lg">
                               <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                  <Image
-                                  src="https://placehold.co/800x350.png"
-                                  alt="Hilda by Bridestory"
+                                  src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
+                                  alt="Hilda by Bride"
                                   width={800}
                                   height={350}
                                   className="w-full h-full object-cover"

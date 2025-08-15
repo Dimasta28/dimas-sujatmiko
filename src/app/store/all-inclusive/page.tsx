@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -25,7 +25,7 @@ const packages = [
         vendor: 'by ELOIS Wedding&EventPlanner-PartyDesign - Wedding Package',
         originalPrice: 'IDR 74,900,000',
         discountedPrice: 'IDR 71,155,000',
-        image: 'https://placehold.co/400x400.png',
+        image: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=400&h=400&fit=crop',
         hint: 'modern restaurant wedding',
         save: '3.7jt',
         location: 'Jakarta, ID',
@@ -39,7 +39,7 @@ const packages = [
         vendor: 'by ELOIS Wedding&EventPlanner-PartyDesign - Wedding Package',
         originalPrice: '',
         discountedPrice: '',
-        image: 'https://placehold.co/400x400.png',
+        image: 'https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=400&h=400&fit=crop',
         hint: 'rustic outdoor wedding',
         save: '6.2jt',
         location: 'Surabaya, ID',
@@ -53,7 +53,7 @@ const packages = [
         vendor: 'by Bali Event Planners - Engagement Package',
         originalPrice: 'IDR 25,000,000',
         discountedPrice: 'IDR 22,500,000',
-        image: 'https://placehold.co/400x400.png',
+        image: 'https://images.unsplash.com/photo-1542742582-419a7c469b43?q=80&w=400&h=400&fit=crop',
         hint: 'beach engagement',
         save: '2.5jt',
         location: 'Bali, ID',
@@ -156,8 +156,8 @@ export default function AllInclusivePackagePage() {
                               <Card className="overflow-hidden rounded-lg">
                                 <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                   <Image
-                                    src="https://placehold.co/800x350.png"
-                                    alt="Bridestory Deals"
+                                    src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
+                                    alt="Bride Deals"
                                     width={800}
                                     height={350}
                                     className="w-full h-full object-cover"
@@ -177,8 +177,8 @@ export default function AllInclusivePackagePage() {
                               <Card className="overflow-hidden rounded-lg">
                                 <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                    <Image
-                                    src="https://placehold.co/800x350.png"
-                                    alt="Bridestory Market"
+                                    src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
+                                    alt="Bride Market"
                                     width={800}
                                     height={350}
                                     className="w-full h-full object-cover"
@@ -199,8 +199,8 @@ export default function AllInclusivePackagePage() {
                               <Card className="overflow-hidden rounded-lg">
                                 <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                    <Image
-                                    src="https://placehold.co/800x350.png"
-                                    alt="Hilda by Bridestory"
+                                    src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
+                                    alt="Hilda by Bride"
                                     width={800}
                                     height={350}
                                     className="w-full h-full object-cover"
@@ -256,7 +256,7 @@ export default function AllInclusivePackagePage() {
                                 </Button>
                             </SheetTrigger>
                             <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh] md:w-1/2 md:mx-auto md:h-auto">
-                                <SheetHeader className="text-center py-4 relative">
+                                <SheetHeader className="text-center relative py-4">
                                   <SheetTitle>Filters</SheetTitle>
                                 </SheetHeader>
                                 <div className="flex-grow space-y-4 px-4">

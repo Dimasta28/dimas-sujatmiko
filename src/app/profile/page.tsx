@@ -18,7 +18,7 @@ export default function ProfilePage() {
         <main className="p-4 md:flex md:gap-8 md:mt-8">
             <div className="flex flex-col items-center md:w-1/3 md:border-r md:pr-8">
                 <Avatar className="w-24 h-24 mb-2">
-                    <AvatarImage src="https://placehold.co/100x100.png" alt="User" data-ai-hint="profile picture" />
+                    <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=100&h=100&fit=crop" alt="User" data-ai-hint="profile picture" />
                     <AvatarFallback>U</AvatarFallback>
                 </Avatar>
                 <h2 className="text-lg font-semibold">Jane Doe</h2>
