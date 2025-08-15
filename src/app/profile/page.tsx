@@ -7,12 +7,13 @@ import { Separator } from '@/components/ui/separator';
 
 export default function ProfilePage() {
   return (
-    <div className="bg-white text-gray-800 font-sans min-h-screen pb-20">
-        <header className="p-2 text-center sticky top-0 bg-white z-10 shadow-sm">
+    <div className="bg-white text-gray-800 font-sans min-h-screen">
+      <div className="max-w-4xl mx-auto">
+        <header className="p-2 text-center sticky top-0 bg-white z-10 shadow-sm md:py-4">
             <h1 className="text-xl font-bold">Profile</h1>
         </header>
-        <main className="p-4">
-            <div className="flex flex-col items-center">
+        <main className="p-4 md:flex md:gap-8">
+            <div className="flex flex-col items-center md:w-1/3 md:border-r md:pr-8">
                 <Avatar className="w-24 h-24 mb-2">
                     <AvatarImage src="https://placehold.co/100x100.png" alt="User" data-ai-hint="profile picture" />
                     <AvatarFallback>U</AvatarFallback>
@@ -22,8 +23,8 @@ export default function ProfilePage() {
                 <Button variant="outline" className="mt-4">Edit Profile</Button>
             </div>
             
-            <div className="mt-8 space-y-2">
-                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100">
+            <div className="mt-8 space-y-2 md:mt-0 md:w-2/3">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 cursor-pointer">
                     <div className="flex items-center">
                         <Settings size={20} className="mr-3" />
                         <span>Account Settings</span>
@@ -31,7 +32,7 @@ export default function ProfilePage() {
                     <ChevronRight size={20} className="text-gray-400" />
                 </div>
                 <Separator />
-                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 cursor-pointer">
                     <div className="flex items-center">
                         <Bell size={20} className="mr-3" />
                         <span>Notifications</span>
@@ -39,7 +40,7 @@ export default function ProfilePage() {
                     <ChevronRight size={20} className="text-gray-400" />
                 </div>
                  <Separator />
-                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 cursor-pointer">
                     <div className="flex items-center">
                         <Shield size={20} className="mr-3" />
                         <span>Privacy & Security</span>
@@ -47,7 +48,7 @@ export default function ProfilePage() {
                     <ChevronRight size={20} className="text-gray-400" />
                 </div>
                  <Separator />
-                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 text-red-500">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 text-red-500 cursor-pointer">
                     <div className="flex items-center">
                         <LogOut size={20} className="mr-3" />
                         <span>Logout</span>
@@ -56,7 +57,10 @@ export default function ProfilePage() {
             </div>
 
         </main>
-        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
+      </div>
+
+      <div className="pb-20 md:pb-0">
+        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t md:hidden">
           <div className="flex justify-around py-2">
             <Link href="/" className="flex flex-col items-center text-gray-500">
               <HomeIcon size={24} />
@@ -80,6 +84,7 @@ export default function ProfilePage() {
             </Link>
           </div>
         </nav>
+      </div>
     </div>
   );
 }

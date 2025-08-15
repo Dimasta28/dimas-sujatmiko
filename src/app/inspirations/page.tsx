@@ -7,7 +7,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, MessageSquareQuote } from 'lucide-react';
+import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
@@ -72,114 +72,118 @@ export default function InspirationsPage() {
     });
 
     return (
-        <div className="bg-gray-50 text-gray-800 font-sans min-h-screen pb-20 relative">
-            <header className="sticky top-0 z-10 bg-white shadow-sm">
-                <div className="flex justify-between items-center p-2">
-                    <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
-                        <Search className="text-gray-500" size={20} />
-                        <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
-                    </div>
-                    <div className="flex items-center space-x-2">
-                        <ShoppingBag className="text-gray-600" />
-                        <div className="relative">
-                            <Bell className="text-gray-600" />
-                            <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+        <div className="bg-gray-50 text-gray-800 font-sans min-h-screen">
+            <div className="max-w-7xl mx-auto">
+                <header className="sticky top-0 z-10 bg-white shadow-sm">
+                    <div className="flex justify-between items-center p-2 md:px-4">
+                        <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
+                            <Search className="text-gray-500" size={20} />
+                            <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
                         </div>
-                        <div className="relative">
-                            <MessageCircle className="text-gray-600" />
-                            <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+                        <div className="flex items-center space-x-2">
+                            <ShoppingBag className="text-gray-600" />
+                            <div className="relative">
+                                <Bell className="text-gray-600" />
+                                <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+                            </div>
+                            <div className="relative">
+                                <MessageCircle className="text-gray-600" />
+                                <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div className="flex justify-around border-b">
-                    {tabs.map(tab => (
-                        <Link key={tab.name} href={tab.href} className="flex-grow">
-                             <button
-                                onClick={() => setActiveTab(tab.name)}
-                                className={`w-full py-3 text-sm font-medium ${activeTab === tab.name ? 'text-primary border-b-2 border-primary' : 'text-gray-500'}`}
+                    <div className="flex justify-around border-b">
+                        {tabs.map(tab => (
+                            <Link key={tab.name} href={tab.href} className="flex-grow">
+                                <button
+                                    onClick={() => setActiveTab(tab.name)}
+                                    className={`w-full py-3 text-sm font-medium ${activeTab === tab.name ? 'text-primary border-b-2 border-primary' : 'text-gray-500'}`}
+                                >
+                                    {tab.name}
+                                </button>
+                            </Link>
+                        ))}
+                    </div>
+                </header>
+
+                <main className="space-y-4 pt-4">
+                    <Carousel
+                      opts={{
+                        align: "start",
+                        dragFree: true,
+                      }}
+                      className="w-full"
+                    >
+                      <CarouselContent className="px-4">
+                        {filterOptions.map((filter) => (
+                          <CarouselItem key={filter} className="basis-auto">
+                            <Button
+                              variant={activeFilter === filter ? "default" : "outline"}
+                              className={`rounded-full text-sm font-normal h-8 px-4 ${
+                                activeFilter === filter
+                                  ? "bg-primary text-primary-foreground"
+                                  : "bg-white text-gray-700"
+                              }`}
+                              onClick={() => setActiveFilter(filter)}
                             >
-                                {tab.name}
-                            </button>
-                        </Link>
-                    ))}
-                </div>
-            </header>
+                              {filter}
+                            </Button>
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                    </Carousel>
 
-            <main className="space-y-4 pt-4">
-                <Carousel
-                  opts={{
-                    align: "start",
-                    dragFree: true,
-                  }}
-                  className="w-full"
-                >
-                  <CarouselContent className="px-4">
-                    {filterOptions.map((filter) => (
-                      <CarouselItem key={filter} className="basis-auto">
-                        <Button
-                          variant={activeFilter === filter ? "default" : "outline"}
-                          className={`rounded-full text-sm font-normal h-8 px-4 ${
-                            activeFilter === filter
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-white text-gray-700"
-                          }`}
-                          onClick={() => setActiveFilter(filter)}
-                        >
-                          {filter}
-                        </Button>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                </Carousel>
-
-                <div className="p-4 space-y-4">
-                    {filteredArticles.map((article, index) => (
-                        <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                            <CardContent className="p-0">
-                                <div className="relative">
-                                    <Image src={article.image} alt={article.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={article.hint}/>
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                                    <div className="absolute bottom-0 left-0 p-4 text-white">
-                                        <p className="text-sm">{article.category}</p>
-                                        <h2 className="text-xl font-bold">{article.title}</h2>
-                                        <p className="text-xs mt-1">{article.date} | {article.views}</p>
+                    <div className="p-4 space-y-4 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+                        {filteredArticles.map((article, index) => (
+                            <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
+                                <CardContent className="p-0">
+                                    <div className="relative">
+                                        <Image src={article.image} alt={article.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={article.hint}/>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                        <div className="absolute bottom-0 left-0 p-4 text-white">
+                                            <p className="text-sm">{article.category}</p>
+                                            <h2 className="text-xl font-bold">{article.title}</h2>
+                                            <p className="text-xs mt-1">{article.date} | {article.views}</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="p-4 bg-white">
-                                    <p className="text-sm text-gray-600">
-                                        {article.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
-                                    </p>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </div>
-            </main>
+                                    <div className="p-4 bg-white">
+                                        <p className="text-sm text-gray-600">
+                                            {article.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
+                                        </p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                </main>
+            </div>
 
-            <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
-                <div className="flex justify-around py-2">
-                    <Link href="/" className="flex flex-col items-center text-gray-500">
-                        <HomeIcon size={24} />
-                        <span className="text-xs mt-1">Home</span>
-                    </Link>
-                    <Link href="/vendors" className="flex flex-col items-center text-gray-500">
-                        <Users size={24} />
-                        <span className="text-xs mt-1">Vendors</span>
-                    </Link>
-                    <Link href="/store" className="flex flex-col items-center text-gray-500">
-                        <Store size={24} />
-                        <span className="text-xs mt-1">Store</span>
-                    </Link>
-                    <Link href="/inspirations" className="flex flex-col items-center text-primary">
-                        <Heart size={24} />
-                        <span className="text-xs mt-1">Inspirations</span>
-                    </Link>
-                    <Link href="/profile" className="flex flex-col items-center text-gray-500">
-                        <User size={24} />
-                        <span className="text-xs mt-1">Profile</span>
-                    </Link>
-                </div>
-            </nav>
+            <div className="pb-20 md:pb-0">
+                <nav className="fixed bottom-0 left-0 right-0 bg-white border-t md:hidden">
+                    <div className="flex justify-around py-2">
+                        <Link href="/" className="flex flex-col items-center text-gray-500">
+                            <HomeIcon size={24} />
+                            <span className="text-xs mt-1">Home</span>
+                        </Link>
+                        <Link href="/vendors" className="flex flex-col items-center text-gray-500">
+                            <Users size={24} />
+                            <span className="text-xs mt-1">Vendors</span>
+                        </Link>
+                        <Link href="/store" className="flex flex-col items-center text-gray-500">
+                            <Store size={24} />
+                            <span className="text-xs mt-1">Store</span>
+                        </Link>
+                        <Link href="/inspirations" className="flex flex-col items-center text-primary">
+                            <Heart size={24} />
+                            <span className="text-xs mt-1">Inspirations</span>
+                        </Link>
+                        <Link href="/profile" className="flex flex-col items-center text-gray-500">
+                            <User size={24} />
+                            <span className="text-xs mt-1">Profile</span>
+                        </Link>
+                    </div>
+                </nav>
+            </div>
         </div>
     );
 }

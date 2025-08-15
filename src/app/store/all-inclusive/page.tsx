@@ -99,186 +99,188 @@ export default function AllInclusivePackagePage() {
         if (activeFilter === 'All') return true;
         if (activeFilter === 'Wedding Package' && pkg.type === 'Wedding Package') return true;
         if (activeFilter === 'Engagement Package' && pkg.type === 'Engagement Package') return true;
-        // Add filtering logic for other new categories if needed
         return false;
     });
 
     return (
-        <div className="bg-gray-50 text-gray-800 font-sans min-h-screen pb-20 relative">
-            <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm">
-                <div className="flex items-center gap-2">
-                    <Link href="/store">
-                        <ArrowLeft className="cursor-pointer" />
-                    </Link>
-                    <div className="flex flex-col items-start">
-                        <span className="text-xs text-gray-500">Category</span>
-                        <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
-                            <SheetTrigger asChild>
-                                <div className="flex items-center cursor-pointer">
-                                  <h1 className="text-lg font-bold">{selectedCategory}</h1>
-                                  <ChevronDown className="h-4 w-4 ml-1" />
-                                </div>
-                            </SheetTrigger>
-                            <SheetContent side="bottom" className="rounded-t-2xl h-[90vh]">
-                                <SheetHeader className="text-left">
-                                    <SheetTitle className="text-center">Select Category</SheetTitle>
-                                </SheetHeader>
-                                <div className="grid grid-cols-4 gap-4 py-4 text-center">
-                                    {categories.map((category) => (
-                                        <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
-                                            <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
-                                                {category.icon}
+        <div className="bg-gray-50 text-gray-800 font-sans min-h-screen relative">
+            <div className="max-w-7xl mx-auto">
+                <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm md:px-4">
+                    <div className="flex items-center gap-2">
+                        <Link href="/store">
+                            <ArrowLeft className="cursor-pointer" />
+                        </Link>
+                        <div className="flex flex-col items-start">
+                            <span className="text-xs text-gray-500">Category</span>
+                            <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
+                                <SheetTrigger asChild>
+                                    <div className="flex items-center cursor-pointer">
+                                      <h1 className="text-lg font-bold">{selectedCategory}</h1>
+                                      <ChevronDown className="h-4 w-4 ml-1" />
+                                    </div>
+                                </SheetTrigger>
+                                <SheetContent side="bottom" className="rounded-t-2xl h-auto md:w-1/2 md:mx-auto md:h-auto">
+                                    <SheetHeader className="text-left">
+                                        <SheetTitle className="text-center">Select Category</SheetTitle>
+                                    </SheetHeader>
+                                    <div className="grid grid-cols-4 gap-4 py-4 text-center">
+                                        {categories.map((category) => (
+                                            <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
+                                                <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
+                                                    {category.icon}
+                                                </div>
+                                                <span className="text-xs mt-2">{category.name}</span>
                                             </div>
-                                            <span className="text-xs mt-2">{category.name}</span>
+                                        ))}
+                                    </div>
+                                </SheetContent>
+                            </Sheet>
+                        </div>
+                    </div>
+                    <Search className="text-gray-600 cursor-pointer" onClick={() => console.log('Search clicked')} />
+                </header>
+
+                <main className="space-y-4">
+                    <Carousel className="w-full">
+                        <CarouselContent>
+                            {featuredContent.map((content, index) => (
+                                <CarouselItem key={index}>
+                                    <div className="p-2 pt-4 md:px-4">
+                                        <Card className="overflow-hidden rounded-lg border-none shadow-none">
+                                            <CardContent className="relative flex aspect-video items-center justify-center p-0">
+                                                <Image
+                                                  src={content.image}
+                                                  alt={content.title}
+                                                  width={1200}
+                                                  height={600}
+                                                  className="w-full h-full object-cover rounded-lg"
+                                                  data-ai-hint={content.hint}
+                                                />
+                                                <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-4 rounded-lg">
+                                                    <p className="text-white text-xs">{content.subtitle}</p>
+                                                    <h3 className="text-white font-bold text-lg">{content.title}</h3>
+                                                </div>
+                                            </CardContent>
+                                        </Card>
+                                    </div>
+                                </CarouselItem>
+                            ))}
+                        </CarouselContent>
+                    </Carousel>
+                    
+                    
+                       <Carousel
+                        opts={{
+                          align: "start",
+                          dragFree: true,
+                        }}
+                        className="w-full"
+                      >
+                        <CarouselContent className="px-3 md:px-4">
+                          {filterOptions.map((filter) => (
+                            <CarouselItem key={filter} className="basis-auto">
+                              <Button
+                                variant={activeFilter === filter ? "default" : "outline"}
+                                className={`rounded-full text-sm font-normal h-8 px-4 ${
+                                  activeFilter === filter
+                                    ? "bg-primary text-primary-foreground"
+                                    : "bg-white text-gray-700"
+                                }`}
+                                onClick={() => setActiveFilter(filter)}
+                              >
+                                {filter}
+                              </Button>
+                            </CarouselItem>
+                          ))}
+                        </CarouselContent>
+                      </Carousel>
+                    
+
+                    <div className="px-3 md:px-4 flex space-x-2">
+                        <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8">
+                                    <Filter size={16} className="mr-1" /> Filter
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh] md:w-1/2 md:mx-auto md:h-auto">
+                                <SheetHeader className="text-left relative py-4">
+                                   <div className="flex justify-center items-center relative">
+                                    <SheetTitle className="sr-only">Filters</SheetTitle>
+                                    <h3 className="text-lg font-semibold">Filters</h3>
+                                   </div>
+                                   <Button variant="ghost" onClick={() => setFilterSheetOpen(false)} className="absolute top-2 right-2 px-2 py-1 h-auto">
+                                    <X size={20} />
+                                   </Button>
+                                </SheetHeader>
+                                <div className="flex-grow space-y-4 px-4">
+                                    <div className="flex justify-between items-center cursor-pointer">
+                                        <Label className="text-base">Location</Label>
+                                        <div className="flex items-center text-gray-500">
+                                            <span>All Cities</span>
+                                            <ChevronRight size={20} />
                                         </div>
-                                    ))}
+                                    </div>
+                                    <div className="flex justify-between items-center cursor-pointer">
+                                        <Label className="text-base">Guests</Label>
+                                        <ChevronRight size={20} className="text-gray-500" />
+                                    </div>
+                                    <div className="flex justify-between items-center cursor-pointer">
+                                        <Label className="text-base">Price</Label>
+                                        <ChevronRight size={20} className="text-gray-500" />
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <Label htmlFor="flexi-reschedule" className="text-base">Only show vendors with Flexi Reschedule</Label>
+                                        <Switch
+                                            id="flexi-reschedule"
+                                            checked={flexiReschedule}
+                                            onCheckedChange={setFlexiReschedule}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="px-4 py-4">
+                                    <Button className="w-full bg-primary" onClick={() => setFilterSheetOpen(false)}>Apply Filters</Button>
                                 </div>
                             </SheetContent>
                         </Sheet>
+
+                        <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Sort clicked')}>
+                            <ArrowUpDown size={16} className="mr-1" /> Recommendation
+                        </Button>
                     </div>
-                </div>
-                <Search className="text-gray-600 cursor-pointer" onClick={() => console.log('Search clicked')} />
-            </header>
 
-            <main className="space-y-4">
-                <Carousel className="w-full">
-                    <CarouselContent>
-                        {featuredContent.map((content, index) => (
-                            <CarouselItem key={index}>
-                                <div className="p-2 pt-4">
-                                    <Card className="overflow-hidden rounded-lg border-none shadow-none">
-                                        <CardContent className="relative flex aspect-video items-center justify-center p-0">
-                                            <Image
-                                              src={content.image}
-                                              alt={content.title}
-                                              width={600}
-                                              height={300}
-                                              className="w-full h-full object-cover rounded-lg"
-                                              data-ai-hint={content.hint}
-                                            />
-                                            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-4 rounded-lg">
-                                                <p className="text-white text-xs">{content.subtitle}</p>
-                                                <h3 className="text-white font-bold text-lg">{content.title}</h3>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                </div>
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
-                </Carousel>
-                
-                
-                   <Carousel
-                    opts={{
-                      align: "start",
-                      dragFree: true,
-                    }}
-                    className="w-full"
-                  >
-                    <CarouselContent className="px-3">
-                      {filterOptions.map((filter) => (
-                        <CarouselItem key={filter} className="basis-auto">
-                          <Button
-                            variant={activeFilter === filter ? "default" : "outline"}
-                            className={`rounded-full text-sm font-normal h-8 px-4 ${
-                              activeFilter === filter
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-white text-gray-700"
-                            }`}
-                            onClick={() => setActiveFilter(filter)}
-                          >
-                            {filter}
-                          </Button>
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                  </Carousel>
-                
-
-                <div className="px-3 flex space-x-2">
-                    <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
-                        <SheetTrigger asChild>
-                            <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8">
-                                <Filter size={16} className="mr-1" /> Filter
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh]">
-                            <SheetHeader className="text-left relative py-4">
-                               <div className="flex justify-center items-center relative">
-                                <SheetTitle className="sr-only">Filters</SheetTitle>
-                                <h3 className="text-lg font-semibold">Filters</h3>
-                               </div>
-                               <Button variant="ghost" onClick={() => setFilterSheetOpen(false)} className="absolute top-2 right-2 px-2 py-1 h-auto">
-                                <X size={20} />
-                               </Button>
-                            </SheetHeader>
-                            <div className="flex-grow space-y-4 px-4">
-                                <div className="flex justify-between items-center cursor-pointer">
-                                    <Label className="text-base">Location</Label>
-                                    <div className="flex items-center text-gray-500">
-                                        <span>All Cities</span>
-                                        <ChevronRight size={20} />
+                    <div className="px-3 md:px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {filteredPackages.map((pkg, index) => (
+                            <Card key={index} className="rounded-lg overflow-hidden shadow-md bg-white">
+                               <div className="relative">
+                                 <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={pkg.hint} />
+                                  <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
+                                  {pkg.bestPrice && (
+                                    <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
+                                        <Star size={12} className="mr-1 fill-white" />
+                                        Best Price
                                     </div>
-                                </div>
-                                <div className="flex justify-between items-center cursor-pointer">
-                                    <Label className="text-base">Guests</Label>
-                                    <ChevronRight size={20} className="text-gray-500" />
-                                </div>
-                                <div className="flex justify-between items-center cursor-pointer">
-                                    <Label className="text-base">Price</Label>
-                                    <ChevronRight size={20} className="text-gray-500" />
-                                </div>
-                                <div className="flex justify-between items-center">
-                                    <Label htmlFor="flexi-reschedule" className="text-base">Only show vendors with Flexi Reschedule</Label>
-                                    <Switch
-                                        id="flexi-reschedule"
-                                        checked={flexiReschedule}
-                                        onCheckedChange={setFlexiReschedule}
-                                    />
-                                </div>
-                            </div>
-                            <div className="px-4 py-4">
-                                <Button className="w-full bg-primary" onClick={() => setFilterSheetOpen(false)}>Apply Filters</Button>
-                            </div>
-                        </SheetContent>
-                    </Sheet>
-
-                    <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Sort clicked')}>
-                        <ArrowUpDown size={16} className="mr-1" /> Recommendation
-                    </Button>
-                </div>
-
-                <div className="px-3 grid grid-cols-1 gap-4">
-                    {filteredPackages.map((pkg, index) => (
-                        <Card key={index} className="rounded-lg overflow-hidden shadow-md bg-white">
-                           <div className="relative">
-                             <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={pkg.hint} />
-                              <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
-                              {pkg.bestPrice && (
-                                <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
-                                    <Star size={12} className="mr-1 fill-white" />
-                                    Best Price
-                                </div>
-                              )}
-                           </div>
-                           <CardContent className="p-3 space-y-1">
-                               <div className="flex items-center text-xs text-gray-500">
-                                   <MapPin size={12} className="mr-1" /> {pkg.location}
+                                  )}
                                </div>
-                               <h3 className="text-md font-bold">{pkg.name}</h3>
-                               <p className="text-xs text-gray-500 truncate">{pkg.vendor}</p>
-                               {pkg.originalPrice && <p className="text-xs text-gray-400 line-through">{pkg.originalPrice}</p>}
-                               {pkg.discountedPrice && <p className="text-lg font-bold text-gray-800">{pkg.discountedPrice}</p>}
-                               {pkg.pax && (
-                                 <div className="pt-2">
-                                   <span className="bg-gray-200 text-gray-600 text-xs px-3 py-1 rounded-full">{pkg.pax}</span>
-                                 </div>
-                               )}
-                           </CardContent>
-                        </Card>
-                    ))}
-                </div>
-            </main>
+                               <CardContent className="p-3 space-y-1">
+                                   <div className="flex items-center text-xs text-gray-500">
+                                       <MapPin size={12} className="mr-1" /> {pkg.location}
+                                   </div>
+                                   <h3 className="text-md font-bold">{pkg.name}</h3>
+                                   <p className="text-xs text-gray-500 truncate">{pkg.vendor}</p>
+                                   {pkg.originalPrice && <p className="text-xs text-gray-400 line-through">{pkg.originalPrice}</p>}
+                                   {pkg.discountedPrice && <p className="text-lg font-bold text-gray-800">{pkg.discountedPrice}</p>}
+                                   {pkg.pax && (
+                                     <div className="pt-2">
+                                       <span className="bg-gray-200 text-gray-600 text-xs px-3 py-1 rounded-full">{pkg.pax}</span>
+                                     </div>
+                                   )}
+                               </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                </main>
+            </div>
         </div>
     );
+}

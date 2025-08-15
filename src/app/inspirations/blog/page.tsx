@@ -7,7 +7,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Filter as FilterIcon, MessageSquareQuote } from 'lucide-react';
+import { Search, ShoppingBag, Bell, MessageCircle, Home as HomeIcon, Users, Store, Heart, User, Filter as FilterIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
@@ -88,9 +88,10 @@ export default function BlogPage() {
     const otherArticles = filteredArticles.filter(a => !a.featured);
 
     return (
-        <div className="bg-gray-50 text-gray-800 font-sans min-h-screen pb-20 relative">
+        <div className="bg-gray-50 text-gray-800 font-sans min-h-screen">
+          <div className="max-w-7xl mx-auto">
             <header className="sticky top-0 z-10 bg-white shadow-sm">
-                <div className="flex justify-between items-center p-2">
+                <div className="flex justify-between items-center p-2 md:px-4">
                     <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
                         <Search className="text-gray-500" size={20} />
                         <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
@@ -130,7 +131,7 @@ export default function BlogPage() {
                   className="w-full"
                 >
                   <CarouselContent className="px-4">
-                    {filters.map((filter, index) => (
+                    {filters.map((filter) => (
                       <CarouselItem key={filter} className="basis-auto">
                         <Button
                           variant={activeFilter === filter ? "default" : "outline"}
@@ -148,20 +149,20 @@ export default function BlogPage() {
                   </CarouselContent>
                 </Carousel>
 
-                <div className="p-4 space-y-4">
+                <div className="p-4 space-y-4 md:grid md:grid-cols-3 md:gap-6">
                     {featuredArticle && (
-                        <Card className="overflow-hidden rounded-lg shadow-sm">
-                            <CardContent className="p-0">
-                                <div className="relative">
-                                    <Image src={featuredArticle.image} alt={featuredArticle.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={featuredArticle.hint}/>
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <Card className="overflow-hidden rounded-lg shadow-sm md:col-span-3">
+                            <CardContent className="p-0 md:flex">
+                                <div className="relative md:w-2/3">
+                                    <Image src={featuredArticle.image} alt={featuredArticle.title} width={800} height={450} className="w-full h-auto object-cover" data-ai-hint={featuredArticle.hint}/>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent md:bg-gradient-to-r"></div>
                                     <div className="absolute bottom-0 left-0 p-4 text-white">
                                         <p className="text-sm">{featuredArticle.category}</p>
-                                        <h2 className="text-xl font-bold">{featuredArticle.title}</h2>
+                                        <h2 className="text-xl md:text-3xl font-bold">{featuredArticle.title}</h2>
                                         <p className="text-xs mt-1">{featuredArticle.date} | {featuredArticle.views}</p>
                                     </div>
                                 </div>
-                                <div className="p-4 bg-white">
+                                <div className="p-4 bg-white md:w-1/3 md:flex md:items-center">
                                     <p className="text-sm text-gray-600">
                                         {featuredArticle.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
                                     </p>
@@ -170,14 +171,14 @@ export default function BlogPage() {
                         </Card>
                     )}
 
-                    <div className="space-y-4">
+                    <div className="space-y-4 md:col-span-3 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
                         {otherArticles.map((article, index) => (
                             <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                               <CardContent className="p-0 flex">
-                                   <div className="w-1/3">
-                                    <Image src={article.image} alt={article.title} width={300} height={200} className="object-cover h-full w-full" data-ai-hint={article.hint}/>
+                               <CardContent className="p-0 flex md:flex-col">
+                                   <div className="w-1/3 md:w-full">
+                                    <Image src={article.image} alt={article.title} width={300} height={200} className="object-cover h-full w-full aspect-video" data-ai-hint={article.hint}/>
                                    </div>
-                                   <div className="p-3 w-2/3 bg-white">
+                                   <div className="p-3 w-2/3 bg-white md:w-full">
                                         <p className="text-xs text-gray-500">{article.category}</p>
                                         <h3 className="text-sm font-semibold leading-tight mt-1">{article.title}</h3>
                                         <p className="text-xs text-gray-400 mt-1">{article.date} | {article.views}</p>
@@ -188,8 +189,8 @@ export default function BlogPage() {
                     </div>
                 </div>
             </main>
-
-            <div className="fixed bottom-24 right-4 z-20">
+          </div>
+            <div className="fixed bottom-24 right-4 z-20 md:hidden">
                 <Button variant="default" className="rounded-full shadow-lg h-10 bg-primary">
                     <FilterIcon size={16} className="mr-2" />
                     Filter
@@ -197,30 +198,32 @@ export default function BlogPage() {
             </div>
 
 
-            <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
-                <div className="flex justify-around py-2">
-                    <Link href="/" className="flex flex-col items-center text-gray-500">
-                        <HomeIcon size={24} />
-                        <span className="text-xs mt-1">Home</span>
-                    </Link>
-                    <Link href="/vendors" className="flex flex-col items-center text-gray-500">
-                        <Users size={24} />
-                        <span className="text-xs mt-1">Vendors</span>
-                    </Link>
-                    <Link href="/store" className="flex flex-col items-center text-gray-500">
-                        <Store size={24} />
-                        <span className="text-xs mt-1">Store</span>
-                    </Link>
-                    <Link href="/inspirations" className="flex flex-col items-center text-primary">
-                        <Heart size={24} />
-                        <span className="text-xs mt-1">Inspirations</span>
-                    </Link>
-                    <Link href="/profile" className="flex flex-col items-center text-gray-500">
-                        <User size={24} />
-                        <span className="text-xs mt-1">Profile</span>
-                    </Link>
-                </div>
-            </nav>
+            <div className="pb-20 md:pb-0">
+                <nav className="fixed bottom-0 left-0 right-0 bg-white border-t md:hidden">
+                    <div className="flex justify-around py-2">
+                        <Link href="/" className="flex flex-col items-center text-gray-500">
+                            <HomeIcon size={24} />
+                            <span className="text-xs mt-1">Home</span>
+                        </Link>
+                        <Link href="/vendors" className="flex flex-col items-center text-gray-500">
+                            <Users size={24} />
+                            <span className="text-xs mt-1">Vendors</span>
+                        </Link>
+                        <Link href="/store" className="flex flex-col items-center text-gray-500">
+                            <Store size={24} />
+                            <span className="text-xs mt-1">Store</span>
+                        </Link>
+                        <Link href="/inspirations" className="flex flex-col items-center text-primary">
+                            <Heart size={24} />
+                            <span className="text-xs mt-1">Inspirations</span>
+                        </Link>
+                        <Link href="/profile" className="flex flex-col items-center text-gray-500">
+                            <User size={24} />
+                            <span className="text-xs mt-1">Profile</span>
+                        </Link>
+                    </div>
+                </nav>
+            </div>
         </div>
     );
 }
