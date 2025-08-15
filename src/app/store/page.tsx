@@ -62,7 +62,7 @@ const allInclusivePackages = [
 export default function StorePage() {
 
   return (
-    <div className="bg-white text-gray-800 font-sans min-h-screen">
+    <div className="bg-background text-foreground font-sans min-h-screen">
        <Header />
       <div>
         <main className="space-y-6 md:pt-6">
@@ -144,7 +144,7 @@ export default function StorePage() {
             </Carousel>
             
             <div className="px-4">
-                <Button variant="outline" className="w-full justify-center text-gray-700">
+                <Button variant="outline" className="w-full justify-center text-foreground">
                     <List className="mr-2" /> My Order
                 </Button>
             </div>
@@ -153,7 +153,7 @@ export default function StorePage() {
                 {categories.map((category, index) => (
                     <Link href={category.link} key={index}>
                       <div className="flex flex-col items-center">
-                          <div className="bg-pink-100 text-pink-500 rounded-lg p-3 aspect-square flex items-center justify-center w-full">
+                          <div className="bg-primary/10 text-primary rounded-lg p-3 aspect-square flex items-center justify-center w-full">
                             {category.icon}
                           </div>
                           <span className="text-xs mt-1">{category.name}</span>
@@ -166,7 +166,7 @@ export default function StorePage() {
                 <div className="flex justify-between items-center px-4">
                     <h2 className="font-bold text-lg">All Inclusive Package</h2>
                     <Link href="/store/all-inclusive">
-                      <Button variant="link" className="text-pink-500">View All</Button>
+                      <Button variant="link" className="text-primary">View All</Button>
                     </Link>
                 </div>
                 <div className="md:grid md:grid-cols-3 md:gap-4 md:px-4">
@@ -185,16 +185,16 @@ export default function StorePage() {
                                         <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
                                         <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-square" data-ai-hint={pkg.hint} />
                                         <CardContent className="p-3 space-y-1">
-                                            <div className="flex items-center text-xs text-gray-500">
+                                            <div className="flex items-center text-xs text-muted-foreground">
                                                 <MapPin size={12} className="mr-1" /> {pkg.location}
                                             </div>
                                             <h3 className="text-sm font-bold truncate">{pkg.name}</h3>
-                                            <p className="text-xs text-gray-500">{pkg.vendor}</p>
-                                            <p className="text-xs text-gray-400 line-through">{pkg.originalPrice}</p>
+                                            <p className="text-xs text-muted-foreground">{pkg.vendor}</p>
+                                            <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>
                                             <p className="text-sm font-bold text-red-600">{pkg.discountedPrice}</p>
                                             <div className="flex items-center space-x-2 pt-1">
                                                 {pkg.tags.map((tag, i) => (
-                                                    <span key={i} className="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded">{tag}</span>
+                                                    <span key={i} className="bg-muted text-muted-foreground text-xs px-2 py-1 rounded">{tag}</span>
                                                 ))}
                                             </div>
                                         </CardContent>
@@ -209,25 +209,25 @@ export default function StorePage() {
         </main>
       </div>
         <div className="pb-20 md:pb-0">
-            <nav className="fixed bottom-0 left-0 right-0 bg-white border-t md:hidden">
+            <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
               <div className="flex justify-around py-2">
-                <Link href="/" className="flex flex-col items-center text-gray-500">
+                <Link href="/" className="flex flex-col items-center text-muted-foreground">
                   <HomeIcon size={24} />
                   <span className="text-xs mt-1">Home</span>
                 </Link>
-                <Link href="/vendors" className="flex flex-col items-center text-gray-500">
+                <Link href="/vendors" className="flex flex-col items-center text-muted-foreground">
                   <Users size={24} />
                   <span className="text-xs mt-1">Vendors</span>
                 </Link>
-                <Link href="/store" className="flex flex-col items-center text-pink-500">
+                <Link href="/store" className="flex flex-col items-center text-primary">
                   <Store size={24} />
                   <span className="text-xs mt-1">Store</span>
                 </Link>
-                <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
+                <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
                   <Heart size={24} />
                   <span className="text-xs mt-1">Inspirations</span>
                 </Link>
-                <Link href="/profile" className="flex flex-col items-center text-gray-500">
+                <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
                   <User size={24} />
                   <span className="text-xs mt-1">Profile</span>
                 </Link>

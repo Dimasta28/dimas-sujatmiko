@@ -102,16 +102,16 @@ export default function AllInclusivePackagePage() {
     });
 
     return (
-        <div className="bg-gray-50 text-gray-800 font-sans min-h-screen relative">
+        <div className="bg-background text-foreground font-sans min-h-screen relative">
             <Header />
             <div>
-                 <header className="sticky top-0 z-10 bg-white flex justify-between items-center p-3 shadow-sm md:hidden">
+                 <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
                         <Link href="/store">
                             <ArrowLeft className="cursor-pointer" />
                         </Link>
                         <div className="flex flex-col items-start">
-                            <span className="text-xs text-gray-500">Category</span>
+                            <span className="text-xs text-muted-foreground">Category</span>
                             <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
                                 <SheetTrigger asChild>
                                     <div className="flex items-center cursor-pointer">
@@ -126,7 +126,7 @@ export default function AllInclusivePackagePage() {
                                     <div className="grid grid-cols-4 gap-4 py-4 text-center">
                                         {categories.map((category) => (
                                             <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
-                                                <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center">
+                                                <div className="w-14 h-14 bg-primary/10 text-primary rounded-full flex items-center justify-center">
                                                     {category.icon}
                                                 </div>
                                                 <span className="text-xs mt-2">{category.name}</span>
@@ -233,7 +233,7 @@ export default function AllInclusivePackagePage() {
                                 className={`rounded-full text-sm font-normal h-8 px-4 ${
                                   activeFilter === filter
                                     ? "bg-primary text-primary-foreground"
-                                    : "bg-white text-gray-700"
+                                    : "bg-card text-foreground"
                                 }`}
                                 onClick={() => setActiveFilter(filter)}
                               >
@@ -248,7 +248,7 @@ export default function AllInclusivePackagePage() {
                     <div className="px-3 md:px-4 flex space-x-2">
                         <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
                             <SheetTrigger asChild>
-                                <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8">
+                                <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8">
                                     <Filter size={16} className="mr-1" /> Filter
                                 </Button>
                             </SheetTrigger>
@@ -265,18 +265,18 @@ export default function AllInclusivePackagePage() {
                                 <div className="flex-grow space-y-4 px-4">
                                     <div className="flex justify-between items-center cursor-pointer">
                                         <Label className="text-base">Location</Label>
-                                        <div className="flex items-center text-gray-500">
+                                        <div className="flex items-center text-muted-foreground">
                                             <span>All Cities</span>
                                             <ChevronRight size={20} />
                                         </div>
                                     </div>
                                     <div className="flex justify-between items-center cursor-pointer">
                                         <Label className="text-base">Guests</Label>
-                                        <ChevronRight size={20} className="text-gray-500" />
+                                        <ChevronRight size={20} className="text-muted-foreground" />
                                     </div>
                                     <div className="flex justify-between items-center cursor-pointer">
                                         <Label className="text-base">Price</Label>
-                                        <ChevronRight size={20} className="text-gray-500" />
+                                        <ChevronRight size={20} className="text-muted-foreground" />
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <Label htmlFor="flexi-reschedule" className="text-base">Only show vendors with Flexi Reschedule</Label>
@@ -293,14 +293,14 @@ export default function AllInclusivePackagePage() {
                             </SheetContent>
                         </Sheet>
 
-                        <Button variant="outline" className="rounded-full bg-white text-gray-700 font-normal h-8" onClick={() => console.log('Sort clicked')}>
+                        <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8" onClick={() => console.log('Sort clicked')}>
                             <ArrowUpDown size={16} className="mr-1" /> Recommendation
                         </Button>
                     </div>
 
                     <div className="px-3 md:px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {filteredPackages.map((pkg, index) => (
-                            <Card key={index} className="rounded-lg overflow-hidden shadow-md bg-white">
+                            <Card key={index} className="rounded-lg overflow-hidden shadow-md bg-card">
                                <div className="relative">
                                  <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={pkg.hint} />
                                   <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
@@ -312,16 +312,16 @@ export default function AllInclusivePackagePage() {
                                   )}
                                </div>
                                <CardContent className="p-3 space-y-1">
-                                   <div className="flex items-center text-xs text-gray-500">
+                                   <div className="flex items-center text-xs text-muted-foreground">
                                        <MapPin size={12} className="mr-1" /> {pkg.location}
                                    </div>
                                    <h3 className="text-md font-bold">{pkg.name}</h3>
-                                   <p className="text-xs text-gray-500 truncate">{pkg.vendor}</p>
-                                   {pkg.originalPrice && <p className="text-xs text-gray-400 line-through">{pkg.originalPrice}</p>}
-                                   {pkg.discountedPrice && <p className="text-lg font-bold text-gray-800">{pkg.discountedPrice}</p>}
+                                   <p className="text-xs text-muted-foreground truncate">{pkg.vendor}</p>
+                                   {pkg.originalPrice && <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>}
+                                   {pkg.discountedPrice && <p className="text-lg font-bold text-foreground">{pkg.discountedPrice}</p>}
                                    {pkg.pax && (
                                      <div className="pt-2">
-                                       <span className="bg-gray-200 text-gray-600 text-xs px-3 py-1 rounded-full">{pkg.pax}</span>
+                                       <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full">{pkg.pax}</span>
                                      </div>
                                    )}
                                </CardContent>

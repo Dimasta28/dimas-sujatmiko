@@ -20,7 +20,7 @@ import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
 export default function Home() {
   
   return (
-    <div className="bg-white text-gray-800 font-sans w-full">
+    <div className="bg-background text-foreground font-sans w-full">
        <Header />
       <div className="md:px-4">
         <main className="space-y-6 md:pt-6">
@@ -104,26 +104,26 @@ export default function Home() {
           <div className="space-y-4 p-4 md:p-0">
             <div className="grid grid-cols-4 gap-2 text-center md:flex md:justify-around">
               <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Weddingsite clicked')}>
-                <div className="bg-pink-100 rounded-full p-3">
-                  <Globe size={24} className="text-pink-500" />
+                <div className="bg-primary/10 rounded-full p-3">
+                  <Globe size={24} className="text-primary" />
                 </div>
                 <span className="text-xs mt-1">Weddingsite</span>
               </div>
               <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Checklist clicked')}>
-                <div className="bg-pink-100 rounded-full p-3">
-                  <ListChecks size={24} className="text-pink-500" />
+                <div className="bg-primary/10 rounded-full p-3">
+                  <ListChecks size={24} className="text-primary" />
                 </div>
                 <span className="text-xs mt-1">Checklist</span>
               </div>
               <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Points clicked')}>
-                <div className="bg-pink-100 rounded-full p-3">
-                  <Award size={24} className="text-pink-500" />
+                <div className="bg-primary/10 rounded-full p-3">
+                  <Award size={24} className="text-primary" />
                 </div>
                 <span className="text-xs mt-1">Points</span>
               </div>
               <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Detail clicked')}>
-                <div className="bg-pink-100 rounded-full p-3">
-                  <Sparkles size={24} className="text-pink-500" />
+                <div className="bg-primary/10 rounded-full p-3">
+                  <Sparkles size={24} className="text-primary" />
                 </div>
                 <span className="text-xs mt-1">Detail</span>
               </div>
@@ -134,23 +134,23 @@ export default function Home() {
             <div className="flex justify-between items-center">
                 <h2 className="font-bold text-lg">Find Vendors</h2>
                 <Link href="/vendors">
-                  <Button variant="link" className="text-pink-500">See all</Button>
+                  <Button variant="link" className="text-primary">See all</Button>
                 </Link>
             </div>
             <div className="grid grid-cols-4 gap-4 text-center md:grid-cols-8">
                 {[
-                    { icon: <Building size={24} className="text-gray-700" />, name: 'Venue' },
-                    { icon: <Camera size={24} className="text-gray-700" />, name: 'Photo' },
-                    { icon: <Flower2 size={24} className="text-gray-700" />, name: 'Decor' },
-                    { icon: <Utensils size={24} className="text-gray-700" />, name: 'Catering' },
-                    { icon: <ListChecks size={24} className="text-gray-700" />, name: 'Planner' },
-                    { icon: <Gift size={24} className="text-gray-700" />, name: 'Gifts' },
-                    { icon: <Mail size={24} className="text-gray-700" />, name: 'Invites' },
-                    { icon: <Sparkles size={24} className="text-gray-700" />, name: 'More' },
+                    { icon: <Building size={24} className="text-foreground" />, name: 'Venue' },
+                    { icon: <Camera size={24} className="text-foreground" />, name: 'Photo' },
+                    { icon: <Flower2 size={24} className="text-foreground" />, name: 'Decor' },
+                    { icon: <Utensils size={24} className="text-foreground" />, name: 'Catering' },
+                    { icon: <ListChecks size={24} className="text-foreground" />, name: 'Planner' },
+                    { icon: <Gift size={24} className="text-foreground" />, name: 'Gifts' },
+                    { icon: <Mail size={24} className="text-foreground" />, name: 'Invites' },
+                    { icon: <Sparkles size={24} className="text-foreground" />, name: 'More' },
                 ].map((item, index) => (
                     <Link href="/vendors" key={index}>
                       <div className="flex flex-col items-center">
-                          <div className="bg-gray-100 rounded-lg p-3">{item.icon}</div>
+                          <div className="bg-muted rounded-lg p-3">{item.icon}</div>
                           <span className="text-xs mt-1">{item.name}</span>
                       </div>
                     </Link>
@@ -162,7 +162,7 @@ export default function Home() {
             <div className="flex justify-between items-center">
               <h2 className="font-bold text-lg">Vendor Recommendations</h2>
                <Link href="/vendors">
-                  <Button variant="link" className="text-pink-500">See all</Button>
+                  <Button variant="link" className="text-primary">See all</Button>
                 </Link>
             </div>
             <div className="space-y-2 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
@@ -178,7 +178,7 @@ export default function Home() {
                            </div>
                            <div className="p-2 w-2/3 md:w-full">
                                 <h3 className="font-bold">{vendor.name}</h3>
-                                <p className="text-xs text-gray-500">{vendor.category}</p>
+                                <p className="text-xs text-muted-foreground">{vendor.category}</p>
                                 <div className="flex items-center mt-1">
                                     <Heart size={12} className="text-yellow-500 fill-current" />
                                     <span className="text-xs ml-1">{vendor.rating}</span>
@@ -194,25 +194,25 @@ export default function Home() {
       </div>
 
       <div className="pb-20 md:pb-0">
-        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t md:hidden">
+        <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
           <div className="flex justify-around py-1">
-            <Link href="/" className="flex flex-col items-center text-pink-500">
+            <Link href="/" className="flex flex-col items-center text-primary">
               <HomeIcon size={24} />
               <span className="text-xs mt-1">Home</span>
             </Link>
-            <Link href="/vendors" className="flex flex-col items-center text-gray-500">
+            <Link href="/vendors" className="flex flex-col items-center text-muted-foreground">
               <Users size={24} />
               <span className="text-xs mt-1">Vendors</span>
             </Link>
-            <Link href="/store" className="flex flex-col items-center text-gray-500">
+            <Link href="/store" className="flex flex-col items-center text-muted-foreground">
               <Store size={24} />
               <span className="text-xs mt-1">Store</span>
             </Link>
-            <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
+            <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
               <Heart size={24} />
               <span className="text-xs mt-1">Inspirations</span>
             </Link>
-            <Link href="/profile" className="flex flex-col items-center text-gray-500">
+            <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
               <User size={24} />
               <span className="text-xs mt-1">Profile</span>
             </Link>

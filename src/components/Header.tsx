@@ -17,18 +17,18 @@ const topNavLinks = [
 export function Header() {
 
   return (
-    <header className="sticky top-0 z-20 bg-white shadow-sm">
+    <header className="sticky top-0 z-20 bg-background shadow-sm">
       {/* Desktop Header */}
       <div className="hidden md:block px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 border-b">
           <div className="flex items-center space-x-8">
-            <Link href="/" className="text-2xl font-bold text-gray-800 lowercase">
+            <Link href="/" className="text-2xl font-bold text-foreground lowercase">
               bridestory
             </Link>
           </div>
           <div className="flex-1 max-w-lg">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
               <Input placeholder="Search" className="pl-10 w-full" />
             </div>
           </div>
@@ -45,22 +45,22 @@ export function Header() {
         <div className="flex justify-between items-center h-12">
             <nav className="flex space-x-6">
                 {topNavLinks.map((link) => (
-                    <Link key={link.name} href={link.href} className="text-sm text-gray-600 hover:text-primary">
+                    <Link key={link.name} href={link.href} className="text-sm text-muted-foreground hover:text-primary">
                         {link.name}
                     </Link>
                 ))}
-                 <Link href="#" className="text-sm text-gray-600 hover:text-primary flex items-center">
+                 <Link href="#" className="text-sm text-muted-foreground hover:text-primary flex items-center">
                     Wedding Tools <ChevronDown size={16} className="ml-1" />
                 </Link>
             </nav>
             <div className="flex items-center space-x-4">
-                 <Link href="#" className="text-sm text-gray-600 hover:text-primary">
+                 <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
                     Hilda
                 </Link>
-                 <Link href="#" className="text-sm text-gray-600 hover:text-primary">
+                 <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
                     Unduh Bridestory App
                 </Link>
-                 <Link href="#" className="text-sm text-gray-600 hover:text-primary flex items-center">
+                 <Link href="#" className="text-sm text-muted-foreground hover:text-primary flex items-center">
                     Promo <span className="ml-1 bg-red-500 text-white text-xs px-2 py-0.5 rounded-md">Baru</span>
                 </Link>
             </div>
@@ -68,15 +68,15 @@ export function Header() {
       </div>
 
       {/* Mobile Header */}
-      <div className="md:hidden p-4 sm:px-6 lg:px-8 bg-white border-b">
+      <div className="md:hidden p-4 sm:px-6 lg:px-8 bg-background border-b">
         <div className="flex items-center gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-              <Input placeholder="Cari vendor, produk, dan lain-lain" className="pl-10 w-full bg-gray-100 border-gray-100 rounded-full" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+              <Input placeholder="Cari vendor, produk, dan lain-lain" className="pl-10 w-full bg-muted border-muted rounded-full" />
             </div>
             <div className="flex items-center gap-4">
-                <Bell size={24} className="text-gray-600" />
-                <ShoppingBag size={24} className="text-gray-600" />
+                <Bell size={24} className="text-muted-foreground" />
+                <ShoppingBag size={24} className="text-muted-foreground" />
             </div>
         </div>
       </div>

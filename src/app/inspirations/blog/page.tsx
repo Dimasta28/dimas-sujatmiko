@@ -91,16 +91,16 @@ export default function BlogPage() {
     const otherArticles = filteredArticles.filter(a => !a.featured);
 
     return (
-        <div className="bg-gray-50 text-gray-800 font-sans min-h-screen">
+        <div className="bg-background text-foreground font-sans min-h-screen">
           <Header />
           <div>
-            <header className="sticky top-0 z-10 bg-white shadow-sm md:hidden">
+            <header className="sticky top-0 z-10 bg-background shadow-sm md:hidden">
                 <div className="flex justify-around border-b">
                     {tabs.map(tab => (
                         <Link key={tab.name} href={tab.href} className="flex-grow">
                              <button
                                 onClick={() => setActiveTab(tab.name)}
-                                className={`w-full py-3 text-sm font-medium ${activeTab === tab.name ? 'text-primary border-b-2 border-primary' : 'text-gray-500'}`}
+                                className={`w-full py-3 text-sm font-medium ${activeTab === tab.name ? 'text-primary border-b-2 border-primary' : 'text-muted-foreground'}`}
                             >
                                 {tab.name}
                             </button>
@@ -201,7 +201,7 @@ export default function BlogPage() {
                           className={`rounded-full text-sm font-normal h-8 px-4 ${
                             activeFilter === filter
                               ? "bg-primary text-primary-foreground"
-                              : "bg-white text-gray-700"
+                              : "bg-card text-foreground"
                           }`}
                           onClick={() => setActiveFilter(filter)}
                         >
@@ -225,8 +225,8 @@ export default function BlogPage() {
                                         <p className="text-xs mt-1">{featuredArticle.date} | {featuredArticle.views}</p>
                                     </div>
                                 </div>
-                                <div className="p-4 bg-white md:w-1/3 md:flex md:items-center">
-                                    <p className="text-sm text-gray-600">
+                                <div className="p-4 bg-card md:w-1/3 md:flex md:items-center">
+                                    <p className="text-sm text-muted-foreground">
                                         {featuredArticle.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
                                     </p>
                                 </div>
@@ -241,10 +241,10 @@ export default function BlogPage() {
                                    <div className="w-1/3 md:w-full">
                                     <Image src={article.image} alt={article.title} width={300} height={200} className="object-cover h-full w-full aspect-video" data-ai-hint={article.hint}/>
                                    </div>
-                                   <div className="p-3 w-2/3 bg-white md:w-full">
-                                        <p className="text-xs text-gray-500">{article.category}</p>
+                                   <div className="p-3 w-2/3 bg-card md:w-full">
+                                        <p className="text-xs text-muted-foreground">{article.category}</p>
                                         <h3 className="text-sm font-semibold leading-tight mt-1">{article.title}</h3>
-                                        <p className="text-xs text-gray-400 mt-1">{article.date} | {article.views}</p>
+                                        <p className="text-xs text-muted-foreground mt-1">{article.date} | {article.views}</p>
                                    </div>
                                </CardContent>
                             </Card>
@@ -262,17 +262,17 @@ export default function BlogPage() {
 
 
             <div className="pb-20 md:pb-0">
-                <nav className="fixed bottom-0 left-0 right-0 bg-white border-t md:hidden">
+                <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
                     <div className="flex justify-around py-2">
-                        <Link href="/" className="flex flex-col items-center text-gray-500">
+                        <Link href="/" className="flex flex-col items-center text-muted-foreground">
                             <HomeIcon size={24} />
                             <span className="text-xs mt-1">Home</span>
                         </Link>
-                        <Link href="/vendors" className="flex flex-col items-center text-gray-500">
+                        <Link href="/vendors" className="flex flex-col items-center text-muted-foreground">
                             <Users size={24} />
                             <span className="text-xs mt-1">Vendors</span>
                         </Link>
-                        <Link href="/store" className="flex flex-col items-center text-gray-500">
+                        <Link href="/store" className="flex flex-col items-center text-muted-foreground">
                             <Store size={24} />
                             <span className="text-xs mt-1">Store</span>
                         </Link>
@@ -280,7 +280,7 @@ export default function BlogPage() {
                             <Heart size={24} />
                             <span className="text-xs mt-1">Inspirations</span>
                         </Link>
-                        <Link href="/profile" className="flex flex-col items-center text-gray-500">
+                        <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
                             <User size={24} />
                             <span className="text-xs mt-1">Profile</span>
                         </Link>

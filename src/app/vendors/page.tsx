@@ -40,7 +40,7 @@ export default function VendorsPage() {
   });
 
   return (
-    <div className="bg-white text-gray-800 font-sans min-h-screen">
+    <div className="bg-background text-foreground font-sans min-h-screen">
       <Header />
 
       <main>
@@ -49,13 +49,13 @@ export default function VendorsPage() {
               <div className="sticky top-36">
                 <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
                 <div className="space-y-3">
-                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
+                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
                     {searchOptions.category} <ChevronRight size={20} />
                   </Button>
-                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Location clicked')}>
+                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('Location clicked')}>
                     {searchOptions.location} <ChevronRight size={20} />
                   </Button>
-                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
+                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
                     {searchOptions.budget} <ChevronRight size={20} />
                   </Button>
                   
@@ -68,13 +68,13 @@ export default function VendorsPage() {
               <div>
                 <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
                 <div className="space-y-3">
-                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
+                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
                     {searchOptions.category} <ChevronRight size={20} />
                   </Button>
-                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Location clicked')}>
+                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('Location clicked')}>
                     {searchOptions.location} <ChevronRight size={20} />
                   </Button>
-                  <Button variant="outline" className="w-full justify-between text-gray-600 font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
+                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
                     {searchOptions.budget} <ChevronRight size={20} />
                   </Button>
                   
@@ -99,25 +99,25 @@ export default function VendorsPage() {
             </div>
         </div>
       </main>
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
           <div className="flex justify-around py-2">
-            <Link href="/" className="flex flex-col items-center text-gray-500">
+            <Link href="/" className="flex flex-col items-center text-muted-foreground">
               <HomeIcon size={24} />
               <span className="text-xs mt-1">Home</span>
             </Link>
-            <Link href="/vendors" className="flex flex-col items-center text-pink-500">
+            <Link href="/vendors" className="flex flex-col items-center text-primary">
               <UsersIcon size={24} />
               <span className="text-xs mt-1">Vendors</span>
             </Link>
-            <Link href="/store" className="flex flex-col items-center text-gray-500">
+            <Link href="/store" className="flex flex-col items-center text-muted-foreground">
               <Store size={24} />
               <span className="text-xs mt-1">Store</span>
             </Link>
-            <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
+            <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
               <HeartIcon size={24} />
               <span className="text-xs mt-1">Inspirations</span>
             </Link>
-            <Link href="/profile" className="flex flex-col items-center text-gray-500">
+            <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
               <User size={24} />
               <span className="text-xs mt-1">Profile</span>
             </Link>
