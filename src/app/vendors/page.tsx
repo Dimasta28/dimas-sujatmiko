@@ -64,7 +64,7 @@ export default function VendorsPage() {
           </div>
         </header>
       <main className="p-4">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6">
           {vendors.map((vendor, index) => (
             <Card key={index} className="overflow-hidden">
                 <Image src={vendor.image} alt={vendor.name} width={300} height={200} className="w-full object-cover" data-ai-hint={vendor.hint}/>
