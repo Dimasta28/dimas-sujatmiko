@@ -12,193 +12,191 @@ import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="bg-white text-gray-800 font-sans pb-20">
-      <div className="w-full">
-        <header className="flex justify-between items-center p-2">
-          <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
-            <Search className="text-gray-500" size={20} />
-            <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
+    <div className="bg-white text-gray-800 font-sans pb-20 w-full">
+      <header className="flex justify-between items-center p-1">
+        <div className="flex items-center bg-gray-100 rounded-full px-2 py-1.5 w-full mr-2">
+          <Search className="text-gray-500" size={20} />
+          <input type="text" placeholder="Search" className="bg-transparent ml-2 focus:outline-none w-full" />
+        </div>
+        <div className="flex items-center space-x-2">
+          <ShoppingBag className="text-gray-600" />
+          <div className="relative">
+            <Bell className="text-gray-600" />
+            <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
           </div>
-          <div className="flex items-center space-x-2">
-            <ShoppingBag className="text-gray-600" />
-            <div className="relative">
-              <Bell className="text-gray-600" />
-              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-            </div>
-            <div className="relative">
-              <MessageCircle className="text-gray-600" />
-              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
-            </div>
+          <div className="relative">
+            <MessageCircle className="text-gray-600" />
+            <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
           </div>
-        </header>
-        
-        <main className="p-1">
-          <Carousel className="w-full">
-            <CarouselContent>
-              <CarouselItem>
-                <div className="p-1">
-                  <Card>
-                    <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-lg">
-                      <Image
-                        src="https://placehold.co/600x300.png"
-                        alt="Wedding Checklist"
-                        width={600}
-                        height={300}
-                        className="w-full h-full object-cover"
-                        data-ai-hint="wedding planning"
-                      />
-                      <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-6">
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </CarouselItem>
-              <CarouselItem>
-                <div className="p-1">
-                  <Card>
-                    <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-lg">
-                      <Image
-                        src="https://placehold.co/600x300.png"
-                        alt="Digital Invitation"
-                        width={600}
-                        height={300}
-                        className="w-full h-full object-cover"
-                        data-ai-hint="wedding invitation"
-                      />
-                      <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-6">
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </CarouselItem>
-              <CarouselItem>
-                <div className="p-1">
-                  <Card>
-                    <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-lg">
-                      <Image
-                        src="https://placehold.co/600x300.png"
-                        alt="Wedding Inspiration"
-                        width={600}
-                        height={300}
-                        className="w-full h-full object-cover"
-                        data-ai-hint="wedding decoration"
-                      />
-                      <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-6">
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </CarouselItem>
-            </CarouselContent>
-          </Carousel>
-          
-          <div className="p-2">
-            <div className="grid grid-cols-4 gap-2 text-center">
-              <div className="flex flex-col items-center">
-                <div className="bg-pink-100 rounded-full p-3">
-                  <Globe size={24} className="text-pink-500" />
-                </div>
-                <span className="text-xs mt-1">Weddingsite</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="bg-pink-100 rounded-full p-3">
-                  <ListChecks size={24} className="text-pink-500" />
-                </div>
-                <span className="text-xs mt-1">Checklist</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="bg-pink-100 rounded-full p-3">
-                  <Award size={24} className="text-pink-500" />
-                </div>
-                <span className="text-xs mt-1">Points</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="bg-pink-100 rounded-full p-3">
-                  <Sparkles size={24} className="text-pink-500" />
-                </div>
-                <span className="text-xs mt-1">Detail</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-2">
-            <div className="flex justify-between items-center mb-2">
-                <h2 className="font-bold">Find Vendors</h2>
-                <Button variant="link" className="text-pink-500">See all</Button>
-            </div>
-            <div className="grid grid-cols-4 gap-4 text-center">
-                {[
-                    { icon: <Building size={24} />, name: 'Venue' },
-                    { icon: <Camera size={24} />, name: 'Photo' },
-                    { icon: <Flower2 size={24} />, name: 'Decor' },
-                    { icon: <Utensils size={24} />, name: 'Catering' },
-                    { icon: <ListChecks size={24} />, name: 'Planner' },
-                    { icon: <Gift size={24} />, name: 'Gifts' },
-                    { icon: <Mail size={24} />, name: 'Invites' },
-                    { icon: <Sparkles size={24} />, name: 'More' },
-                ].map((item, index) => (
-                    <div key={index} className="flex flex-col items-center">
-                        <div className="bg-gray-100 rounded-lg p-3">{item.icon}</div>
-                        <span className="text-xs mt-1">{item.name}</span>
+        </div>
+      </header>
+      
+      <main className="p-0.5">
+        <Carousel className="w-full">
+          <CarouselContent>
+            <CarouselItem>
+              <div className="p-0.5">
+                <Card>
+                  <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
+                    <Image
+                      src="https://placehold.co/600x300.png"
+                      alt="Wedding Checklist"
+                      width={600}
+                      height={300}
+                      className="w-full h-full object-cover"
+                      data-ai-hint="wedding planning"
+                    />
+                    <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-3">
                     </div>
-                ))}
-            </div>
-          </div>
-
-          <div className="p-2">
-            <h2 className="font-bold mb-2">Venue Recommendations</h2>
-            <div className="space-y-2">
-                {[
-                    { name: 'The Ritz-Carlton', location: 'Jakarta', rating: '4.9', image: 'https://placehold.co/600x400.png', hint: 'luxury hotel' },
-                    { name: 'Hotel Mulia Senayan', location: 'Jakarta', rating: '4.8', image: 'https://placehold.co/600x400.png', hint: 'modern ballroom' },
-                    { name: 'Grand Hyatt', location: 'Jakarta', rating: '4.8', image: 'https://placehold.co/600x400.png', hint: 'elegant venue' },
-                ].map((venue, index) => (
-                    <Card key={index} className="overflow-hidden">
-                        <CardContent className="p-0 flex">
-                           <div className="w-1/3">
-                            <Image src={venue.image} alt={venue.name} width={200} height={200} className="object-cover h-full w-full" data-ai-hint={venue.hint} />
-                           </div>
-                           <div className="p-2 w-2/3">
-                                <h3 className="font-bold">{venue.name}</h3>
-                                <p className="text-xs text-gray-500">{venue.location}</p>
-                                <div className="flex items-center mt-1">
-                                    <Heart size={12} className="text-yellow-500 fill-current" />
-                                    <span className="text-xs ml-1">{venue.rating}</span>
-                                </div>
-                           </div>
-                        </CardContent>
-                    </Card>
-                ))}
-            </div>
-          </div>
-
-        </main>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+            <CarouselItem>
+              <div className="p-0.5">
+                <Card>
+                  <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
+                    <Image
+                      src="https://placehold.co/600x300.png"
+                      alt="Digital Invitation"
+                      width={600}
+                      height={300}
+                      className="w-full h-full object-cover"
+                      data-ai-hint="wedding invitation"
+                    />
+                    <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-3">
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+            <CarouselItem>
+              <div className="p-0.5">
+                <Card>
+                  <CardContent className="relative flex aspect-[2/1] items-center justify-center p-0 overflow-hidden rounded-sm">
+                    <Image
+                      src="https://placehold.co/600x300.png"
+                      alt="Wedding Inspiration"
+                      width={600}
+                      height={300}
+                      className="w-full h-full object-cover"
+                      data-ai-hint="wedding decoration"
+                    />
+                    <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-start justify-end p-3">
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+          </CarouselContent>
+        </Carousel>
         
-        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
-          <div className="flex justify-around py-2">
-            <Link href="/" className="flex flex-col items-center text-pink-500">
-              <HomeIcon size={24} />
-              <span className="text-xs mt-1">Home</span>
-            </Link>
-            <Link href="/vendors" className="flex flex-col items-center text-gray-500">
-              <Users size={24} />
-              <span className="text-xs mt-1">Vendors</span>
-            </Link>
-            <Link href="/store" className="flex flex-col items-center text-gray-500">
-              <Store size={24} />
-              <span className="text-xs mt-1">Store</span>
-            </Link>
-            <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
-              <Heart size={24} />
-              <span className="text-xs mt-1">Inspirations</span>
-            </Link>
-            <Link href="/profile" className="flex flex-col items-center text-gray-500">
-              <User size={24} />
-              <span className="text-xs mt-1">Profile</span>
-            </Link>
+        <div className="px-2 py-4">
+          <div className="grid grid-cols-4 gap-2 text-center">
+            <div className="flex flex-col items-center">
+              <div className="bg-pink-100 rounded-full p-3">
+                <Globe size={24} className="text-pink-500" />
+              </div>
+              <span className="text-xs mt-1">Weddingsite</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="bg-pink-100 rounded-full p-3">
+                <ListChecks size={24} className="text-pink-500" />
+              </div>
+              <span className="text-xs mt-1">Checklist</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="bg-pink-100 rounded-full p-3">
+                <Award size={24} className="text-pink-500" />
+              </div>
+              <span className="text-xs mt-1">Points</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="bg-pink-100 rounded-full p-3">
+                <Sparkles size={24} className="text-pink-500" />
+              </div>
+              <span className="text-xs mt-1">Detail</span>
+            </div>
           </div>
-        </nav>
-      </div>
+        </div>
+
+        <div className="px-2 py-4">
+          <div className="flex justify-between items-center mb-2">
+              <h2 className="font-bold">Find Vendors</h2>
+              <Button variant="link" className="text-pink-500">See all</Button>
+          </div>
+          <div className="grid grid-cols-4 gap-4 text-center">
+              {[
+                  { icon: <Building size={24} />, name: 'Venue' },
+                  { icon: <Camera size={24} />, name: 'Photo' },
+                  { icon: <Flower2 size={24} />, name: 'Decor' },
+                  { icon: <Utensils size={24} />, name: 'Catering' },
+                  { icon: <ListChecks size={24} />, name: 'Planner' },
+                  { icon: <Gift size={24} />, name: 'Gifts' },
+                  { icon: <Mail size={24} />, name: 'Invites' },
+                  { icon: <Sparkles size={24} />, name: 'More' },
+              ].map((item, index) => (
+                  <div key={index} className="flex flex-col items-center">
+                      <div className="bg-gray-100 rounded-lg p-3">{item.icon}</div>
+                      <span className="text-xs mt-1">{item.name}</span>
+                  </div>
+              ))}
+          </div>
+        </div>
+
+        <div className="px-2 py-4">
+          <h2 className="font-bold mb-2">Venue Recommendations</h2>
+          <div className="space-y-2">
+              {[
+                  { name: 'The Ritz-Carlton', location: 'Jakarta', rating: '4.9', image: 'https://placehold.co/600x400.png', hint: 'luxury hotel' },
+                  { name: 'Hotel Mulia Senayan', location: 'Jakarta', rating: '4.8', image: 'https://placehold.co/600x400.png', hint: 'modern ballroom' },
+                  { name: 'Grand Hyatt', location: 'Jakarta', rating: '4.8', image: 'https://placehold.co/600x400.png', hint: 'elegant venue' },
+              ].map((venue, index) => (
+                  <Card key={index} className="overflow-hidden rounded-sm">
+                      <CardContent className="p-0 flex">
+                         <div className="w-1/3">
+                          <Image src={venue.image} alt={venue.name} width={200} height={200} className="object-cover h-full w-full" data-ai-hint={venue.hint} />
+                         </div>
+                         <div className="p-2 w-2/3">
+                              <h3 className="font-bold">{venue.name}</h3>
+                              <p className="text-xs text-gray-500">{venue.location}</p>
+                              <div className="flex items-center mt-1">
+                                  <Heart size={12} className="text-yellow-500 fill-current" />
+                                  <span className="text-xs ml-1">{venue.rating}</span>
+                              </div>
+                         </div>
+                      </CardContent>
+                  </Card>
+              ))}
+          </div>
+        </div>
+
+      </main>
+      
+      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
+        <div className="flex justify-around py-1">
+          <Link href="/" className="flex flex-col items-center text-pink-500">
+            <HomeIcon size={24} />
+            <span className="text-xs mt-1">Home</span>
+          </Link>
+          <Link href="/vendors" className="flex flex-col items-center text-gray-500">
+            <Users size={24} />
+            <span className="text-xs mt-1">Vendors</span>
+          </Link>
+          <Link href="/store" className="flex flex-col items-center text-gray-500">
+            <Store size={24} />
+            <span className="text-xs mt-1">Store</span>
+          </Link>
+          <Link href="/inspirations" className="flex flex-col items-center text-gray-500">
+            <Heart size={24} />
+            <span className="text-xs mt-1">Inspirations</span>
+          </Link>
+          <Link href="/profile" className="flex flex-col items-center text-gray-500">
+            <User size={24} />
+            <span className="text-xs mt-1">Profile</span>
+          </Link>
+        </div>
+      </nav>
     </div>
   );
 }
