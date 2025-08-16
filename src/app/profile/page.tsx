@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, Settings, Shield, Bell, LogOut, ChevronRight, Palette, List, ListChecks } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Settings, Shield, Bell, LogOut, ChevronRight, Palette, List } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -92,10 +92,6 @@ export default function ProfilePage() {
             <Link href="/store" className="flex flex-col items-center text-muted-foreground">
               <Store size={24} />
               <span className="text-xs mt-1">Store</span>
-            </Link>
-            <Link href="/checklist" className="flex flex-col items-center text-muted-foreground">
-              <ListChecks size={24} />
-              <span className="text-xs mt-1">Checklist</span>
             </Link>
             <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
               <Heart size={24} />

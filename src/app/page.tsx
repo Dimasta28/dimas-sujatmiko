@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import React from 'react';
 import { Header } from '@/components/Header';
-import { Home as HomeIcon, Users, Store, Heart, User, Building, Camera, Flower2, Utensils, ListChecks, Gift, Mail, Sparkles, Star } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Building, Camera, Flower2, Utensils, Gift, Mail, Sparkles, Star } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import Autoplay from "embla-carousel-autoplay";
 
@@ -30,7 +30,7 @@ export default function Home() {
     { icon: <Camera size={24} className="text-foreground" />, name: 'Photo', slug: 'photographer' },
     { icon: <Flower2 size={24} className="text-foreground" />, name: 'Decor', slug: 'decoration' },
     { icon: <Utensils size={24} className="text-foreground" />, name: 'Catering', slug: 'catering' },
-    { icon: <ListChecks size={24} className="text-foreground" />, name: 'Planner', slug: 'wedding-planner' },
+    { icon: <ListChecksIcon size={24} className="text-foreground" />, name: 'Planner', slug: 'wedding-planner' },
     { icon: <Gift size={24} className="text-foreground" />, name: 'Gifts', slug: 'gifts' },
     { icon: <Mail size={24} className="text-foreground" />, name: 'Invites', slug: 'invitations' },
     { icon: <ArrowRight size={24} className="text-foreground" />, name: 'See all', slug: 'vendors' },
@@ -251,10 +251,6 @@ export default function Home() {
               <Store size={24} />
               <span className="text-xs mt-1">Store</span>
             </Link>
-             <Link href="/checklist" className="flex flex-col items-center text-muted-foreground">
-              <ListChecks size={24} />
-              <span className="text-xs mt-1">Checklist</span>
-            </Link>
             <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
               <Heart size={24} />
               <span className="text-xs mt-1">Inspirations</span>
@@ -269,5 +265,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

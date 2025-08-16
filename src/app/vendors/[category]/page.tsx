@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ChevronRight, Filter, ArrowLeft, Heart, Star, MapPin, Search } from "lucide-react";
 import Image from "next/image";
 import Link from 'next/link';
-import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User, ListChecks } from 'lucide-react';
+import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User } from 'lucide-react';
 import React from "react";
 import { Input } from "@/components/ui/input";
 import { useParams } from "next/navigation";
@@ -105,10 +105,6 @@ export default function VendorCategoryPage() {
                 <Link href="/store" className="flex flex-col items-center text-muted-foreground">
                   <Store size={24} />
                   <span className="text-xs mt-1">Store</span>
-                </Link>
-                <Link href="/checklist" className="flex flex-col items-center text-muted-foreground">
-                  <ListChecks size={24} />
-                  <span className="text-xs mt-1">Checklist</span>
                 </Link>
                 <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
                   <HeartIcon size={24} />

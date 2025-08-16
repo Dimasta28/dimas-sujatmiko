@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, Percent, Package, MapPin, Building, ListChecks } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Percent, Package, MapPin, Building } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import {
@@ -246,10 +246,6 @@ export default function StorePage() {
                 <Link href="/store" className="flex flex-col items-center text-primary">
                   <Store size={24} />
                   <span className="text-xs mt-1">Store</span>
-                </Link>
-                <Link href="/checklist" className="flex flex-col items-center text-muted-foreground">
-                  <ListChecks size={24} />
-                  <span className="text-xs mt-1">Checklist</span>
                 </Link>
                 <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground hover:text-primary">
                   <Heart size={24} />
