@@ -6,6 +6,7 @@ import {
   PlusCircle,
 } from 'lucide-react';
 import Image from 'next/image';
+import { useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -41,20 +42,22 @@ import {
 } from '@/components/ui/tabs';
 
 // Mock data for store products/packages
-const products = [
+const allProducts = [
     { 
         name: 'All In Premium Package', 
         status: 'Active',
         price: 'IDR 332,500,000', 
         image: 'https://images.unsplash.com/photo-1595843484218-1121d5a499a2?q=80&w=400&h=400&fit=crop', 
         stock: 5,
+        category: 'Wedding Package',
     },
     { 
         name: 'Java Paragon Hotel', 
         status: 'Active',
         price: 'IDR 143,782,500', 
-        image: 'https://images.unsplash.com/photo-1518199249736-6f71a2a41738?q=80&w=400&h=400&fit=crop',
+        image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=400&h=400&fit=crop',
         stock: 10,
+        category: 'Venue',
     },
     { 
         name: 'Luxury Beach Wedding', 
@@ -62,6 +65,7 @@ const products = [
         price: 'IDR 475,000,000', 
         image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=400&h=400&fit=crop', 
         stock: 2,
+        category: 'Wedding Package',
     },
     { 
         name: 'Garden Party Intimate', 
@@ -69,6 +73,7 @@ const products = [
         price: 'IDR 110,000,000', 
         image: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=400&h=400&fit=crop', 
         stock: 8,
+        category: 'Wedding Package',
     },
     { 
         name: 'Classic Ballroom Grand', 
@@ -76,12 +81,43 @@ const products = [
         price: 'IDR 235,000,000', 
         image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=400&h=400&fit=crop', 
         stock: 0,
+        category: 'Venue',
     },
 ];
 
+const categories = ['Wedding Package', 'Venue'];
+
 export default function StoreManagementPage() {
+  const [activeTab, setActiveTab] = useState('all');
+  const [filters, setFilters] = useState({
+    status: ['Active', 'Draft', 'Archived'],
+    category: categories,
+  });
+
+  const handleStatusFilterChange = (status: string, checked: boolean) => {
+    setFilters(prev => ({
+      ...prev,
+      status: checked ? [...prev.status, status] : prev.status.filter(s => s !== status),
+    }));
+  };
+
+  const handleCategoryFilterChange = (category: string, checked: boolean) => {
+    setFilters(prev => ({
+      ...prev,
+      category: checked ? [...prev.category, category] : prev.category.filter(c => c !== category),
+    }));
+  };
+
+  const products = allProducts.filter(product => {
+    const tabFilter = activeTab === 'all' || product.status.toLowerCase() === activeTab;
+    const statusFilter = filters.status.includes(product.status);
+    const categoryFilter = filters.category.includes(product.category);
+    return tabFilter && statusFilter && categoryFilter;
+  });
+
+
   return (
-    <Tabs defaultValue="all">
+    <Tabs defaultValue="all" onValueChange={setActiveTab}>
       <div className="flex items-center">
         <TabsList>
           <TabsTrigger value="all">All</TabsTrigger>
@@ -102,15 +138,38 @@ export default function StoreManagementPage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Filter by</DropdownMenuLabel>
+              <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuCheckboxItem checked>
+              <DropdownMenuCheckboxItem 
+                checked={filters.status.includes('Active')}
+                onCheckedChange={(checked) => handleStatusFilterChange('Active', checked)}
+              >
                 Active
               </DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem>Draft</DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem 
+                checked={filters.status.includes('Draft')}
+                onCheckedChange={(checked) => handleStatusFilterChange('Draft', checked)}
+              >
+                Draft
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem 
+                checked={filters.status.includes('Archived')}
+                onCheckedChange={(checked) => handleStatusFilterChange('Archived', checked)}
+              >
                 Archived
               </DropdownMenuCheckboxItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {categories.map(category => (
+                <DropdownMenuCheckboxItem 
+                  key={category}
+                  checked={filters.category.includes(category)}
+                  onCheckedChange={(checked) => handleCategoryFilterChange(category, checked)}
+                >
+                  {category}
+                </DropdownMenuCheckboxItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
           <Button size="sm" variant="outline" className="h-7 gap-1">
@@ -127,7 +186,7 @@ export default function StoreManagementPage() {
           </Button>
         </div>
       </div>
-      <TabsContent value="all">
+      <TabsContent value={activeTab}>
         <Card x-chunk="dashboard-06-chunk-0">
           <CardHeader>
             <CardTitle>Products</CardTitle>
@@ -144,6 +203,7 @@ export default function StoreManagementPage() {
                   </TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Status</TableHead>
+                  <TableHead>Category</TableHead>
                   <TableHead className="hidden md:table-cell">
                     Price
                   </TableHead>
@@ -180,6 +240,9 @@ export default function StoreManagementPage() {
                         {product.status}
                       </Badge>
                     </TableCell>
+                     <TableCell>
+                      {product.category}
+                    </TableCell>
                     <TableCell className="hidden md:table-cell">
                       {product.price}
                     </TableCell>
@@ -196,7 +259,7 @@ export default function StoreManagementPage() {
           </CardContent>
           <CardFooter>
             <div className="text-xs text-muted-foreground">
-              Showing <strong>1-5</strong> of <strong>{products.length}</strong> products
+              Showing <strong>1-{products.length}</strong> of <strong>{allProducts.length}</strong> products
             </div>
           </CardFooter>
         </Card>
