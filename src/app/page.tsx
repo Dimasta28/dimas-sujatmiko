@@ -1,6 +1,6 @@
 
 'use client';
-import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building, Star, FilePenLine, Briefcase } from 'lucide-react';
+import { Award, Globe, Briefcase, FilePenLine } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -14,12 +14,17 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import React from 'react';
 import { Header } from '@/components/Header';
-import { Home as HomeIcon, Users, Store, Heart, User } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Building, Camera, Flower2, Utensils, ListChecks, Gift, Mail, Sparkles, Star } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import Autoplay from "embla-carousel-autoplay";
 
 
 export default function Home() {
   
+  const plugin = React.useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true })
+  );
+
   const vendorCategories = [
     { icon: <Building size={24} className="text-foreground" />, name: 'Venue', slug: 'venue' },
     { icon: <Camera size={24} className="text-foreground" />, name: 'Photo', slug: 'photographer' },
@@ -35,18 +40,21 @@ export default function Home() {
     <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:container">
-        <main className="space-y-6 md:space-y-10 py-6">
+        <main className="md:space-y-10 md:py-6">
           <Carousel 
-              className="w-full px-2 md:px-0"
+              className="w-full md:px-0"
               opts={{
                 align: "center",
                 loop: true,
               }}
+              plugins={[plugin.current]}
+              onMouseEnter={plugin.current.stop}
+              onMouseLeave={plugin.current.reset}
           >
             <CarouselContent className="-ml-2 md:-ml-4">
                 <CarouselItem className="pl-2 md:pl-4">
                   <Link href="/store">
-                    <div>
+                    <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                           <Image
@@ -64,7 +72,7 @@ export default function Home() {
                 </CarouselItem>
                 <CarouselItem className="pl-2 md:pl-4">
                   <Link href="/inspirations/blog">
-                    <div>
+                    <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
@@ -82,7 +90,7 @@ export default function Home() {
                 </CarouselItem>
                 <CarouselItem className="pl-2 md:pl-4">
                   <Link href="/vendors">
-                    <div>
+                    <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
@@ -103,7 +111,7 @@ export default function Home() {
             <CarouselNext className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
           </Carousel>
           
-          <div className="px-4 md:px-0">
+          <div className="p-4 md:px-0">
              <Card>
                 <CardContent className="p-4 grid grid-cols-2 gap-4">
                   <Link href="/weddingsite" className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg">
@@ -138,7 +146,7 @@ export default function Home() {
               </Card>
           </div>
           
-          <Separator />
+          <Separator className="my-6" />
 
           <div className="space-y-4 px-4 md:px-0">
             <div className="flex justify-between items-center">
@@ -159,7 +167,7 @@ export default function Home() {
             </div>
           </div>
 
-          <Separator />
+          <Separator className="my-6"/>
 
           <div className="space-y-4 px-4 md:px-0">
             <div className="flex justify-between items-center">

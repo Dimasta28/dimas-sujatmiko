@@ -19,6 +19,7 @@ import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
 import { Home as HomeIcon, Users, Store, Heart as HeartIcon, User } from 'lucide-react';
 import { ChevronRight } from "lucide-react";
+import Autoplay from "embla-carousel-autoplay";
 
 
 const deals = [
@@ -66,6 +67,10 @@ export default function DealsPage() {
     const [activeFilter, setActiveFilter] = useState('All');
     const [isFilterSheetOpen, setFilterSheetOpen] = useState(false);
     const [flexiReschedule, setFlexiReschedule] = useState(false);
+    
+    const plugin = React.useRef(
+      Autoplay({ delay: 3000, stopOnInteraction: true })
+    );
 
     const filteredDeals = deals.filter(deal => {
         if (activeFilter === 'All') return true;
@@ -89,6 +94,9 @@ export default function DealsPage() {
                     <Carousel 
                         className="w-full"
                         opts={{ align: "center", loop: true }}
+                        plugins={[plugin.current]}
+                        onMouseEnter={plugin.current.stop}
+                        onMouseLeave={plugin.current.reset}
                     >
                       <CarouselContent className="-ml-2 md:-ml-4">
                           <CarouselItem className="pl-2 md:pl-4 md:basis-auto">

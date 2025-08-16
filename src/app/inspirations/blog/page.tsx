@@ -14,6 +14,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
 import { Header } from '@/components/Header';
+import Autoplay from "embla-carousel-autoplay";
 
 const allArticles = [
     {
@@ -79,6 +80,10 @@ const filters = ['All Articles', 'Real Weddings', 'Wedding Ideas', 'Pre-Weddings
 export default function BlogPage() {
     const [activeTab, setActiveTab] = useState('Blog');
     const [activeFilter, setActiveFilter] = useState('All Articles');
+    
+    const plugin = React.useRef(
+      Autoplay({ delay: 3000, stopOnInteraction: true })
+    );
 
     const filteredArticles = allArticles.filter(article => {
         if (activeFilter === 'All Articles') {
@@ -116,6 +121,9 @@ export default function BlogPage() {
                         align: "center",
                         loop: true,
                       }}
+                      plugins={[plugin.current]}
+                      onMouseEnter={plugin.current.stop}
+                      onMouseLeave={plugin.current.reset}
                   >
                     <CarouselContent className="-ml-2 md:-ml-4">
                         <CarouselItem className="pl-2 md:pl-4 md:basis-auto">

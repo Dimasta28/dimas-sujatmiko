@@ -17,6 +17,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
+import Autoplay from "embla-carousel-autoplay";
 
 
 const packages = [
@@ -97,6 +98,10 @@ export default function AllInclusivePackagePage() {
     const [isFilterSheetOpen, setFilterSheetOpen] = useState(false);
     const [flexiReschedule, setFlexiReschedule] = useState(false);
 
+    const plugin = React.useRef(
+      Autoplay({ delay: 3000, stopOnInteraction: true })
+    );
+
     const filteredPackages = packages.filter(pkg => {
         if (activeFilter === 'All') return true;
         if (activeFilter === 'Wedding Package' && pkg.type === 'Wedding Package') return true;
@@ -149,6 +154,9 @@ export default function AllInclusivePackagePage() {
                           align: "center",
                           loop: true,
                         }}
+                        plugins={[plugin.current]}
+                        onMouseEnter={plugin.current.stop}
+                        onMouseLeave={plugin.current.reset}
                     >
                       <CarouselContent className="-ml-2 md:-ml-4">
                           <CarouselItem className="pl-2 md:pl-4 md:basis-auto">

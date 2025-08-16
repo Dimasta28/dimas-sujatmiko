@@ -15,6 +15,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/Header';
 import { Separator } from '@/components/ui/separator';
+import Autoplay from "embla-carousel-autoplay";
 
 const categories = [
     { name: 'All Inclusive', icon: <Heart className="w-6 h-6" />, link: '/store/all-inclusive' },
@@ -89,6 +90,10 @@ const allInclusivePackages = [
 
 export default function StorePage() {
 
+  const plugin = React.useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true })
+  );
+
   return (
     <div className="bg-background text-foreground min-h-screen">
        <Header />
@@ -100,6 +105,9 @@ export default function StorePage() {
                   align: "center",
                   loop: true,
                 }}
+                plugins={[plugin.current]}
+                onMouseEnter={plugin.current.stop}
+                onMouseLeave={plugin.current.reset}
             >
               <CarouselContent className="-ml-2 md:-ml-4">
                   <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
