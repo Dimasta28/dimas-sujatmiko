@@ -34,19 +34,19 @@ import {
 // Mock data for banners
 const banners = [
   {
-    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop',
+    image: 'https://placehold.co/720x300.png',
     title: 'Bride Deals',
     page: 'Home, Store, Inspirations',
     status: 'Active',
   },
   {
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop',
+    image: 'https://placehold.co/720x300.png',
     title: 'Bride Market',
     page: 'Home, Store, Inspirations',
     status: 'Active',
   },
   {
-    image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop',
+    image: 'https://placehold.co/720x300.png',
     title: 'Hilda by Bride',
     page: 'Home, Store, Inspirations',
     status: 'Draft',
@@ -108,10 +108,10 @@ export default function BannersPage() {
                     <TableCell className="hidden sm:table-cell">
                       <Image
                         alt={banner.title}
-                        className="aspect-video rounded-md object-cover"
-                        height="72"
+                        className="aspect-[12/5] rounded-md object-cover"
+                        height="300"
                         src={banner.image}
-                        width="128"
+                        width="720"
                         data-ai-hint="banner image"
                       />
                     </TableCell>
