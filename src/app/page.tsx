@@ -35,7 +35,7 @@ export default function Home() {
     <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:container">
-        <main className="space-y-6 md:space-y-8 py-6">
+        <main className="space-y-6 md:space-y-10 py-6">
           <Carousel 
               className="w-full px-2 md:px-0"
               opts={{
@@ -125,10 +125,7 @@ export default function Home() {
                   <Link href="/weddingsite" className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg">
                     <Globe className="text-primary w-5 h-5 mt-0.5" />
                     <div>
-                      <div className="flex items-center gap-2">
-                        <p className="font-semibold text-sm">Weddingsite</p>
-                        <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">New</span>
-                      </div>
+                      <p className="font-semibold text-sm">Weddingsite</p>
                       <p className="text-xs text-muted-foreground">Manage Site</p>
                     </div>
                   </Link>
