@@ -35,6 +35,26 @@ export default function Home() {
     { icon: <Mail size={24} className="text-foreground" />, name: 'Invites', slug: 'invitations' },
     { icon: <ArrowRight size={24} className="text-foreground" />, name: 'See all', slug: '' },
 ];
+  const allVendors = [
+    { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay' },
+    { name: 'The Ritz-Carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom' },
+    { name: 'Axioo Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography' },
+    { name: 'The Four Seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue' },
+    { name: 'David Lee Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.8', image: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=600&h=400&fit=crop', hint: 'wedding photography session' },
+  ];
+
+  const vendorsByCategory = allVendors.reduce((acc, vendor) => {
+    const { category, categorySlug } = vendor;
+    if (!acc[category]) {
+      acc[category] = {
+        slug: categorySlug,
+        vendors: []
+      };
+    }
+    acc[category].vendors.push(vendor);
+    return acc;
+  }, {} as Record<string, { slug: string; vendors: typeof allVendors }>);
+
 
   return (
     <div className="bg-background text-foreground w-full">
@@ -166,33 +186,47 @@ export default function Home() {
 
           <Separator className="my-6"/>
 
-          <div className="space-y-4 px-4 md:px-0">
-            <div className="flex justify-between items-center">
-              <h2 className="font-bold text-lg">Vendor Recommendations</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {[
-                    { name: 'Elois Wedding Planner', category: 'Wedding Planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay' },
-                    { name: 'The Ritz-Carlton', category: 'Venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom' },
-                    { name: 'Axioo Photography', category: 'Photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography' },
-                ].map((vendor, index) => (
-                    <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                        <CardContent className="p-0">
-                           <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
-                           <div className="p-3">
-                                <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
-                                <p className="text-xs text-muted-foreground">{vendor.category}</p>
-                                <div className="flex items-center mt-1">
-                                    <Star size={14} className="text-yellow-500 fill-current" />
-                                    <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
-                                </div>
-                           </div>
-                        </CardContent>
-                    </Card>
-                ))}
-            </div>
+          <div className="space-y-8">
+            {Object.entries(vendorsByCategory).map(([category, { slug, vendors }]) => (
+              <div key={category} className="space-y-4">
+                <div className="flex justify-between items-center px-4 md:px-0">
+                  <h2 className="font-bold text-lg">{category}</h2>
+                  <Link href={`/vendors/${slug}`}>
+                     <Button variant="link" className="text-primary">View All</Button>
+                  </Link>
+                </div>
+                 <Carousel
+                    opts={{
+                        align: "start",
+                        loop: false,
+                    }}
+                    className="w-full"
+                >
+                    <CarouselContent className="-ml-4">
+                        {vendors.map((vendor, index) => (
+                            <CarouselItem key={index} className="pl-4 basis-2/3 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                                <Card className="overflow-hidden rounded-lg shadow-sm h-full">
+                                    <CardContent className="p-0">
+                                       <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
+                                       <div className="p-3">
+                                            <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
+                                            <p className="text-xs text-muted-foreground">{vendor.category}</p>
+                                            <div className="flex items-center mt-1">
+                                                <Star size={14} className="text-yellow-500 fill-current" />
+                                                <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
+                                            </div>
+                                       </div>
+                                    </CardContent>
+                                </Card>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+                    <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+                </Carousel>
+              </div>
+            ))}
           </div>
-
         </main>
       </div>
 
