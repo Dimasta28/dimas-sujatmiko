@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 const topNavLinks = [
   { name: 'Home', href: '/' },
   { name: 'Store', href: '/store' },
+  { name: 'Deals', href: '/deals' },
   { name: 'Inspirasi', href: '/inspirations' },
   { name: 'Vendor', href: '/vendors' },
   { name: 'Organizer', href: '/organizer' },
