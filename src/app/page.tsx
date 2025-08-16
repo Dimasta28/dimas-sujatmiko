@@ -229,6 +229,7 @@ export default function Home() {
                         ))}
                     </CarouselContent>
                 </Carousel>
+                <Separator className="my-6"/>
               </div>
             ))}
           </div>
