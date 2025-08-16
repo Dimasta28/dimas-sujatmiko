@@ -43,8 +43,8 @@ export default function VendorsPage() {
     <div className="bg-background text-foreground min-h-screen">
       <Header />
 
-      <main className="p-4 md:p-0">
-        <div className="md:grid md:grid-cols-3 md:gap-8 lg:grid-cols-4 md:container">
+      <main className="p-4 md:container md:p-0 md:pt-6">
+        <div className="md:grid md:grid-cols-3 md:gap-8 lg:grid-cols-4">
             <aside className="hidden md:block md:col-span-1 lg:col-span-1">
               <div className="sticky top-36">
                 <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
@@ -102,30 +102,32 @@ export default function VendorsPage() {
             </div>
         </div>
       </main>
-      <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
-          <div className="flex justify-around py-2">
-            <Link href="/" className="flex flex-col items-center text-muted-foreground">
-              <HomeIcon size={24} />
-              <span className="text-xs mt-1">Home</span>
-            </Link>
-            <Link href="/vendors" className="flex flex-col items-center text-primary">
-              <UsersIcon size={24} />
-              <span className="text-xs mt-1">Vendors</span>
-            </Link>
-            <Link href="/store" className="flex flex-col items-center text-muted-foreground">
-              <Store size={24} />
-              <span className="text-xs mt-1">Store</span>
-            </Link>
-            <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
-              <HeartIcon size={24} />
-              <span className="text-xs mt-1">Inspirations</span>
-            </Link>
-            <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
-              <User size={24} />
-              <span className="text-xs mt-1">Profile</span>
-            </Link>
-          </div>
-        </nav>
+      <div className="pb-20 md:pb-0">
+        <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
+            <div className="flex justify-around py-2">
+              <Link href="/" className="flex flex-col items-center text-muted-foreground">
+                <HomeIcon size={24} />
+                <span className="text-xs mt-1">Home</span>
+              </Link>
+              <Link href="/vendors" className="flex flex-col items-center text-primary">
+                <UsersIcon size={24} />
+                <span className="text-xs mt-1">Vendors</span>
+              </Link>
+              <Link href="/store" className="flex flex-col items-center text-muted-foreground">
+                <Store size={24} />
+                <span className="text-xs mt-1">Store</span>
+              </Link>
+              <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
+                <HeartIcon size={24} />
+                <span className="text-xs mt-1">Inspirations</span>
+              </Link>
+              <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
+                <User size={24} />
+                <span className="text-xs mt-1">Profile</span>
+              </Link>
+            </div>
+          </nav>
+      </div>
     </div>
   );
 }
