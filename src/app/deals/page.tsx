@@ -17,7 +17,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
-import { Home as HomeIcon, Users, Store, Heart as HeartIcon, User } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart as HeartIcon, User, ListChecks } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay";
 
 
@@ -231,6 +231,10 @@ export default function DealsPage() {
                                 <Store size={24} />
                                 <span className="text-xs mt-1">Store</span>
                             </Link>
+                             <Link href="/checklist" className="flex flex-col items-center text-muted-foreground">
+                                <ListChecks size={24} />
+                                <span className="text-xs mt-1">Checklist</span>
+                            </Link>
                             <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
                                 <HeartIcon size={24} />
                                 <span className="text-xs mt-1">Inspirations</span>
@@ -247,5 +251,3 @@ export default function DealsPage() {
         </div>
     );
 }
-
-    

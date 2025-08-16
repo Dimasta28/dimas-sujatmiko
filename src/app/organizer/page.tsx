@@ -7,7 +7,7 @@ import { CheckCircle, MessageSquare, Calendar, Users, Star } from 'lucide-react'
 import Image from 'next/image';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
-import { Home as HomeIcon, Heart as HeartIcon, Store as StoreIcon, User as UserIcon } from 'lucide-react';
+import { Home as HomeIcon, Heart as HeartIcon, Store as StoreIcon, User as UserIcon, ListChecks } from 'lucide-react';
 
 const services = [
     {
@@ -199,6 +199,10 @@ export default function OrganizerPage() {
                         <Link href="/store" className="flex flex-col items-center text-muted-foreground">
                             <StoreIcon size={24} />
                             <span className="text-xs mt-1">Store</span>
+                        </Link>
+                         <Link href="/checklist" className="flex flex-col items-center text-muted-foreground">
+                            <ListChecks size={24} />
+                            <span className="text-xs mt-1">Checklist</span>
                         </Link>
                         <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
                             <HeartIcon size={24} />

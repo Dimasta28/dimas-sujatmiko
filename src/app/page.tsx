@@ -251,6 +251,10 @@ export default function Home() {
               <Store size={24} />
               <span className="text-xs mt-1">Store</span>
             </Link>
+             <Link href="/checklist" className="flex flex-col items-center text-muted-foreground">
+              <ListChecks size={24} />
+              <span className="text-xs mt-1">Checklist</span>
+            </Link>
             <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
               <Heart size={24} />
               <span className="text-xs mt-1">Inspirations</span>

@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Home as HomeIcon, Users, Store, Heart, User, Filter as FilterIcon } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Filter as FilterIcon, ListChecks } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
@@ -273,6 +273,10 @@ export default function BlogPage() {
                         <Link href="/store" className="flex flex-col items-center text-muted-foreground">
                             <Store size={24} />
                             <span className="text-xs mt-1">Store</span>
+                        </Link>
+                         <Link href="/checklist" className="flex flex-col items-center text-muted-foreground">
+                            <ListChecks size={24} />
+                            <span className="text-xs mt-1">Checklist</span>
                         </Link>
                         <Link href="/inspirations" className="flex flex-col items-center text-primary">
                             <Heart size={24} />
