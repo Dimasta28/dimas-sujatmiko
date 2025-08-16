@@ -112,20 +112,20 @@ export default function PackageDetailPage() {
                             </div>
                         </div>
 
-                        <Tabs defaultValue="overview" className="mt-6">
-                            <div className="px-4 md:px-0">
-                                <TabsList className="grid w-full grid-cols-4 bg-muted">
-                                    <TabsTrigger value="overview">Overview</TabsTrigger>
-                                    <TabsTrigger value="detail">Detail</TabsTrigger>
-                                    <TabsTrigger value="location">Lokasi</TabsTrigger>
-                                    <TabsTrigger value="terms">Termin</TabsTrigger>
-                                </TabsList>
-                            </div>
-                            <div className="px-4 md:px-0 py-4">
-                                <TabsContent value="overview" className="mt-4 text-muted-foreground">
+                        <div className="mt-6">
+                            <Tabs defaultValue="overview" className="w-full">
+                                <div className="px-4 md:px-0">
+                                    <TabsList className="grid w-full grid-cols-4 bg-muted">
+                                        <TabsTrigger value="overview">Overview</TabsTrigger>
+                                        <TabsTrigger value="detail">Detail</TabsTrigger>
+                                        <TabsTrigger value="location">Lokasi</TabsTrigger>
+                                        <TabsTrigger value="terms">Termin</TabsTrigger>
+                                    </TabsList>
+                                </div>
+                                <TabsContent value="overview" className="mt-4 px-4 md:px-0 text-muted-foreground">
                                 {packageData.overview}
                                 </TabsContent>
-                                <TabsContent value="detail" className="mt-4">
+                                <TabsContent value="detail" className="mt-4 px-4 md:px-0">
                                     <ul className="space-y-3">
                                         {packageData.details.map((item, index) => (
                                             <li key={index} className="flex">
@@ -135,14 +135,14 @@ export default function PackageDetailPage() {
                                         ))}
                                     </ul>
                                 </TabsContent>
-                                <TabsContent value="location" className="mt-4 text-muted-foreground">
+                                <TabsContent value="location" className="mt-4 px-4 md:px-0 text-muted-foreground">
                                     {packageData.location}
                                 </TabsContent>
-                                <TabsContent value="terms" className="mt-4 text-muted-foreground">
+                                <TabsContent value="terms" className="mt-4 px-4 md:px-0 text-muted-foreground">
                                     {packageData.terms}
                                 </TabsContent>
-                            </div>
-                        </Tabs>
+                            </Tabs>
+                        </div>
 
                     </div>
 

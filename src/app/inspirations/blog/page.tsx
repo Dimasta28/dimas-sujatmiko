@@ -114,7 +114,7 @@ export default function BlogPage() {
                 </div>
             </header>
 
-            <main className="space-y-4 pt-4 md:pt-6">
+            <main className="space-y-6 py-6">
                  <Carousel 
                       className="w-full"
                       opts={{
@@ -126,7 +126,7 @@ export default function BlogPage() {
                       onMouseLeave={plugin.current.reset}
                   >
                     <CarouselContent className="-ml-2 md:-ml-4">
-                        <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                        <CarouselItem className="pl-2 md:pl-4">
                            <Link href="/store">
                               <div className="p-1">
                                 <Card className="overflow-hidden rounded-lg">
@@ -144,7 +144,7 @@ export default function BlogPage() {
                               </div>
                            </Link>
                         </CarouselItem>
-                        <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                        <CarouselItem className="pl-2 md:pl-4">
                            <Link href="/inspirations/blog">
                               <div className="p-1">
                                 <Card className="overflow-hidden rounded-lg">
@@ -162,7 +162,7 @@ export default function BlogPage() {
                               </div>
                             </Link>
                         </CarouselItem>
-                        <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                        <CarouselItem className="pl-2 md:pl-4">
                             <Link href="/vendors">
                               <div className="p-1">
                                 <Card className="overflow-hidden rounded-lg">

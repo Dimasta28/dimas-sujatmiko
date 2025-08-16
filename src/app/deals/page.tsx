@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, Heart } from "lucide-react";
+import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, Heart, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -18,7 +18,6 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
 import { Home as HomeIcon, Users, Store, Heart as HeartIcon, User } from 'lucide-react';
-import { ChevronRight } from "lucide-react";
 import Autoplay from "embla-carousel-autoplay";
 
 
@@ -90,7 +89,7 @@ export default function DealsPage() {
                     </div>
                 </header>
 
-                <main className="space-y-4 md:pt-6">
+                <main className="space-y-6 py-6">
                     <Carousel 
                         className="w-full"
                         opts={{ align: "center", loop: true }}
@@ -99,7 +98,7 @@ export default function DealsPage() {
                         onMouseLeave={plugin.current.reset}
                     >
                       <CarouselContent className="-ml-2 md:-ml-4">
-                          <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                          <CarouselItem className="pl-2 md:pl-4">
                             <Link href="/store">
                                 <div className="p-1">
                                   <Card className="overflow-hidden rounded-lg">
@@ -123,7 +122,7 @@ export default function DealsPage() {
                     
                     <Carousel
                       opts={{ align: "start", dragFree: true }}
-                      className="w-full pt-4"
+                      className="w-full"
                     >
                       <CarouselContent>
                         {filterOptions.map((filter, index) => (
@@ -145,7 +144,7 @@ export default function DealsPage() {
                     </Carousel>
                     
 
-                    <div className="px-3 md:px-4 flex space-x-2">
+                    <div className="px-4 flex space-x-2">
                         <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
                             <SheetTrigger asChild>
                                 <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8">
@@ -188,7 +187,7 @@ export default function DealsPage() {
                         </Button>
                     </div>
 
-                    <div className="px-3 md:px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {filteredDeals.map((deal, index) => (
                             <Link href="#" key={index}>
                                 <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full">

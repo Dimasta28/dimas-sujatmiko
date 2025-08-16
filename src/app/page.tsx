@@ -40,7 +40,7 @@ export default function Home() {
     <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:container">
-        <main className="space-y-6 md:space-y-10 md:py-6">
+        <main className="space-y-8 py-6">
           <Carousel 
               className="w-full"
               opts={{
@@ -125,7 +125,7 @@ export default function Home() {
                     <Briefcase className="text-primary w-5 h-5 mt-0.5" />
                     <div>
                       <p className="font-semibold text-sm">Organizer</p>
-                      <p className="text-xs text-muted-foreground">Manage Organizer</p>
+                      <p className="text-xs text-muted-foreground">Manage</p>
                     </div>
                   </Link>
                   <div className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg" onClick={() => console.log('Points clicked')}>

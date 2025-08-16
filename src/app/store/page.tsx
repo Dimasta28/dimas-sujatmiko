@@ -19,8 +19,8 @@ import Autoplay from "embla-carousel-autoplay";
 
 const categories = [
     { name: 'All Inclusive', icon: <Heart className="w-6 h-6" />, link: '/store/all-inclusive' },
-    { name: 'Venue Deals', icon: <Building className="w-6 h-6" />, link: '#' },
-    { name: 'Deals', icon: <Percent className="w-6 h-6" />, link: '#' },
+    { name: 'Venue Deals', icon: <Building className="w-6 h-6" />, link: '/deals' },
+    { name: 'Deals', icon: <Percent className="w-6 h-6" />, link: '/deals' },
     { name: 'All Products', icon: <Package className="w-6 h-6" />, link: '#' },
 ]
 
@@ -98,7 +98,7 @@ export default function StorePage() {
     <div className="bg-background text-foreground min-h-screen">
        <Header />
       <div className="font-body">
-        <main className="space-y-6 md:pt-6">
+        <main className="space-y-8 py-6">
             <Carousel 
                 className="w-full"
                 opts={{
@@ -110,7 +110,7 @@ export default function StorePage() {
                 onMouseLeave={plugin.current.reset}
             >
               <CarouselContent className="-ml-2 md:-ml-4">
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                  <CarouselItem className="pl-2 md:pl-4">
                     <Link href="/store">
                         <div className="p-1">
                           <Card className="overflow-hidden rounded-lg">
@@ -128,7 +128,7 @@ export default function StorePage() {
                         </div>
                     </Link>
                   </CarouselItem>
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                  <CarouselItem className="pl-2 md:pl-4">
                     <Link href="/inspirations/blog">
                         <div className="p-1">
                           <Card className="overflow-hidden rounded-lg">
@@ -146,7 +146,7 @@ export default function StorePage() {
                         </div>
                     </Link>
                   </CarouselItem>
-                  <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                  <CarouselItem className="pl-2 md:pl-4">
                     <Link href="/vendors">
                         <div className="p-1">
                           <Card className="overflow-hidden rounded-lg">
@@ -200,7 +200,7 @@ export default function StorePage() {
                         }}
                         className="w-full"
                     >
-                        <CarouselContent className="-ml-2 md:ml-0">
+                        <CarouselContent className="-ml-4 md:-ml-2">
                             {allInclusivePackages.map((pkg, index) => (
                                  <CarouselItem key={index} className="pl-4 basis-3/4 md:basis-1/3 lg:basis-1/5 md:pl-2">
                                     <Link href={`/store/package-detail?package=${pkg.slug}`}>
