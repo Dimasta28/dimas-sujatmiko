@@ -78,7 +78,7 @@ export default function Home() {
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                           <Image
-                            src="https://placehold.co/800x350.png"
+                            src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
                             alt="Bride Deals"
                             width={800}
                             height={350}
@@ -96,7 +96,7 @@ export default function Home() {
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
-                            src="https://placehold.co/800x350.png"
+                            src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
                             alt="Bride Market"
                             width={800}
                             height={350}
@@ -114,7 +114,7 @@ export default function Home() {
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
-                            src="https://placehold.co/800x350.png"
+                            src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
                             alt="Hilda by Bride"
                             width={800}
                             height={350}
@@ -201,9 +201,9 @@ export default function Home() {
                     }}
                     className="w-full"
                 >
-                    <CarouselContent className="-ml-2">
+                    <CarouselContent className="ml-4">
                         {vendors.map((vendor, index) => (
-                            <CarouselItem key={index} className="pl-2 basis-1/3 sm:basis-1/3 md:basis-1/3 lg:basis-1/4">
+                            <CarouselItem key={index} className="pl-1 basis-1/3">
                                 <Card className="overflow-hidden rounded-lg shadow-sm h-full">
                                     <CardContent className="p-0">
                                        <div className="relative">
