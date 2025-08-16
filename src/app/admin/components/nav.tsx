@@ -2,7 +2,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Newspaper, Heart, Package, Users, Image as ImageIcon, Store as StoreIcon, ChevronDown } from 'lucide-react';
+import { LayoutDashboard, Newspaper, Heart, Package, Users, Image as ImageIcon, Store as StoreIcon, ChevronDown, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import React, { useState } from 'react';
@@ -22,6 +22,7 @@ const navItems = [
         ]
     },
     { href: '/admin/vendors', label: 'Vendors', icon: Users },
+    { href: '/admin/weddingsite', label: 'Wedding Site', icon: Globe },
 ];
 
 export function AdminNav() {
