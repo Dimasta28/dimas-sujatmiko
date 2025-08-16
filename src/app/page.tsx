@@ -20,6 +20,17 @@ import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   
+  const vendorCategories = [
+    { icon: <Building size={24} className="text-foreground" />, name: 'Venue', slug: 'venue' },
+    { icon: <Camera size={24} className="text-foreground" />, name: 'Photo', slug: 'photographer' },
+    { icon: <Flower2 size={24} className="text-foreground" />, name: 'Decor', slug: 'decoration' },
+    { icon: <Utensils size={24} className="text-foreground" />, name: 'Catering', slug: 'catering' },
+    { icon: <ListChecks size={24} className="text-foreground" />, name: 'Planner', slug: 'wedding-planner' },
+    { icon: <Gift size={24} className="text-foreground" />, name: 'Gifts', slug: 'gifts' },
+    { icon: <Mail size={24} className="text-foreground" />, name: 'Invites', slug: 'invitations' },
+    { icon: <Sparkles size={24} className="text-foreground" />, name: 'More', slug: 'more' },
+];
+
   return (
     <div className="bg-background text-foreground w-full">
        <Header />
@@ -147,17 +158,8 @@ export default function Home() {
                 </Link>
             </div>
             <div className="grid grid-cols-4 gap-4 text-center md:grid-cols-8">
-                {[
-                    { icon: <Building size={24} className="text-foreground" />, name: 'Venue' },
-                    { icon: <Camera size={24} className="text-foreground" />, name: 'Photo' },
-                    { icon: <Flower2 size={24} className="text-foreground" />, name: 'Decor' },
-                    { icon: <Utensils size={24} className="text-foreground" />, name: 'Catering' },
-                    { icon: <ListChecks size={24} className="text-foreground" />, name: 'Planner' },
-                    { icon: <Gift size={24} className="text-foreground" />, name: 'Gifts' },
-                    { icon: <Mail size={24} className="text-foreground" />, name: 'Invites' },
-                    { icon: <Sparkles size={24} className="text-foreground" />, name: 'More' },
-                ].map((item, index) => (
-                    <Link href="/vendors" key={index}>
+                {vendorCategories.map((item) => (
+                    <Link href={`/vendors/${item.slug}`} key={item.slug}>
                       <div className="flex flex-col items-center">
                           <div className="bg-muted rounded-lg p-3">{item.icon}</div>
                           <span className="text-xs mt-1">{item.name}</span>

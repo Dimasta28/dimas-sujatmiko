@@ -1,0 +1,122 @@
+
+'use client';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { ChevronRight, Filter, ArrowLeft, Heart, Star, MapPin, Search } from "lucide-react";
+import Image from "next/image";
+import Link from 'next/link';
+import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User } from 'lucide-react';
+import React from "react";
+import { Header } from "@/components/Header";
+import { Input } from "@/components/ui/input";
+
+const allVendors = [
+    { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
+    { name: 'The Ritz-Carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
+    { name: 'Axioo Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
+    { name: 'Adhika Catering', category: 'Catering', categorySlug: 'catering', rating: '4.8', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&h=400&fit=crop', hint: 'wedding catering food', location: 'Surabaya, ID' },
+    { name: 'The Four Seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue', location: 'Bali, ID' },
+];
+
+const categoryNames: { [key: string]: string } = {
+    'venue': 'Venue',
+    'photographer': 'Photography',
+    'decoration': 'Decoration',
+    'catering': 'Catering',
+    'wedding-planner': 'Wedding Planner',
+    'gifts': 'Gifts & Favors',
+    'invitations': 'Invitations',
+};
+
+
+export default function VendorCategoryPage({ params }: { params: { category: string } }) {
+    const { category: categorySlug } = params;
+    
+    const vendors = allVendors.filter(vendor => vendor.categorySlug === categorySlug);
+    const categoryName = categoryNames[categorySlug] || 'Vendor';
+
+    return (
+        <div className="bg-background text-foreground min-h-screen">
+          <Header />
+          <header className="sticky top-0 z-10 bg-background flex items-center p-3 shadow-sm md:hidden">
+            <Link href="/vendors">
+              <ArrowLeft className="mr-4" />
+            </Link>
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+              <Input placeholder={`Cari di ${categoryName}...`} className="pl-10 w-full bg-muted border-muted rounded-full" />
+            </div>
+            <Button variant="ghost" size="icon" className="ml-2">
+              <Filter size={20} />
+            </Button>
+          </header>
+
+          <main className="p-4">
+            <div className="hidden md:flex items-center text-sm text-muted-foreground mb-4">
+                <Link href="/vendors" className="hover:text-primary">Vendor</Link>
+                <ChevronRight size={16} className="mx-1" />
+                <span className="text-foreground">{categoryName}</span>
+            </div>
+            <h1 className="text-2xl font-bold mb-4 hidden md:block">{categoryName}</h1>
+            
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {vendors.map((vendor, index) => (
+                <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
+                  <CardContent className="p-0">
+                    <div className="relative">
+                      <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="w-full h-auto object-cover aspect-[4/3]" data-ai-hint={vendor.hint}/>
+                      <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
+                         <Heart size={16} className="text-primary" />
+                      </Button>
+                    </div>
+                    <div className="p-3">
+                      <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
+                      <p className="text-xs text-muted-foreground">{vendor.category}</p>
+                       <div className="flex items-center text-xs text-muted-foreground mt-1">
+                         <MapPin size={12} className="mr-1" /> {vendor.location}
+                       </div>
+                      <div className="flex items-center mt-2">
+                        <Star size={14} className="text-yellow-500 fill-current" />
+                        <span className="text-xs ml-1 font-bold">{vendor.rating}</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            {vendors.length === 0 && (
+                <div className="text-center py-16 text-muted-foreground">
+                    <p>Tidak ada vendor yang ditemukan untuk kategori ini.</p>
+                </div>
+            )}
+          </main>
+
+          <div className="pb-20 md:pb-0">
+            <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
+              <div className="flex justify-around py-2">
+                <Link href="/" className="flex flex-col items-center text-muted-foreground">
+                  <HomeIcon size={24} />
+                  <span className="text-xs mt-1">Home</span>
+                </Link>
+                <Link href="/vendors" className="flex flex-col items-center text-primary">
+                  <UsersIcon size={24} />
+                  <span className="text-xs mt-1">Vendors</span>
+                </Link>
+                <Link href="/store" className="flex flex-col items-center text-muted-foreground">
+                  <Store size={24} />
+                  <span className="text-xs mt-1">Store</span>
+                </Link>
+                <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
+                  <HeartIcon size={24} />
+                  <span className="text-xs mt-1">Inspirations</span>
+                </Link>
+                <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
+                  <User size={24} />
+                  <span className="text-xs mt-1">Profile</span>
+                </Link>
+              </div>
+            </nav>
+          </div>
+        </div>
+    );
+}
