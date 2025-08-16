@@ -1,6 +1,6 @@
 
 'use client';
-import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building, CalendarHeart, FilePenLine } from 'lucide-react';
+import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building, CalendarHeart, FilePenLine, Briefcase } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -132,11 +132,11 @@ export default function Home() {
                       <p className="text-xs text-primary">Manage Weddingsite</p>
                     </div>
                   </Link>
-                  <Link href="/checklist" className="flex items-start space-x-3 cursor-pointer">
-                    <ListChecks className="text-primary w-5 h-5 mt-0.5" />
+                  <Link href="/organizer" className="flex items-start space-x-3 cursor-pointer">
+                    <Briefcase className="text-primary w-5 h-5 mt-0.5" />
                     <div>
-                      <p className="font-semibold text-sm">Wedding Checklist</p>
-                      <p className="text-xs text-primary">Manage Checklist</p>
+                      <p className="font-semibold text-sm">Wedding Organizer</p>
+                      <p className="text-xs text-primary">Manage Organizer</p>
                     </div>
                   </Link>
                   <div className="flex items-start space-x-3 cursor-pointer" onClick={() => console.log('Points clicked')}>
