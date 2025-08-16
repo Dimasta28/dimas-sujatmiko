@@ -50,8 +50,8 @@ export function Header() {
                         {link.name}
                     </Link>
                 ))}
-                 <Link href="#" className="text-sm text-muted-foreground hover:text-primary flex items-center">
-                    Wedding Tools <ChevronDown size={16} className="ml-1" />
+                 <Link href="/checklist" className="text-sm text-muted-foreground hover:text-primary flex items-center">
+                    Checklist
                 </Link>
             </nav>
             <div className="flex items-center space-x-4">

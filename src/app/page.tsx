@@ -110,18 +110,18 @@ export default function Home() {
           
           <div className="space-y-4 p-4 md:p-0">
             <div className="grid grid-cols-4 gap-2 text-center md:flex md:justify-around">
-              <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Weddingsite clicked')}>
+              <Link href="/weddingsite" className="flex flex-col items-center cursor-pointer">
                 <div className="bg-primary/10 rounded-full p-3">
                   <Globe size={24} className="text-primary" />
                 </div>
                 <span className="text-xs mt-1">Weddingsite</span>
-              </div>
-              <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Checklist clicked')}>
+              </Link>
+              <Link href="/checklist" className="flex flex-col items-center cursor-pointer">
                 <div className="bg-primary/10 rounded-full p-3">
                   <ListChecks size={24} className="text-primary" />
                 </div>
                 <span className="text-xs mt-1">Checklist</span>
-              </div>
+              </Link>
               <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Points clicked')}>
                 <div className="bg-primary/10 rounded-full p-3">
                   <Award size={24} className="text-primary" />
