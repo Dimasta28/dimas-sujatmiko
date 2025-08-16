@@ -1,6 +1,6 @@
 
 'use client';
-import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building } from 'lucide-react';
+import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building, CalendarHeart, FilePenLine } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -119,33 +119,42 @@ export default function Home() {
             <CarouselNext className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
           </Carousel>
           
-          <div className="space-y-4 p-4 md:p-0">
-            <div className="grid grid-cols-4 gap-2 text-center md:flex md:justify-around">
-              <Link href="/weddingsite" className="flex flex-col items-center cursor-pointer">
-                <div className="bg-primary/10 rounded-full p-3">
-                  <Globe size={24} className="text-primary" />
-                </div>
-                <span className="text-xs mt-1">Weddingsite</span>
-              </Link>
-              <Link href="/checklist" className="flex flex-col items-center cursor-pointer">
-                <div className="bg-primary/10 rounded-full p-3">
-                  <ListChecks size={24} className="text-primary" />
-                </div>
-                <span className="text-xs mt-1">Checklist</span>
-              </Link>
-              <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Points clicked')}>
-                <div className="bg-primary/10 rounded-full p-3">
-                  <Award size={24} className="text-primary" />
-                </div>
-                <span className="text-xs mt-1">Points</span>
-              </div>
-              <div className="flex flex-col items-center cursor-pointer" onClick={() => console.log('Detail clicked')}>
-                <div className="bg-primary/10 rounded-full p-3">
-                  <Sparkles size={24} className="text-primary" />
-                </div>
-                <span className="text-xs mt-1">Detail</span>
-              </div>
-            </div>
+          <div className="p-4 md:p-0">
+             <Card>
+                <CardContent className="p-4 grid grid-cols-2 gap-4">
+                  <Link href="/weddingsite" className="flex items-start space-x-3 cursor-pointer">
+                    <CalendarHeart className="text-primary w-5 h-5 mt-0.5" />
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <p className="font-semibold text-sm">Weddingsite</p>
+                        <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">New</span>
+                      </div>
+                      <p className="text-xs text-primary">Manage Weddingsite</p>
+                    </div>
+                  </Link>
+                  <Link href="/checklist" className="flex items-start space-x-3 cursor-pointer">
+                    <ListChecks className="text-primary w-5 h-5 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-sm">Wedding Checklist</p>
+                      <p className="text-xs text-primary">Manage Checklist</p>
+                    </div>
+                  </Link>
+                  <div className="flex items-start space-x-3 cursor-pointer" onClick={() => console.log('Points clicked')}>
+                    <Award className="text-primary w-5 h-5 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-sm">Wedding Points</p>
+                      <p className="text-xs text-primary">Learn More</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-3 cursor-pointer" onClick={() => console.log('Detail clicked')}>
+                    <FilePenLine className="text-primary w-5 h-5 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-sm">Wedding Detail</p>
+                      <p className="text-xs text-primary">Manage Details</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
           </div>
           
           <Separator className="my-6" />
