@@ -33,7 +33,7 @@ export default function Home() {
     { icon: <ListChecks size={24} className="text-foreground" />, name: 'Planner', slug: 'wedding-planner' },
     { icon: <Gift size={24} className="text-foreground" />, name: 'Gifts', slug: 'gifts' },
     { icon: <Mail size={24} className="text-foreground" />, name: 'Invites', slug: 'invitations' },
-    { icon: <ArrowRight size={24} className="text-foreground" />, name: 'See all', slug: '' },
+    { icon: <ArrowRight size={24} className="text-foreground" />, name: 'See all', slug: 'vendors' },
 ];
   const allVendors = [
     { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
@@ -172,7 +172,7 @@ export default function Home() {
             <h2 className="font-bold text-lg">Find Vendors</h2>
             <div className="grid grid-cols-4 gap-4 text-center md:grid-cols-8">
                 {vendorCategories.map((item) => (
-                    <Link href={item.slug ? `/vendors/${item.slug}`: '/vendors'} key={item.name}>
+                    <Link href={`/${item.slug}`} key={item.name}>
                       <div className="flex flex-col items-center space-y-2">
                           <div className="bg-muted rounded-lg p-3 w-14 h-14 flex items-center justify-center">{item.icon}</div>
                           <span className="text-xs mt-1 text-center">{item.name}</span>
@@ -201,9 +201,9 @@ export default function Home() {
                     }}
                     className="w-full"
                 >
-                    <CarouselContent className="-ml-4">
+                    <CarouselContent className="-ml-2">
                         {vendors.map((vendor, index) => (
-                            <CarouselItem key={index} className="pl-4 basis-1/3 sm:basis-1/3 md:basis-1/3 lg:basis-1/4">
+                            <CarouselItem key={index} className="pl-2 basis-1/3 sm:basis-1/3 md:basis-1/3 lg:basis-1/4">
                                 <Card className="overflow-hidden rounded-lg shadow-sm h-full">
                                     <CardContent className="p-0">
                                        <div className="relative">
@@ -212,15 +212,15 @@ export default function Home() {
                                              <Heart size={16} className="text-primary" />
                                           </Button>
                                        </div>
-                                       <div className="p-2 md:p-3 space-y-0.5 md:space-y-1">
-                                            <h3 className="font-bold truncate text-[11px] md:text-sm">{vendor.name}</h3>
-                                            <p className="text-[10px] md:text-xs text-muted-foreground">{vendor.category}</p>
-                                            <div className="flex items-center text-[10px] md:text-xs text-muted-foreground">
+                                       <div className="p-2 space-y-0.5">
+                                            <h3 className="font-bold truncate text-[11px]">{vendor.name}</h3>
+                                            <p className="text-[10px] text-muted-foreground">{vendor.category}</p>
+                                            <div className="flex items-center text-[10px] text-muted-foreground">
                                                 <MapPin size={10} className="mr-1" /> {vendor.location}
                                             </div>
-                                            <div className="flex items-center pt-0.5 md:pt-1">
+                                            <div className="flex items-center pt-0.5">
                                                 <Star size={12} className="text-yellow-500 fill-current" />
-                                                <span className="text-[10px] md:text-xs font-semibold ml-1">{vendor.rating}</span>
+                                                <span className="text-[10px] font-semibold ml-1">{vendor.rating}</span>
                                             </div>
                                        </div>
                                     </CardContent>
