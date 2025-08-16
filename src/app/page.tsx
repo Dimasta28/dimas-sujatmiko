@@ -1,6 +1,6 @@
 
 'use client';
-import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building, CalendarHeart, FilePenLine, Briefcase } from 'lucide-react';
+import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building, CalendarHeart, FilePenLine, Briefcase, Star } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -34,19 +34,19 @@ export default function Home() {
   return (
     <div className="bg-background text-foreground w-full">
        <Header />
-      <div className="md:px-4">
-        <main className="space-y-6 md:pt-6">
+      <div className="md:container">
+        <main className="space-y-8 py-6">
           <Carousel 
-              className="w-full"
+              className="w-full px-2 md:px-0"
               opts={{
                 align: "center",
                 loop: true,
               }}
           >
             <CarouselContent className="-ml-2 md:-ml-4">
-                <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                <CarouselItem className="pl-2 md:pl-4">
                   <Link href="/store">
-                    <div className="p-1">
+                    <div>
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                           <Image
@@ -67,9 +67,9 @@ export default function Home() {
                     </div>
                   </Link>
                 </CarouselItem>
-                <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                <CarouselItem className="pl-2 md:pl-4">
                   <Link href="/inspirations/blog">
-                    <div className="p-1">
+                    <div>
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
@@ -91,9 +91,9 @@ export default function Home() {
                     </div>
                   </Link>
                 </CarouselItem>
-                <CarouselItem className="pl-2 md:pl-4 md:basis-auto">
+                <CarouselItem className="pl-2 md:pl-4">
                   <Link href="/vendors">
-                    <div className="p-1">
+                    <div>
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
@@ -115,51 +115,51 @@ export default function Home() {
                   </Link>
                 </CarouselItem>
             </CarouselContent>
-            <CarouselPrevious className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
-            <CarouselNext className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+            <CarouselPrevious className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+            <CarouselNext className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
           </Carousel>
           
-          <div className="p-4 md:p-0">
+          <div className="px-4 md:px-0">
              <Card>
                 <CardContent className="p-4 grid grid-cols-2 gap-4">
-                  <Link href="/weddingsite" className="flex items-start space-x-3 cursor-pointer">
+                  <Link href="/weddingsite" className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg">
                     <CalendarHeart className="text-primary w-5 h-5 mt-0.5" />
                     <div>
                       <div className="flex items-center gap-2">
                         <p className="font-semibold text-sm">Weddingsite</p>
                         <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">New</span>
                       </div>
-                      <p className="text-xs text-primary">Manage Weddingsite</p>
+                      <p className="text-xs text-muted-foreground">Manage Site</p>
                     </div>
                   </Link>
-                  <Link href="/organizer" className="flex items-start space-x-3 cursor-pointer">
+                  <Link href="/organizer" className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg">
                     <Briefcase className="text-primary w-5 h-5 mt-0.5" />
                     <div>
                       <p className="font-semibold text-sm">Organizer</p>
-                      <p className="text-xs text-primary">Manage Organizer</p>
+                      <p className="text-xs text-muted-foreground">Manage Organizer</p>
                     </div>
                   </Link>
-                  <div className="flex items-start space-x-3 cursor-pointer" onClick={() => console.log('Points clicked')}>
+                  <div className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg" onClick={() => console.log('Points clicked')}>
                     <Award className="text-primary w-5 h-5 mt-0.5" />
                     <div>
                       <p className="font-semibold text-sm">Wedding Points</p>
-                      <p className="text-xs text-primary">Learn More</p>
+                      <p className="text-xs text-muted-foreground">Learn More</p>
                     </div>
                   </div>
-                  <div className="flex items-start space-x-3 cursor-pointer" onClick={() => console.log('Detail clicked')}>
+                  <div className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg" onClick={() => console.log('Detail clicked')}>
                     <FilePenLine className="text-primary w-5 h-5 mt-0.5" />
                     <div>
                       <p className="font-semibold text-sm">Wedding Detail</p>
-                      <p className="text-xs text-primary">Manage Details</p>
+                      <p className="text-xs text-muted-foreground">Manage Details</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
           </div>
           
-          <Separator className="my-6" />
+          <Separator />
 
-          <div className="space-y-4 p-4 md:p-0">
+          <div className="space-y-4 px-4 md:px-0">
             <div className="flex justify-between items-center">
                 <h2 className="font-bold text-lg">Find Vendors</h2>
                 <Link href="/vendors">
@@ -169,8 +169,8 @@ export default function Home() {
             <div className="grid grid-cols-4 gap-4 text-center md:grid-cols-8">
                 {vendorCategories.map((item) => (
                     <Link href={`/vendors/${item.slug}`} key={item.slug}>
-                      <div className="flex flex-col items-center">
-                          <div className="bg-muted rounded-lg p-3">{item.icon}</div>
+                      <div className="flex flex-col items-center space-y-2">
+                          <div className="bg-muted rounded-lg p-3 w-14 h-14 flex items-center justify-center">{item.icon}</div>
                           <span className="text-xs mt-1">{item.name}</span>
                       </div>
                     </Link>
@@ -178,32 +178,30 @@ export default function Home() {
             </div>
           </div>
 
-          <Separator className="my-6" />
+          <Separator />
 
-          <div className="space-y-4 p-4 md:p-0">
+          <div className="space-y-4 px-4 md:px-0">
             <div className="flex justify-between items-center">
               <h2 className="font-bold text-lg">Vendor Recommendations</h2>
                <Link href="/vendors">
                   <Button variant="link" className="text-primary">See all</Button>
                 </Link>
             </div>
-            <div className="space-y-2 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {[
                     { name: 'Elois Wedding Planner', category: 'Wedding Planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay' },
                     { name: 'The Ritz-Carlton', category: 'Venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom' },
                     { name: 'Axioo Photography', category: 'Photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography' },
                 ].map((vendor, index) => (
-                    <Card key={index} className="overflow-hidden rounded-sm">
-                        <CardContent className="p-0 flex md:flex-col">
-                           <div className="w-1/3 md:w-full">
-                            <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-full w-full aspect-video" data-ai-hint={vendor.hint} />
-                           </div>
-                           <div className="p-2 w-2/3 md:w-full">
-                                <h3 className="font-bold">{vendor.name}</h3>
-                                <p className="text-xs text-muted-foreground">{vendor.category}</p>
+                    <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
+                        <CardContent className="p-0">
+                           <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
+                           <div className="p-3">
+                                <h3 className="font-bold truncate">{vendor.name}</h3>
+                                <p className="text-sm text-muted-foreground">{vendor.category}</p>
                                 <div className="flex items-center mt-1">
-                                    <Heart size={12} className="text-yellow-500 fill-current" />
-                                    <span className="text-xs ml-1">{vendor.rating}</span>
+                                    <Star size={14} className="text-yellow-500 fill-current" />
+                                    <span className="text-sm font-semibold ml-1">{vendor.rating}</span>
                                 </div>
                            </div>
                         </CardContent>
@@ -244,3 +242,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
