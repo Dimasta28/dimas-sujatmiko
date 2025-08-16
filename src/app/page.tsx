@@ -40,7 +40,7 @@ export default function Home() {
     <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:container">
-        <main className="space-y-8 py-6">
+        <main className="space-y-6 py-6">
           <Carousel 
               className="w-full"
               opts={{
@@ -169,9 +169,6 @@ export default function Home() {
           <div className="space-y-4 px-4 md:px-0">
             <div className="flex justify-between items-center">
               <h2 className="font-bold text-lg">Vendor Recommendations</h2>
-               <Link href="/vendors">
-                  <Button variant="link" className="text-primary">See all</Button>
-                </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {[
@@ -183,11 +180,11 @@ export default function Home() {
                         <CardContent className="p-0">
                            <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
                            <div className="p-3">
-                                <h3 className="font-bold truncate">{vendor.name}</h3>
-                                <p className="text-sm text-muted-foreground">{vendor.category}</p>
+                                <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
+                                <p className="text-xs text-muted-foreground">{vendor.category}</p>
                                 <div className="flex items-center mt-1">
                                     <Star size={14} className="text-yellow-500 fill-current" />
-                                    <span className="text-sm font-semibold ml-1">{vendor.rating}</span>
+                                    <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
                                 </div>
                            </div>
                         </CardContent>
@@ -228,3 +225,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

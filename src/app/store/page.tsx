@@ -42,7 +42,7 @@ const allInclusivePackages = [
         vendor: 'by ELOIS Wedding&E',
         originalPrice: 'IDR 151,350,000', 
         discountedPrice: 'IDR 143,782,500', 
-        image: 'https://images.unsplash.com/photo-1518199249736-6f71a2a41738?q=80&w=400&h=400&fit=crop', 
+        image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=400&h=400&fit=crop', 
         hint: 'hotel wedding package',
         save: '7.6jt',
         location: 'Surabaya, ID',
@@ -98,7 +98,7 @@ export default function StorePage() {
     <div className="bg-background text-foreground min-h-screen">
        <Header />
       <div className="font-body">
-        <main className="space-y-8 py-6">
+        <main className="space-y-6 py-6">
             <Carousel 
                 className="w-full"
                 opts={{
@@ -116,7 +116,7 @@ export default function StorePage() {
                           <Card className="overflow-hidden rounded-lg">
                             <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                               <Image
-                                src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
+                                src="https://placehold.co/800x350.png"
                                 alt="Bride Deals"
                                 width={800}
                                 height={350}
@@ -134,7 +134,7 @@ export default function StorePage() {
                           <Card className="overflow-hidden rounded-lg">
                             <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                <Image
-                                src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
+                                src="https://placehold.co/800x350.png"
                                 alt="Bride Market"
                                 width={800}
                                 height={350}
@@ -152,7 +152,7 @@ export default function StorePage() {
                           <Card className="overflow-hidden rounded-lg">
                             <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                <Image
-                                src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
+                                src="https://placehold.co/800x350.png"
                                 alt="Hilda by Bride"
                                 width={800}
                                 height={350}
@@ -214,7 +214,7 @@ export default function StorePage() {
                                                 <h3 className="text-sm font-bold truncate text-foreground">{pkg.name}</h3>
                                                 <p className="text-xs text-muted-foreground">{pkg.vendor}</p>
                                                 <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>
-                                                <p className="text-sm font-bold text-red-600">{pkg.discountedPrice}</p>
+                                                <p className="text-base font-bold text-red-600">{pkg.discountedPrice}</p>
                                                 <div className="flex items-center space-x-2 pt-1">
                                                     {pkg.tags.map((tag, i) => (
                                                         <span key={i} className="bg-muted text-muted-foreground text-xs px-2 py-1 rounded">{tag}</span>
@@ -261,3 +261,5 @@ export default function StorePage() {
     </div>
   );
 }
+
+    

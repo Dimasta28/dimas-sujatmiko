@@ -123,7 +123,7 @@ export default function AllInclusivePackagePage() {
                             <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
                                 <SheetTrigger asChild>
                                     <div className="flex items-center cursor-pointer">
-                                      <h1 className="text-lg font-bold">{selectedCategory}</h1>
+                                      <h1 className="text-base font-bold">{selectedCategory}</h1>
                                       <ChevronDown className="h-4 w-4 ml-1" />
                                     </div>
                                 </SheetTrigger>
@@ -147,7 +147,7 @@ export default function AllInclusivePackagePage() {
                     </div>
                 </header>
 
-                <main className="space-y-6 py-6">
+                <main className="space-y-4 py-6">
                     <Carousel 
                         className="w-full"
                         opts={{
@@ -165,7 +165,7 @@ export default function AllInclusivePackagePage() {
                                   <Card className="overflow-hidden rounded-lg">
                                     <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                       <Image
-                                        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
+                                        src="https://placehold.co/800x350.png"
                                         alt="Bride Deals"
                                         width={800}
                                         height={350}
@@ -183,7 +183,7 @@ export default function AllInclusivePackagePage() {
                                   <Card className="overflow-hidden rounded-lg">
                                     <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                        <Image
-                                        src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
+                                        src="https://placehold.co/800x350.png"
                                         alt="Bride Market"
                                         width={800}
                                         height={350}
@@ -201,7 +201,7 @@ export default function AllInclusivePackagePage() {
                                   <Card className="overflow-hidden rounded-lg">
                                     <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                                        <Image
-                                        src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
+                                        src="https://placehold.co/800x350.png"
                                         alt="Hilda by Bride"
                                         width={800}
                                         height={350}
@@ -224,14 +224,14 @@ export default function AllInclusivePackagePage() {
                           align: "start",
                           dragFree: true,
                         }}
-                        className="w-full"
+                        className="w-full pt-4"
                       >
                         <CarouselContent>
                           {filterOptions.map((filter, index) => (
                             <CarouselItem key={filter} className={`basis-auto pl-1 ${index === 0 ? 'ml-4' : ''} ${index === filterOptions.length - 1 ? 'mr-4' : ''}`}>
                               <Button
                                 variant={activeFilter === filter ? "default" : "outline"}
-                                className={`rounded-full text-sm font-normal h-8 px-4 ${
+                                className={`rounded-full text-xs font-normal h-8 px-3 ${
                                   activeFilter === filter
                                     ? "bg-primary text-primary-foreground"
                                     : "bg-card text-foreground"
@@ -246,11 +246,11 @@ export default function AllInclusivePackagePage() {
                       </Carousel>
                     
 
-                    <div className="px-4 flex space-x-2">
+                    <div className="px-3 md:px-4 flex space-x-2">
                         <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
                             <SheetTrigger asChild>
-                                <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8">
-                                    <Filter size={16} className="mr-1" /> Filter
+                                <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8 text-xs">
+                                    <Filter size={14} className="mr-1" /> Filter
                                 </Button>
                             </SheetTrigger>
                             <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh] md:w-1/2 md:mx-auto md:h-auto">
@@ -259,22 +259,22 @@ export default function AllInclusivePackagePage() {
                                 </SheetHeader>
                                 <div className="flex-grow space-y-4 px-4">
                                     <div className="flex justify-between items-center cursor-pointer">
-                                        <Label className="text-base">Location</Label>
+                                        <Label className="text-sm">Location</Label>
                                         <div className="flex items-center text-muted-foreground">
-                                            <span>All Cities</span>
+                                            <span className="text-sm">All Cities</span>
                                             <ChevronRight size={20} />
                                         </div>
                                     </div>
                                     <div className="flex justify-between items-center cursor-pointer">
-                                        <Label className="text-base">Guests</Label>
+                                        <Label className="text-sm">Guests</Label>
                                         <ChevronRight size={20} className="text-muted-foreground" />
                                     </div>
                                     <div className="flex justify-between items-center cursor-pointer">
-                                        <Label className="text-base">Price</Label>
+                                        <Label className="text-sm">Price</Label>
                                         <ChevronRight size={20} className="text-muted-foreground" />
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <Label htmlFor="flexi-reschedule" className="text-base">Only show vendors with Flexi Reschedule</Label>
+                                        <Label htmlFor="flexi-reschedule" className="text-sm">Only show vendors with Flexi Reschedule</Label>
                                         <Switch
                                             id="flexi-reschedule"
                                             checked={flexiReschedule}
@@ -288,12 +288,12 @@ export default function AllInclusivePackagePage() {
                             </SheetContent>
                         </Sheet>
 
-                        <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8" onClick={() => console.log('Sort clicked')}>
-                            <ArrowUpDown size={16} className="mr-1" /> Recommendation
+                        <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8 text-xs" onClick={() => console.log('Sort clicked')}>
+                            <ArrowUpDown size={14} className="mr-1" /> Recommendation
                         </Button>
                     </div>
 
-                    <div className="px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="px-3 md:px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {filteredPackages.map((pkg, index) => (
                             <Link href={`/store/package-detail?package=${pkg.slug}`} key={index}>
                                 <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full">
@@ -311,10 +311,10 @@ export default function AllInclusivePackagePage() {
                                     <div className="flex items-center text-xs text-muted-foreground">
                                         <MapPin size={12} className="mr-1" /> {pkg.location}
                                     </div>
-                                    <h3 className="text-md font-bold">{pkg.name}</h3>
+                                    <h3 className="text-base font-bold">{pkg.name}</h3>
                                     <p className="text-xs text-muted-foreground truncate">{pkg.vendor}</p>
                                     {pkg.originalPrice && <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>}
-                                    {pkg.discountedPrice && <p className="text-lg font-bold text-foreground">{pkg.discountedPrice}</p>}
+                                    {pkg.discountedPrice && <p className="text-base font-bold text-foreground">{pkg.discountedPrice}</p>}
                                     {pkg.pax && (
                                         <div className="pt-2">
                                         <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full">{pkg.pax}</span>
@@ -330,3 +330,5 @@ export default function AllInclusivePackagePage() {
         </div>
     );
 }
+
+    
