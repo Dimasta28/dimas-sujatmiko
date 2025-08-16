@@ -43,8 +43,8 @@ export default function VendorsPage() {
     <div className="bg-background text-foreground min-h-screen">
       <Header />
 
-      <main>
-        <div className="p-4 md:grid md:grid-cols-3 md:gap-8 lg:grid-cols-4">
+      <main className="p-4 md:p-0">
+        <div className="md:grid md:grid-cols-3 md:gap-8 lg:grid-cols-4 md:container">
             <aside className="hidden md:block md:col-span-1 lg:col-span-1">
               <div className="sticky top-36">
                 <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
@@ -64,40 +64,41 @@ export default function VendorsPage() {
               </div>
             </aside>
 
-            <div className="md:hidden space-y-6">
-              <div>
-                <h2 className="text-lg font-bold mb-4">Search vendor based on:</h2>
-                <div className="space-y-3">
-                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
-                    {searchOptions.category} <ChevronRight size={20} />
-                  </Button>
-                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('Location clicked')}>
-                    {searchOptions.location} <ChevronRight size={20} />
-                  </Button>
-                  <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
-                    {searchOptions.budget} <ChevronRight size={20} />
-                  </Button>
-                  
-                  <Button className="w-full bg-primary text-primary-foreground rounded-full h-12" onClick={() => console.log('Search Vendors:', searchOptions)}>Search Vendors</Button>
+            <div className="md:col-span-2 lg:col-span-3 space-y-6">
+                {/* Mobile Search */}
+                 <div className="md:hidden space-y-4">
+                    <h2 className="text-lg font-bold">Search vendor based on:</h2>
+                    <div className="space-y-3">
+                        <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('All Categories clicked')}>
+                            {searchOptions.category} <ChevronRight size={20} />
+                        </Button>
+                        <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('Location clicked')}>
+                            {searchOptions.location} <ChevronRight size={20} />
+                        </Button>
+                        <Button variant="outline" className="w-full justify-between text-muted-foreground font-normal rounded-full" onClick={() => console.log('Budget clicked')}>
+                            {searchOptions.budget} <ChevronRight size={20} />
+                        </Button>
+                        <Button className="w-full bg-primary text-primary-foreground rounded-full h-12" onClick={() => console.log('Search Vendors:', searchOptions)}>Search Vendors</Button>
+                    </div>
                 </div>
-              </div>
-            </div>
 
-            <div className="mt-6 md:mt-0 md:col-span-2 lg:col-span-3">
-              <h2 className="text-lg font-bold mb-4">Browse Categories</h2>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-                {categories.map((category) => (
-                  <Link href={`/vendors/${category.slug}`} key={category.slug}>
-                    <Card className="overflow-hidden rounded-lg relative aspect-square cursor-pointer hover:shadow-lg transition-shadow">
-                      <Image src={category.image} alt={category.name} width={300} height={300} className="w-full h-full object-cover" data-ai-hint={category.hint}/>
-                      <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center p-2 text-center">
-                        {category.icon}
-                        <h3 className="text-white font-semibold mt-2">{category.name}</h3>
-                      </div>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
+                {/* Browse Categories */}
+                <div>
+                  <h2 className="text-lg font-bold mb-4">Browse Categories</h2>
+                  <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                    {categories.map((category) => (
+                      <Link href={`/vendors/${category.slug}`} key={category.slug}>
+                        <Card className="overflow-hidden rounded-lg relative aspect-square cursor-pointer hover:shadow-lg transition-shadow">
+                          <Image src={category.image} alt={category.name} width={300} height={300} className="w-full h-full object-cover" data-ai-hint={category.hint}/>
+                          <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center p-2 text-center">
+                            {category.icon}
+                            <h3 className="text-white font-semibold mt-2">{category.name}</h3>
+                          </div>
+                        </Card>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
             </div>
         </div>
       </main>
