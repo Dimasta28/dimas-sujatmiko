@@ -7,7 +7,6 @@ import Image from "next/image";
 import Link from 'next/link';
 import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User } from 'lucide-react';
 import React from "react";
-import { Header } from "@/components/Header";
 import { Input } from "@/components/ui/input";
 import { useParams } from "next/navigation";
 
@@ -39,7 +38,6 @@ export default function VendorCategoryPage() {
 
     return (
         <div className="bg-background text-foreground min-h-screen">
-          <Header />
           <header className="sticky top-0 z-10 bg-background flex items-center p-3 shadow-sm md:hidden">
             <Link href="/vendors">
               <ArrowLeft className="mr-4" />
