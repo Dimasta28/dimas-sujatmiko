@@ -151,9 +151,6 @@ export default function Home() {
           <div className="space-y-4 px-4 md:px-0">
             <div className="flex justify-between items-center">
                 <h2 className="font-bold text-lg">Find Vendors</h2>
-                <Link href="/vendors">
-                  <Button variant="link" className="text-primary">See all</Button>
-                </Link>
             </div>
             <div className="grid grid-cols-4 gap-4 text-center md:grid-cols-8">
                 {vendorCategories.map((item) => (
