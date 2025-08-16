@@ -1,6 +1,6 @@
 
 'use client';
-import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building, CalendarHeart, FilePenLine, Briefcase, Star } from 'lucide-react';
+import { ListChecks, Award, Sparkles, Utensils, Camera, Flower2, Gift, Mail, Globe, Building, Star, FilePenLine, Briefcase } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -35,7 +35,7 @@ export default function Home() {
     <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:container">
-        <main className="space-y-8 py-6">
+        <main className="space-y-6 md:space-y-8 py-6">
           <Carousel 
               className="w-full px-2 md:px-0"
               opts={{
@@ -123,7 +123,7 @@ export default function Home() {
              <Card>
                 <CardContent className="p-4 grid grid-cols-2 gap-4">
                   <Link href="/weddingsite" className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg">
-                    <CalendarHeart className="text-primary w-5 h-5 mt-0.5" />
+                    <Globe className="text-primary w-5 h-5 mt-0.5" />
                     <div>
                       <div className="flex items-center gap-2">
                         <p className="font-semibold text-sm">Weddingsite</p>
@@ -242,5 +242,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
