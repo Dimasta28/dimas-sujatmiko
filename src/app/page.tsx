@@ -1,6 +1,6 @@
 
 'use client';
-import { Award, Globe, Briefcase, FilePenLine, ArrowRight, MapPin } from 'lucide-react';
+import { Award, Globe, Briefcase, FilePenLine, ArrowRight, MapPin, ListChecks as ListChecksIcon } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -148,13 +148,13 @@ export default function Home() {
                       <p className="text-xs text-muted-foreground">Manage</p>
                     </div>
                   </Link>
-                  <div className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg" onClick={() => console.log('Points clicked')}>
-                    <Award className="text-primary w-5 h-5 mt-0.5" />
+                  <Link href="/checklist" className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg">
+                    <ListChecksIcon className="text-primary w-5 h-5 mt-0.5" />
                     <div>
-                      <p className="font-semibold text-sm">Wedding Points</p>
-                      <p className="text-xs text-muted-foreground">Learn More</p>
+                      <p className="font-semibold text-sm">Wedding Checklist</p>
+                      <p className="text-xs text-muted-foreground">Manage Tasks</p>
                     </div>
-                  </div>
+                  </Link>
                   <div className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg" onClick={() => console.log('Detail clicked')}>
                     <FilePenLine className="text-primary w-5 h-5 mt-0.5" />
                     <div>
@@ -269,3 +269,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
