@@ -1,6 +1,6 @@
 
 'use client';
-import { Award, Globe, Briefcase, FilePenLine, ArrowRight } from 'lucide-react';
+import { Award, Globe, Briefcase, FilePenLine, ArrowRight, MapPin } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -36,11 +36,11 @@ export default function Home() {
     { icon: <ArrowRight size={24} className="text-foreground" />, name: 'See all', slug: '' },
 ];
   const allVendors = [
-    { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay' },
-    { name: 'The Ritz-Carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom' },
-    { name: 'Axioo Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography' },
-    { name: 'The Four Seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue' },
-    { name: 'David Lee Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.8', image: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=600&h=400&fit=crop', hint: 'wedding photography session' },
+    { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
+    { name: 'The Ritz-Carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
+    { name: 'Axioo Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
+    { name: 'The Four Seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue', location: 'Bali, ID' },
+    { name: 'David Lee Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.8', image: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=600&h=400&fit=crop', hint: 'wedding photography session', location: 'Jakarta, ID' },
   ];
 
   const vendorsByCategory = allVendors.reduce((acc, vendor) => {
@@ -133,7 +133,7 @@ export default function Home() {
           
           <div className="px-4 md:px-0">
              <Card>
-                <CardContent className="p-4 grid grid-cols-2 gap-4">
+                <CardContent className="p-2 grid grid-cols-2 gap-1 md:p-4 md:grid-cols-4 md:gap-4">
                   <Link href="/weddingsite" className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg">
                     <Globe className="text-primary w-5 h-5 mt-0.5" />
                     <div>
@@ -169,15 +169,13 @@ export default function Home() {
           <Separator className="my-6" />
 
           <div className="space-y-4 px-4 md:px-0">
-            <div className="flex justify-between items-center">
-                <h2 className="font-bold text-lg">Find Vendors</h2>
-            </div>
+            <h2 className="font-bold text-lg">Find Vendors</h2>
             <div className="grid grid-cols-4 gap-4 text-center md:grid-cols-8">
                 {vendorCategories.map((item) => (
                     <Link href={item.slug ? `/vendors/${item.slug}`: '/vendors'} key={item.name}>
                       <div className="flex flex-col items-center space-y-2">
                           <div className="bg-muted rounded-lg p-3 w-14 h-14 flex items-center justify-center">{item.icon}</div>
-                          <span className="text-xs mt-1">{item.name}</span>
+                          <span className="text-xs mt-1 text-center">{item.name}</span>
                       </div>
                     </Link>
                 ))}
@@ -192,13 +190,14 @@ export default function Home() {
                 <div className="flex justify-between items-center px-4 md:px-0">
                   <h2 className="font-bold text-lg">{category}</h2>
                   <Link href={`/vendors/${slug}`}>
-                     <Button variant="link" className="text-primary">View All</Button>
+                     <Button variant="link" className="text-primary px-0">View All</Button>
                   </Link>
                 </div>
                  <Carousel
                     opts={{
                         align: "start",
                         loop: false,
+                        dragFree: true,
                     }}
                     className="w-full"
                 >
@@ -207,11 +206,19 @@ export default function Home() {
                             <CarouselItem key={index} className="pl-4 basis-2/3 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
                                 <Card className="overflow-hidden rounded-lg shadow-sm h-full">
                                     <CardContent className="p-0">
-                                       <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
-                                       <div className="p-3">
+                                       <div className="relative">
+                                          <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
+                                           <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
+                                             <Heart size={16} className="text-primary" />
+                                          </Button>
+                                       </div>
+                                       <div className="p-3 space-y-1">
                                             <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
                                             <p className="text-xs text-muted-foreground">{vendor.category}</p>
-                                            <div className="flex items-center mt-1">
+                                            <div className="flex items-center text-xs text-muted-foreground">
+                                                <MapPin size={12} className="mr-1" /> {vendor.location}
+                                            </div>
+                                            <div className="flex items-center pt-1">
                                                 <Star size={14} className="text-yellow-500 fill-current" />
                                                 <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
                                             </div>
@@ -221,8 +228,6 @@ export default function Home() {
                             </CarouselItem>
                         ))}
                     </CarouselContent>
-                    <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
-                    <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
                 </Carousel>
               </div>
             ))}
@@ -259,5 +264,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
