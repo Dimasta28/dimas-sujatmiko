@@ -9,6 +9,7 @@ import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User }
 import React from "react";
 import { Header } from "@/components/Header";
 import { Input } from "@/components/ui/input";
+import { useParams } from "next/navigation";
 
 const allVendors = [
     { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
@@ -29,8 +30,9 @@ const categoryNames: { [key: string]: string } = {
 };
 
 
-export default function VendorCategoryPage({ params }: { params: { category: string } }) {
-    const { category: categorySlug } = params;
+export default function VendorCategoryPage() {
+    const params = useParams();
+    const categorySlug = params.category as string;
     
     const vendors = allVendors.filter(vendor => vendor.categorySlug === categorySlug);
     const categoryName = categoryNames[categorySlug] || 'Vendor';
