@@ -13,6 +13,7 @@ import { Home as HomeIcon, Users, Store, Heart, User, ListChecks, PlusCircle, Do
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Separator } from '@/components/ui/separator';
 
 const initialChecklistData = [
   {
@@ -231,7 +232,7 @@ export default function ChecklistPage() {
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
-                       <div className="grid grid-cols-3 gap-4 text-center mb-6">
+                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center mb-6">
                             <div>
                                 <p className="text-sm text-muted-foreground">Total Budget</p>
                                 <p className="text-xl font-bold">{formatCurrency(budgetTotals.totalEstimated)}</p>
@@ -245,33 +246,62 @@ export default function ChecklistPage() {
                                 <p className={`text-xl font-bold ${budgetTotals.remaining < 0 ? 'text-destructive' : ''}`}>{formatCurrency(budgetTotals.remaining)}</p>
                             </div>
                        </div>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Category</TableHead>
-                                    <TableHead className="text-right">Estimated</TableHead>
-                                    <TableHead className="text-right">Actual</TableHead>
-                                    <TableHead className="text-right">Difference</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {budgetData.map(item => {
-                                    const difference = item.estimated - item.actual;
-                                    return (
-                                    <TableRow key={item.category}>
-                                        <TableCell className="font-medium">{item.category}</TableCell>
-                                        <TableCell className="text-right">{formatCurrency(item.estimated)}</TableCell>
-                                        <TableCell className="text-right">{formatCurrency(item.actual)}</TableCell>
-                                        <TableCell className={`text-right ${difference < 0 ? 'text-destructive' : 'text-green-600'}`}>
-                                            {formatCurrency(difference)}
-                                        </TableCell>
+                        <div className="hidden md:block">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Category</TableHead>
+                                        <TableHead className="text-right">Estimated</TableHead>
+                                        <TableHead className="text-right">Actual</TableHead>
+                                        <TableHead className="text-right">Difference</TableHead>
                                     </TableRow>
-                                    )
-                                })}
-                            </TableBody>
-                        </Table>
+                                </TableHeader>
+                                <TableBody>
+                                    {budgetData.map(item => {
+                                        const difference = item.estimated - item.actual;
+                                        return (
+                                        <TableRow key={item.category}>
+                                            <TableCell className="font-medium">{item.category}</TableCell>
+                                            <TableCell className="text-right">{formatCurrency(item.estimated)}</TableCell>
+                                            <TableCell className="text-right">{formatCurrency(item.actual)}</TableCell>
+                                            <TableCell className={`text-right ${difference < 0 ? 'text-destructive' : 'text-green-600'}`}>
+                                                {formatCurrency(difference)}
+                                            </TableCell>
+                                        </TableRow>
+                                        )
+                                    })}
+                                </TableBody>
+                            </Table>
+                        </div>
+                        <div className="md:hidden space-y-4">
+                           {budgetData.map(item => {
+                                const difference = item.estimated - item.actual;
+                                return (
+                                <Card key={item.category} className="bg-muted/50">
+                                    <CardContent className="p-4">
+                                        <p className="font-bold mb-2">{item.category}</p>
+                                        <div className="space-y-2 text-sm">
+                                            <div className="flex justify-between">
+                                                <span className="text-muted-foreground">Estimated:</span>
+                                                <span>{formatCurrency(item.estimated)}</span>
+                                            </div>
+                                            <div className="flex justify-between">
+                                                <span className="text-muted-foreground">Actual:</span>
+                                                <span>{formatCurrency(item.actual)}</span>
+                                            </div>
+                                            <Separator />
+                                             <div className="flex justify-between font-medium">
+                                                <span className="text-muted-foreground">Difference:</span>
+                                                <span className={`${difference < 0 ? 'text-destructive' : 'text-green-600'}`}>{formatCurrency(difference)}</span>
+                                            </div>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                                )
+                           })}
+                        </div>
                     </CardContent>
-                     <CardFooter className="flex justify-end">
+                     <CardFooter className="flex justify-end pt-6">
                         <Button>
                             <PlusCircle className="mr-2 h-4 w-4" /> Add Item
                         </Button>
