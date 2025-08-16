@@ -9,9 +9,10 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Header } from '@/components/Header';
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, ListChecks } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, ListChecks, PlusCircle } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
-const checklistData = [
+const initialChecklistData = [
   {
     title: '12+ Months Before',
     tasks: [
@@ -75,7 +76,10 @@ const checklistData = [
 ];
 
 export default function ChecklistPage() {
-  const allTasks = useMemo(() => checklistData.flatMap(group => group.tasks), []);
+  const [checklistData, setChecklistData] = useState(initialChecklistData);
+  const [newTaskInputs, setNewTaskInputs] = useState<Record<string, string>>({});
+
+  const allTasks = useMemo(() => checklistData.flatMap(group => group.tasks), [checklistData]);
   const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({});
 
   const handleCheckedChange = (taskId: string, checked: boolean) => {
@@ -83,6 +87,36 @@ export default function ChecklistPage() {
       ...prev,
       [taskId]: checked,
     }));
+  };
+  
+  const handleNewTaskInputChange = (title: string, value: string) => {
+    setNewTaskInputs(prev => ({
+        ...prev,
+        [title]: value,
+    }));
+  };
+
+  const handleAddTask = (title: string) => {
+    const taskLabel = newTaskInputs[title];
+    if (!taskLabel || taskLabel.trim() === '') return;
+
+    setChecklistData(prevData => {
+        return prevData.map(group => {
+            if (group.title === title) {
+                const newTask = {
+                    id: `task-${Date.now()}`,
+                    label: taskLabel,
+                };
+                return {
+                    ...group,
+                    tasks: [...group.tasks, newTask]
+                };
+            }
+            return group;
+        });
+    });
+
+    setNewTaskInputs(prev => ({ ...prev, [title]: '' }));
   };
 
   const totalTasks = allTasks.length;
@@ -100,7 +134,7 @@ export default function ChecklistPage() {
               Wedding Checklist
             </CardTitle>
             <CardDescription className="pt-2">
-              Your personalized guide to planning the perfect day. Track your progress here.
+              Your personalized guide to planning the perfect day. Track your progress and add your own tasks.
             </CardDescription>
             <div className="pt-4">
               <div className="flex justify-between items-center mb-1">
@@ -111,7 +145,7 @@ export default function ChecklistPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <Accordion type="multiple" defaultValue={['item-0', 'item-1']} className="w-full">
+            <Accordion type="multiple" defaultValue={['item-0']} className="w-full">
               {checklistData.map((group, index) => (
                 <AccordionItem value={`item-${index}`} key={group.title}>
                   <AccordionTrigger className="text-lg font-semibold hover:no-underline">
@@ -134,6 +168,18 @@ export default function ChecklistPage() {
                           </Label>
                         </div>
                       ))}
+                      <div className="flex items-center gap-2 pt-4">
+                        <Input 
+                          placeholder="Add a new task..."
+                          value={newTaskInputs[group.title] || ''}
+                          onChange={(e) => handleNewTaskInputChange(group.title, e.target.value)}
+                          onKeyPress={(e) => e.key === 'Enter' && handleAddTask(group.title)}
+                        />
+                        <Button onClick={() => handleAddTask(group.title)} size="sm">
+                          <PlusCircle className="h-4 w-4 mr-2" />
+                          Add Task
+                        </Button>
+                      </div>
                     </div>
                   </AccordionContent>
                 </AccordionItem>
