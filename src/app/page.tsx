@@ -1,6 +1,6 @@
 
 'use client';
-import { Award, Globe, Briefcase, FilePenLine } from 'lucide-react';
+import { Award, Globe, Briefcase, FilePenLine, ArrowRight } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -33,16 +33,16 @@ export default function Home() {
     { icon: <ListChecks size={24} className="text-foreground" />, name: 'Planner', slug: 'wedding-planner' },
     { icon: <Gift size={24} className="text-foreground" />, name: 'Gifts', slug: 'gifts' },
     { icon: <Mail size={24} className="text-foreground" />, name: 'Invites', slug: 'invitations' },
-    { icon: <Sparkles size={24} className="text-foreground" />, name: 'More', slug: 'more' },
+    { icon: <ArrowRight size={24} className="text-foreground" />, name: 'See all', slug: '' },
 ];
 
   return (
     <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:container">
-        <main className="md:space-y-10 md:py-6">
+        <main className="space-y-6 md:space-y-10 md:py-6">
           <Carousel 
-              className="w-full md:px-0"
+              className="w-full"
               opts={{
                 align: "center",
                 loop: true,
@@ -51,14 +51,14 @@ export default function Home() {
               onMouseEnter={plugin.current.stop}
               onMouseLeave={plugin.current.reset}
           >
-            <CarouselContent className="-ml-2 md:-ml-4">
-                <CarouselItem className="pl-2 md:pl-4">
+            <CarouselContent className="-ml-2 md:-ml-0">
+                <CarouselItem className="pl-2 md:pl-0">
                   <Link href="/store">
                     <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                           <Image
-                            src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
+                            src="https://placehold.co/800x350.png"
                             alt="Bride Deals"
                             width={800}
                             height={350}
@@ -70,13 +70,13 @@ export default function Home() {
                     </div>
                   </Link>
                 </CarouselItem>
-                <CarouselItem className="pl-2 md:pl-4">
+                <CarouselItem className="pl-2 md:pl-0">
                   <Link href="/inspirations/blog">
                     <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
-                            src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
+                            src="https://placehold.co/800x350.png"
                             alt="Bride Market"
                             width={800}
                             height={350}
@@ -88,13 +88,13 @@ export default function Home() {
                     </div>
                   </Link>
                 </CarouselItem>
-                <CarouselItem className="pl-2 md:pl-4">
+                <CarouselItem className="pl-2 md:pl-0">
                   <Link href="/vendors">
                     <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
                         <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
                            <Image
-                            src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
+                            src="https://placehold.co/800x350.png"
                             alt="Hilda by Bride"
                             width={800}
                             height={350}
@@ -111,7 +111,7 @@ export default function Home() {
             <CarouselNext className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
           </Carousel>
           
-          <div className="p-4 md:px-0">
+          <div className="px-4 md:px-0">
              <Card>
                 <CardContent className="p-4 grid grid-cols-2 gap-4">
                   <Link href="/weddingsite" className="flex items-start space-x-3 cursor-pointer p-2 hover:bg-muted rounded-lg">
@@ -157,7 +157,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-4 gap-4 text-center md:grid-cols-8">
                 {vendorCategories.map((item) => (
-                    <Link href={`/vendors/${item.slug}`} key={item.slug}>
+                    <Link href={item.slug ? `/vendors/${item.slug}`: '/vendors'} key={item.name}>
                       <div className="flex flex-col items-center space-y-2">
                           <div className="bg-muted rounded-lg p-3 w-14 h-14 flex items-center justify-center">{item.icon}</div>
                           <span className="text-xs mt-1">{item.name}</span>
