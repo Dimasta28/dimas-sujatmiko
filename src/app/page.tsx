@@ -212,15 +212,15 @@ export default function Home() {
                                              <Heart size={16} className="text-primary" />
                                           </Button>
                                        </div>
-                                       <div className="p-3 space-y-1">
-                                            <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
-                                            <p className="text-xs text-muted-foreground">{vendor.category}</p>
-                                            <div className="flex items-center text-xs text-muted-foreground">
-                                                <MapPin size={12} className="mr-1" /> {vendor.location}
+                                       <div className="p-2 md:p-3 space-y-0.5 md:space-y-1">
+                                            <h3 className="font-bold truncate text-[11px] md:text-sm">{vendor.name}</h3>
+                                            <p className="text-[10px] md:text-xs text-muted-foreground">{vendor.category}</p>
+                                            <div className="flex items-center text-[10px] md:text-xs text-muted-foreground">
+                                                <MapPin size={10} className="mr-1" /> {vendor.location}
                                             </div>
-                                            <div className="flex items-center pt-1">
-                                                <Star size={14} className="text-yellow-500 fill-current" />
-                                                <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
+                                            <div className="flex items-center pt-0.5 md:pt-1">
+                                                <Star size={12} className="text-yellow-500 fill-current" />
+                                                <span className="text-[10px] md:text-xs font-semibold ml-1">{vendor.rating}</span>
                                             </div>
                                        </div>
                                     </CardContent>
