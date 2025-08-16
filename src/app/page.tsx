@@ -172,7 +172,7 @@ export default function Home() {
             <h2 className="font-bold text-lg">Find Vendors</h2>
             <div className="grid grid-cols-4 gap-4 text-center md:grid-cols-8">
                 {vendorCategories.map((item) => (
-                    <Link href={`/${item.slug}`} key={item.name}>
+                    <Link href={`/vendors/${item.slug}`} key={item.name}>
                       <div className="flex flex-col items-center space-y-2">
                           <div className="bg-muted rounded-lg p-3 w-14 h-14 flex items-center justify-center">{item.icon}</div>
                           <span className="text-xs mt-1 text-center">{item.name}</span>
@@ -203,7 +203,7 @@ export default function Home() {
                 >
                     <CarouselContent className="ml-4">
                         {vendors.map((vendor, index) => (
-                            <CarouselItem key={index} className="pl-1 basis-2/5">
+                            <CarouselItem key={index} className="basis-2/5">
                                 <Card className="overflow-hidden rounded-lg shadow-sm h-full">
                                     <CardContent className="p-0">
                                        <div className="relative">
@@ -213,14 +213,14 @@ export default function Home() {
                                           </Button>
                                        </div>
                                        <div className="p-2 space-y-0.5">
-                                            <h3 className="font-bold truncate text-[11px]">{vendor.name}</h3>
-                                            <p className="text-[10px] text-muted-foreground">{vendor.category}</p>
-                                            <div className="flex items-center text-[10px] text-muted-foreground">
+                                            <h3 className="font-bold truncate text-xs">{vendor.name}</h3>
+                                            <p className="text-[11px] text-muted-foreground">{vendor.category}</p>
+                                            <div className="flex items-center text-[11px] text-muted-foreground">
                                                 <MapPin size={10} className="mr-1" /> {vendor.location}
                                             </div>
                                             <div className="flex items-center pt-0.5">
                                                 <Star size={12} className="text-yellow-500 fill-current" />
-                                                <span className="text-[10px] font-semibold ml-1">{vendor.rating}</span>
+                                                <span className="text-[11px] font-semibold ml-1">{vendor.rating}</span>
                                             </div>
                                        </div>
                                     </CardContent>
