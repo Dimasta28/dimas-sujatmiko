@@ -104,11 +104,6 @@ export default function DealsPage() {
                                         className="w-full h-full object-cover"
                                         data-ai-hint="wedding deals promotion"
                                       />
-                                       <div className="absolute inset-0 bg-black bg-opacity-10 flex flex-col items-start justify-center p-6">
-                                         <h2 className="text-foreground font-bold text-2xl md:text-3xl">Bride<span className="text-yellow-500">deals</span></h2>
-                                         <p className="text-gray-700 text-md md:text-lg mt-1">Produk & Jasa Pernikahan Serba Untung!</p>
-                                         <Button className="mt-4 bg-yellow-400 text-black hover:bg-yellow-500 rounded-full text-xs md:text-sm">Cari Deals Sekarang!</Button>
-                                      </div>
                                     </CardContent>
                                   </Card>
                                 </div>

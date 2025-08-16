@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -164,11 +164,6 @@ export default function AllInclusivePackagePage() {
                                         className="w-full h-full object-cover"
                                         data-ai-hint="wedding deals promotion"
                                       />
-                                       <div className="absolute inset-0 bg-black bg-opacity-10 flex flex-col items-start justify-center p-6">
-                                         <h2 className="text-foreground font-bold text-2xl md:text-3xl">Bride<span className="text-yellow-500">deals</span></h2>
-                                         <p className="text-gray-700 text-md md:text-lg mt-1">Produk & Jasa Pernikahan Serba Untung!</p>
-                                         <Button className="mt-4 bg-yellow-400 text-black hover:bg-yellow-500 rounded-full text-xs md:text-sm">Cari Deals Sekarang!</Button>
-                                      </div>
                                     </CardContent>
                                   </Card>
                                 </div>
@@ -187,12 +182,6 @@ export default function AllInclusivePackagePage() {
                                         className="w-full h-full object-cover"
                                         data-ai-hint="wedding exhibition"
                                       />
-                                       <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-white p-6 text-center">
-                                          <p className="text-xs tracking-widest">The Leading Wedding Exhibition in Indonesia</p>
-                                          <h2 className="font-bold text-3xl md:text-5xl mt-2">Bride<span className="font-light">market</span></h2>
-                                          <p className="text-lg md:text-2xl mt-4">4 – 7 SEPT 2025</p>
-                                          <p className="text-sm md:text-lg">Hall 3 - 3A, ICE BSD</p>
-                                       </div>
                                     </CardContent>
                                   </Card>
                                 </div>
@@ -211,11 +200,6 @@ export default function AllInclusivePackagePage() {
                                         className="w-full h-full object-cover"
                                         data-ai-hint="wedding planning service"
                                       />
-                                        <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-end justify-center text-right p-6 text-white">
-                                            <h2 className="font-bold text-2xl md:text-3xl">hilda</h2>
-                                            <p className="text-sm md:text-md">by Bride</p>
-                                            <p className="text-lg md:text-2xl mt-4 max-w-xs">Wujudkan Perayaan Pernikahan Impianmu bersama Hilda by Bride</p>
-                                        </div>
                                     </CardContent>
                                   </Card>
                                 </div>
