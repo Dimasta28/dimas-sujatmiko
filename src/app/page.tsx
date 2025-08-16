@@ -203,7 +203,7 @@ export default function Home() {
                 >
                     <CarouselContent className="ml-4">
                         {vendors.map((vendor, index) => (
-                            <CarouselItem key={index} className="basis-2/5">
+                            <CarouselItem key={index} className="basis-2/5 pl-2">
                                 <Card className="overflow-hidden rounded-lg shadow-sm h-full">
                                     <CardContent className="p-0">
                                        <div className="relative">
@@ -213,14 +213,14 @@ export default function Home() {
                                           </Button>
                                        </div>
                                        <div className="p-2 space-y-0.5">
-                                            <h3 className="font-bold truncate text-xs">{vendor.name}</h3>
-                                            <p className="text-[11px] text-muted-foreground">{vendor.category}</p>
-                                            <div className="flex items-center text-[11px] text-muted-foreground">
+                                            <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
+                                            <p className="text-xs text-muted-foreground">{vendor.category}</p>
+                                            <div className="flex items-center text-xs text-muted-foreground">
                                                 <MapPin size={10} className="mr-1" /> {vendor.location}
                                             </div>
                                             <div className="flex items-center pt-0.5">
                                                 <Star size={12} className="text-yellow-500 fill-current" />
-                                                <span className="text-[11px] font-semibold ml-1">{vendor.rating}</span>
+                                                <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
                                             </div>
                                        </div>
                                     </CardContent>
