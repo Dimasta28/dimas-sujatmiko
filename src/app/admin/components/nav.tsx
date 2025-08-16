@@ -30,7 +30,12 @@ export function AdminNav() {
     const [openCollapsible, setOpenCollapsible] = useState<string | null>(null);
     
     React.useEffect(() => {
-        const activeItem = navItems.find(item => 'subItems' in item && item.subItems.some(sub => pathname.startsWith(sub.href)));
+        const activeItem = navItems.find(item => {
+            if ('subItems' in item && item.subItems) {
+                return item.subItems.some(sub => pathname.startsWith(sub.href));
+            }
+            return false;
+        });
         if (activeItem) {
             setOpenCollapsible(activeItem.label);
         }
@@ -72,7 +77,7 @@ export function AdminNav() {
                 ) : (
                     <Link
                         key={item.label}
-                        href={item.href}
+                        href={item.href!}
                         className={cn(
                             'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
                             { 'bg-muted text-primary': pathname === item.href }
