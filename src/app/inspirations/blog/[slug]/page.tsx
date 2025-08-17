@@ -192,35 +192,31 @@ export default function BlogDetailPage() {
                             />
                         </Card>
                         
+                        {article.galleryImages && article.galleryImages.length > 0 && (
+                            <div className="mb-12">
+                                <h2 className="text-2xl font-bold mb-4">Photo Gallery</h2>
+                                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                    {article.galleryImages.map((photo, index) => (
+                                        <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
+                                            <Image
+                                                src={photo.src}
+                                                alt={photo.alt}
+                                                width={600}
+                                                height={400}
+                                                className="w-full h-full object-cover aspect-[3/2] hover:scale-105 transition-transform duration-300"
+                                                data-ai-hint={photo.hint}
+                                            />
+                                        </Card>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
                         <div className="prose max-w-none text-foreground/80 space-y-6">
                             {article.content.map((paragraph, index) => (
                                 <p key={index}>{paragraph}</p>
                             ))}
                         </div>
-
-                        {article.galleryImages && article.galleryImages.length > 0 && (
-                            <>
-                                <Separator className="my-12" />
-                                <div className="space-y-4">
-                                    <h2 className="text-2xl font-bold">Photo Gallery</h2>
-                                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                                        {article.galleryImages.map((photo, index) => (
-                                            <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                                                <Image
-                                                    src={photo.src}
-                                                    alt={photo.alt}
-                                                    width={600}
-                                                    height={400}
-                                                    className="w-full h-full object-cover aspect-[3/2] hover:scale-105 transition-transform duration-300"
-                                                    data-ai-hint={photo.hint}
-                                                />
-                                            </Card>
-                                        ))}
-                                    </div>
-                                </div>
-                            </>
-                        )}
-
 
                         <Separator className="my-8" />
                         
