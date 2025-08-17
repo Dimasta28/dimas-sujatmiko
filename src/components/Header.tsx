@@ -13,7 +13,7 @@ const topNavLinks = [
   { name: 'Inspirasi', href: '/inspirations' },
   { name: 'Vendor', href: '/vendors' },
   { name: 'Organizer', href: '/organizer' },
-  { name: 'Event', href: '#' },
+  { name: 'Event', href: '/inspirations/events' },
   { name: 'Blog', href: '/inspirations/blog' },
 ];
 

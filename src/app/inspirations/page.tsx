@@ -58,7 +58,7 @@ const allArticles = [
 const tabs = [
     { name: 'Blog', href: '/inspirations/blog' },
     { name: 'Inspirations', href: '/inspirations' },
-    { name: 'Events', href: '#' },
+    { name: 'Events', href: '/inspirations/events' },
 ];
 
 const filterOptions = ['All Articles', 'Real Weddings', 'Wedding Ideas', 'Pre-Weddings'];
