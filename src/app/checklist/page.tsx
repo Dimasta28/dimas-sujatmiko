@@ -8,11 +8,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Header } from '@/components/Header';
-import { ListChecks, PlusCircle } from 'lucide-react';
+import { ListChecks, PlusCircle, ArrowLeft } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from '@/components/ui/dialog';
+import Link from 'next/link';
 
 const initialChecklistData = [
   {
