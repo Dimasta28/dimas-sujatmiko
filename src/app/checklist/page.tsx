@@ -11,6 +11,7 @@ import { Header } from '@/components/Header';
 import Link from 'next/link';
 import { Home as HomeIcon, Users, Store, Heart, User, ListChecks, PlusCircle, DollarSign } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const initialChecklistData = [
   {
@@ -128,66 +129,92 @@ export default function ChecklistPage() {
     <div className="bg-background text-foreground min-h-screen">
       <Header />
       <main className="p-4 md:p-8 container mx-auto">
-        <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle className="flex items-center text-3xl font-bold">
-              <ListChecks className="mr-3 h-8 w-8 text-primary" />
-              Wedding Checklist
-            </CardTitle>
-            <CardDescription className="pt-2">
-              Your personalized guide to planning the perfect day. Track your progress, and add your own tasks.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="pt-4">
-              <div className="flex justify-between items-center mb-1">
-                <span className="text-sm font-medium text-muted-foreground">{completedTasks} of {totalTasks} tasks completed</span>
-                <span className="text-sm font-bold text-primary">{Math.round(progress)}%</span>
-              </div>
-              <Progress value={progress} className="h-2" />
+        <Tabs defaultValue="checklist" className="w-full">
+            <div className="flex justify-center">
+                <TabsList>
+                    <TabsTrigger value="checklist">Checklist</TabsTrigger>
+                    <TabsTrigger value="budgeting">Budgeting</TabsTrigger>
+                </TabsList>
             </div>
-            <Accordion type="multiple" defaultValue={['item-0']} className="w-full mt-4">
-              {checklistData.map((group, index) => (
-                <AccordionItem value={`item-${index}`} key={group.title}>
-                  <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-                    {group.title}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-4">
-                      {group.tasks.map(task => (
-                        <div key={task.id} className="flex items-center space-x-3">
-                          <Checkbox 
-                            id={task.id} 
-                            checked={!!checkedTasks[task.id]}
-                            onCheckedChange={(checked) => handleCheckedChange(task.id, !!checked)}
-                          />
-                          <Label 
-                            htmlFor={task.id}
-                            className={`text-base font-normal ${checkedTasks[task.id] ? 'text-muted-foreground line-through' : ''}`}
-                          >
-                            {task.label}
-                          </Label>
-                        </div>
-                      ))}
-                      <div className="flex items-center gap-2 pt-4">
-                        <Input 
-                          placeholder="Add a new task..."
-                          value={newTaskInputs[group.title] || ''}
-                          onChange={(e) => handleNewTaskInputChange(group.title, e.target.value)}
-                          onKeyPress={(e) => e.key === 'Enter' && handleAddTask(group.title)}
-                        />
-                        <Button onClick={() => handleAddTask(group.title)} size="sm">
-                          <PlusCircle className="h-4 w-4 mr-2" />
-                          Add Task
-                        </Button>
+            <TabsContent value="checklist">
+                <Card className="shadow-lg mt-4">
+                  <CardHeader>
+                    <CardTitle className="flex items-center text-3xl font-bold">
+                      <ListChecks className="mr-3 h-8 w-8 text-primary" />
+                      Wedding Checklist
+                    </CardTitle>
+                    <CardDescription className="pt-2">
+                      Your personalized guide to planning the perfect day. Track your progress, and add your own tasks.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="pt-4">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-sm font-medium text-muted-foreground">{completedTasks} of {totalTasks} tasks completed</span>
+                        <span className="text-sm font-bold text-primary">{Math.round(progress)}%</span>
                       </div>
+                      <Progress value={progress} className="h-2" />
                     </div>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </CardContent>
-        </Card>
+                    <Accordion type="multiple" defaultValue={['item-0']} className="w-full mt-4">
+                      {checklistData.map((group, index) => (
+                        <AccordionItem value={`item-${index}`} key={group.title}>
+                          <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                            {group.title}
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className="space-y-4">
+                              {group.tasks.map(task => (
+                                <div key={task.id} className="flex items-center space-x-3">
+                                  <Checkbox 
+                                    id={task.id} 
+                                    checked={!!checkedTasks[task.id]}
+                                    onCheckedChange={(checked) => handleCheckedChange(task.id, !!checked)}
+                                  />
+                                  <Label 
+                                    htmlFor={task.id}
+                                    className={`text-base font-normal ${checkedTasks[task.id] ? 'text-muted-foreground line-through' : ''}`}
+                                  >
+                                    {task.label}
+                                  </Label>
+                                </div>
+                              ))}
+                              <div className="flex items-center gap-2 pt-4">
+                                <Input 
+                                  placeholder="Add a new task..."
+                                  value={newTaskInputs[group.title] || ''}
+                                  onChange={(e) => handleNewTaskInputChange(group.title, e.target.value)}
+                                  onKeyPress={(e) => e.key === 'Enter' && handleAddTask(group.title)}
+                                />
+                                <Button onClick={() => handleAddTask(group.title)} size="sm">
+                                  <PlusCircle className="h-4 w-4 mr-2" />
+                                  Add Task
+                                </Button>
+                              </div>
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      ))}
+                    </Accordion>
+                  </CardContent>
+                </Card>
+            </TabsContent>
+            <TabsContent value="budgeting">
+                <Card className="shadow-lg mt-4">
+                    <CardHeader>
+                        <CardTitle className="flex items-center text-3xl font-bold">
+                            <DollarSign className="mr-3 h-8 w-8 text-primary" />
+                            Wedding Budget
+                        </CardTitle>
+                        <CardDescription>
+                            Manage your wedding expenses and stay on track.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">Budgeting tools and features are coming soon!</p>
+                    </CardContent>
+                </Card>
+            </TabsContent>
+        </Tabs>
       </main>
       <div className="pb-20 md:pb-0">
         <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
