@@ -87,12 +87,12 @@ const initialChecklistData = [
 ];
 
 const initialBudgetItems = [
-    { id: 'b1', category: 'Venue', estimated: 75000000, actual: 80000000 },
-    { id: 'b2', category: 'Catering (100 guests)', estimated: 50000000, actual: 55000000 },
-    { id: 'b3', category: 'Photography & Videography', estimated: 25000000, actual: 25000000 },
-    { id: 'b4', category: 'Wedding Attire', estimated: 20000000, actual: 22000000 },
-    { id: 'b5', category: 'Decorations & Flowers', estimated: 15000000, actual: 18000000 },
-    { id: 'b6', category: 'Entertainment', estimated: 10000000, actual: 10000000 },
+    { id: 'b1', category: 'Venue', estimated: 75000000 },
+    { id: 'b2', category: 'Catering (100 guests)', estimated: 50000000 },
+    { id: 'b3', category: 'Photography & Videography', estimated: 25000000 },
+    { id: 'b4', category: 'Wedding Attire', estimated: 20000000 },
+    { id: 'b5', category: 'Decorations & Flowers', estimated: 15000000 },
+    { id: 'b6', category: 'Entertainment', estimated: 10000000 },
 ];
 
 const COLORS = ['#FFC107', '#FF5722', '#8BC34A', '#2196F3', '#9C27B0', '#009688', '#E91E63'];
@@ -149,11 +149,6 @@ export default function ChecklistPage() {
   const totalTasks = allTasks.length;
   const completedTasks = Object.values(checkedTasks).filter(Boolean).length;
   const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
-
-  const handleBudgetChange = (id: string, field: 'estimated' | 'actual', value: string) => {
-    const numericValue = value === '' ? 0 : parseInt(value.replace(/[^0-9]/g, ''), 10);
-    setBudgetItems(items => items.map(item => item.id === id ? { ...item, [field]: numericValue } : item));
-  };
   
   const handleNewBudgetItemChange = (field: 'category' | 'estimated', value: string) => {
       setNewBudgetItem(prev => ({ ...prev, [field]: value }));
@@ -165,23 +160,14 @@ export default function ChecklistPage() {
         id: `b${Date.now()}`,
         category: newBudgetItem.category,
         estimated: parseInt(newBudgetItem.estimated.replace(/[^0-9]/g, ''), 10),
-        actual: 0
     };
     setBudgetItems(prev => [...prev, newItem]);
     setNewBudgetItem({ category: '', estimated: '' });
     setIsBudgetDialogOpen(false);
   };
 
-  const handleDeleteBudgetItem = (id: string) => {
-      setBudgetItems(items => items.filter(item => item.id !== id));
-  };
-
-  const { totalEstimated, totalActual } = useMemo(() => {
-    return budgetItems.reduce((acc, item) => {
-        acc.totalEstimated += item.estimated;
-        acc.totalActual += item.actual;
-        return acc;
-    }, { totalEstimated: 0, totalActual: 0 });
+  const totalEstimated = useMemo(() => {
+    return budgetItems.reduce((acc, item) => acc + item.estimated, 0);
   }, [budgetItems]);
 
   const formatCurrency = (value: number) => {
@@ -283,18 +269,6 @@ export default function ChecklistPage() {
                                     <p className="text-2xl font-bold">{formatCurrency(totalEstimated)}</p>
                                 </CardHeader>
                             </Card>
-                            <Card>
-                                <CardHeader>
-                                    <CardTitle className="text-sm font-medium text-muted-foreground">Total Spent</CardTitle>
-                                    <p className="text-2xl font-bold">{formatCurrency(totalActual)}</p>
-                                </CardHeader>
-                            </Card>
-                            <Card>
-                                <CardHeader>
-                                    <CardTitle className="text-sm font-medium text-muted-foreground">Remaining</CardTitle>
-                                    <p className={`text-2xl font-bold ${totalEstimated - totalActual < 0 ? 'text-destructive' : 'text-green-600'}`}>{formatCurrency(totalEstimated - totalActual)}</p>
-                                </CardHeader>
-                            </Card>
                         </div>
 
                          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
@@ -302,32 +276,17 @@ export default function ChecklistPage() {
                                  <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="w-[30%]">Category</TableHead>
+                                            <TableHead className="w-[60%]">Category</TableHead>
                                             <TableHead>Estimated</TableHead>
-                                            <TableHead>Actual</TableHead>
-                                            <TableHead className="hidden sm:table-cell">Difference</TableHead>
-                                            <TableHead><span className="sr-only">Actions</span></TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         {budgetItems.map(item => {
-                                            const difference = item.actual - item.estimated;
                                             return (
                                                 <TableRow key={item.id}>
                                                     <TableCell className="font-medium break-words">{item.category}</TableCell>
                                                     <TableCell>
-                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.estimated)} onChange={(e) => handleBudgetChange(item.id, 'estimated', e.target.value)} className="h-8 min-w-[80px]" />
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.actual)} onChange={(e) => handleBudgetChange(item.id, 'actual', e.target.value)} className="h-8 min-w-[80px]" />
-                                                    </TableCell>
-                                                    <TableCell className={`hidden sm:table-cell ${difference > 0 ? 'text-destructive' : 'text-green-600'}`}>
-                                                        {formatCurrency(difference)}
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        <Button variant="ghost" size="icon" onClick={() => handleDeleteBudgetItem(item.id)}>
-                                                            <Trash2 className="h-4 w-4 text-muted-foreground"/>
-                                                        </Button>
+                                                        {formatCurrency(item.estimated)}
                                                     </TableCell>
                                                 </TableRow>
                                             )
