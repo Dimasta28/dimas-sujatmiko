@@ -36,11 +36,11 @@ export default function Home() {
     { icon: <ArrowRight size={24} className="text-foreground" />, name: 'See all', slug: 'vendors' },
 ];
   const allVendors = [
-    { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
-    { name: 'The Ritz-Carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
-    { name: 'Axioo Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
-    { name: 'The Four Seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue', location: 'Bali, ID' },
-    { name: 'David Lee Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.8', image: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=600&h=400&fit=crop', hint: 'wedding photography session', location: 'Jakarta, ID' },
+    { name: 'Elois Wedding Planner', slug: 'elois-wedding-planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
+    { name: 'The Ritz-Carlton', slug: 'the-ritz-carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
+    { name: 'Axioo Photography', slug: 'axioo-photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
+    { name: 'The Four Seasons', slug: 'the-four-seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue', location: 'Bali, ID' },
+    { name: 'David Lee Photography', slug: 'david-lee-photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.8', image: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=600&h=400&fit=crop', hint: 'wedding photography session', location: 'Jakarta, ID' },
   ];
 
   const vendorsByCategory = allVendors.reduce((acc, vendor) => {
@@ -204,27 +204,29 @@ export default function Home() {
                     <CarouselContent className="ml-4 md:ml-0">
                         {vendors.map((vendor, index) => (
                             <CarouselItem key={index} className="basis-2/5 pl-2 md:basis-1/4 lg:basis-1/5">
-                                <Card className="overflow-hidden rounded-lg shadow-sm h-full">
-                                    <CardContent className="p-0">
-                                       <div className="relative">
-                                          <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
-                                           <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
-                                             <Heart size={16} className="text-primary" />
-                                          </Button>
-                                       </div>
-                                       <div className="p-2 space-y-0.5">
-                                            <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
-                                            <p className="text-xs text-muted-foreground">{vendor.category}</p>
-                                            <div className="flex items-center text-xs text-muted-foreground">
-                                                <MapPin size={10} className="mr-1" /> {vendor.location}
-                                            </div>
-                                            <div className="flex items-center pt-0.5">
-                                                <Star size={12} className="text-yellow-500 fill-current" />
-                                                <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
-                                            </div>
-                                       </div>
-                                    </CardContent>
-                                </Card>
+                                <Link href={`/vendors/detail/${vendor.slug}`}>
+                                    <Card className="overflow-hidden rounded-lg shadow-sm h-full">
+                                        <CardContent className="p-0">
+                                        <div className="relative">
+                                            <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
+                                            <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
+                                                <Heart size={16} className="text-primary" />
+                                            </Button>
+                                        </div>
+                                        <div className="p-2 space-y-0.5">
+                                                <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
+                                                <p className="text-xs text-muted-foreground">{vendor.category}</p>
+                                                <div className="flex items-center text-xs text-muted-foreground">
+                                                    <MapPin size={10} className="mr-1" /> {vendor.location}
+                                                </div>
+                                                <div className="flex items-center pt-0.5">
+                                                    <Star size={12} className="text-yellow-500 fill-current" />
+                                                    <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
+                                                </div>
+                                        </div>
+                                        </CardContent>
+                                    </Card>
+                                </Link>
                             </CarouselItem>
                         ))}
                     </CarouselContent>

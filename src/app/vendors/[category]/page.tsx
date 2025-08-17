@@ -11,11 +11,11 @@ import { Input } from "@/components/ui/input";
 import { useParams } from "next/navigation";
 
 const allVendors = [
-    { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
-    { name: 'The Ritz-Carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
-    { name: 'Axioo Photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
-    { name: 'Adhika Catering', category: 'Catering', categorySlug: 'catering', rating: '4.8', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&h=400&fit=crop', hint: 'wedding catering food', location: 'Surabaya, ID' },
-    { name: 'The Four Seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue', location: 'Bali, ID' },
+    { name: 'Elois Wedding Planner', slug: 'elois-wedding-planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
+    { name: 'The Ritz-Carlton', slug: 'the-ritz-carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
+    { name: 'Axioo Photography', slug: 'axioo-photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
+    { name: 'Adhika Catering', slug: 'adhika-catering', category: 'Catering', categorySlug: 'catering', rating: '4.8', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&h=400&fit=crop', hint: 'wedding catering food', location: 'Surabaya, ID' },
+    { name: 'The Four Seasons', slug: 'the-four-seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue', location: 'Bali, ID' },
 ];
 
 const categoryNames: { [key: string]: string } = {
@@ -65,27 +65,29 @@ export default function VendorCategoryPage() {
             
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {vendors.map((vendor, index) => (
-                <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                  <CardContent className="p-0">
-                    <div className="relative">
-                      <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="w-full h-auto object-cover aspect-[4/3]" data-ai-hint={vendor.hint}/>
-                      <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
-                         <Heart size={16} className="text-primary" />
-                      </Button>
-                    </div>
-                    <div className="p-3">
-                      <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
-                      <p className="text-xs text-muted-foreground">{vendor.category}</p>
-                       <div className="flex items-center text-xs text-muted-foreground mt-1">
-                         <MapPin size={12} className="mr-1" /> {vendor.location}
-                       </div>
-                      <div className="flex items-center mt-2">
-                        <Star size={14} className="text-yellow-500 fill-current" />
-                        <span className="text-xs ml-1 font-bold">{vendor.rating}</span>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                <Link key={index} href={`/vendors/detail/${vendor.slug}`}>
+                    <Card className="overflow-hidden rounded-lg shadow-sm h-full">
+                    <CardContent className="p-0">
+                        <div className="relative">
+                        <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="w-full h-auto object-cover aspect-[4/3]" data-ai-hint={vendor.hint}/>
+                        <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
+                            <Heart size={16} className="text-primary" />
+                        </Button>
+                        </div>
+                        <div className="p-3">
+                        <h3 className="font-bold text-sm truncate">{vendor.name}</h3>
+                        <p className="text-xs text-muted-foreground">{vendor.category}</p>
+                        <div className="flex items-center text-xs text-muted-foreground mt-1">
+                            <MapPin size={12} className="mr-1" /> {vendor.location}
+                        </div>
+                        <div className="flex items-center mt-2">
+                            <Star size={14} className="text-yellow-500 fill-current" />
+                            <span className="text-xs ml-1 font-bold">{vendor.rating}</span>
+                        </div>
+                        </div>
+                    </CardContent>
+                    </Card>
+                </Link>
               ))}
             </div>
             {vendors.length === 0 && (
