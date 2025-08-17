@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
+import Link from 'next/link';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -138,6 +139,13 @@ export default function InspirationsAdminPage() {
               Export
             </span>
           </Button>
+          <Link href="/admin/inspirations/categories">
+             <Button size="sm" variant="outline" className="h-7 gap-1">
+                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                Manage Categories
+                </span>
+            </Button>
+          </Link>
           <Dialog open={isAddDialogOpen} onOpenChange={setAddDialogOpen}>
             <DialogTrigger asChild>
               <Button size="sm" className="h-7 gap-1">
