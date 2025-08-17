@@ -34,22 +34,25 @@ import {
 // Mock data for banners
 const banners = [
   {
-    image: 'https://placehold.co/720x300.png',
+    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=720&h=300&fit=crop',
     title: 'Bride Deals',
     page: 'Home, Store, Inspirations',
     status: 'Active',
+    hint: 'wedding deals',
   },
   {
-    image: 'https://placehold.co/720x300.png',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=720&h=300&fit=crop',
     title: 'Bride Market',
     page: 'Home, Store, Inspirations',
     status: 'Active',
+    hint: 'wedding exhibition',
   },
   {
-    image: 'https://placehold.co/720x300.png',
+    image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=720&h=300&fit=crop',
     title: 'Hilda by Bride',
     page: 'Home, Store, Inspirations',
     status: 'Draft',
+    hint: 'wedding planning',
   },
 ];
 
@@ -112,7 +115,7 @@ export default function BannersPage() {
                         height="300"
                         src={banner.image}
                         width="720"
-                        data-ai-hint="banner image"
+                        data-ai-hint={banner.hint}
                       />
                     </TableCell>
                     <TableCell className="font-medium">

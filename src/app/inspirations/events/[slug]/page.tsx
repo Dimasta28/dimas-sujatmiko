@@ -19,8 +19,8 @@ const allEventsData = {
         image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&h=600&fit=crop',
         hint: 'wedding exhibition hall',
         description: 'Pameran pernikahan terbesar di Indonesia kembali hadir! Temukan lebih dari 500 vendor pernikahan terbaik dari berbagai kategori, mulai dari venue, katering, dekorasi, hingga fotografi. Dapatkan inspirasi, konsultasi gratis, dan penawaran eksklusif yang hanya bisa Anda temukan di sini. Jangan lewatkan kesempatan untuk merencanakan pernikahan impian Anda bersama para ahli di industri ini.',
-        floorPlanImage: 'https://placehold.co/1200x800.png',
-        floorPlanHint: 'exhibition floor plan',
+        floorPlanImage: 'https://images.unsplash.com/photo-1614995168902-ab161313396c?q=80&w=1200&h=800&fit=crop',
+        floorPlanHint: 'convention floor plan',
         vendors: ['Axioo Photography', 'The Ritz-Carlton', 'Adhika Catering', 'Elois Wedding Planner', 'Suryanto Decoration', 'The Wedding Gown']
     },
     'wedding-expo-surabaya': {
@@ -31,8 +31,8 @@ const allEventsData = {
         image: 'https://images.unsplash.com/photo-1542119776-6819973229b4?q=80&w=1200&h=600&fit=crop',
         hint: 'wedding expo',
         description: 'Jangan lewatkan pameran pernikahan terbesar di Surabaya. Dapatkan diskon eksklusif dan berbagai penawaran menarik lainnya dari vendor-vendor terkemuka di Jawa Timur.',
-        floorPlanImage: 'https://placehold.co/1200x800.png',
-        floorPlanHint: 'exhibition floor plan',
+        floorPlanImage: 'https://images.unsplash.com/photo-1614995168902-ab161313396c?q=80&w=1200&h=800&fit=crop',
+        floorPlanHint: 'convention floor plan',
         vendors: ['Java Paragon Hotel', 'David Lee Photography', 'Surabaya Catering Services', 'Royal Decor']
     },
     'bali-wedding-fair': {
@@ -43,8 +43,8 @@ const allEventsData = {
         image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=1200&h=600&fit=crop',
         hint: 'bali wedding fair',
         description: 'Temukan inspirasi untuk pernikahan impianmu di Bali. Konsultasi langsung dengan vendor-vendor pernikahan ternama yang ahli dalam menciptakan pernikahan destinasi yang tak terlupakan.',
-        floorPlanImage: 'https://placehold.co/1200x800.png',
-        floorPlanHint: 'exhibition floor plan',
+        floorPlanImage: 'https://images.unsplash.com/photo-1614995168902-ab161313396c?q=80&w=1200&h=800&fit=crop',
+        floorPlanHint: 'convention floor plan',
         vendors: ['The Four Seasons', 'Bali Signature', 'Gourmet Catering Bali', 'Bloom Decoration']
     }
 };
@@ -164,4 +164,3 @@ export default function EventDetailPage() {
         </div>
     );
 }
-

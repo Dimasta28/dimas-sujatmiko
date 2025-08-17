@@ -89,7 +89,7 @@ export default function DealsPage() {
                     </div>
                 </header>
 
-                <main className="space-y-4 pt-2 md:py-6">
+                <main className="space-y-4 pt-0 md:py-6">
                     <Carousel 
                         className="w-full"
                         opts={{ align: "center", loop: true }}
@@ -104,7 +104,7 @@ export default function DealsPage() {
                                   <Card className="overflow-hidden rounded-lg">
                                     <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
                                       <Image
-                                        src="https://placehold.co/800x350.png"
+                                        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
                                         alt="Bride Deals"
                                         width={800}
                                         height={350}

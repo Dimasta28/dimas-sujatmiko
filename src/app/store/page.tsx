@@ -98,7 +98,7 @@ export default function StorePage() {
     <div className="bg-background text-foreground min-h-screen">
        <Header />
       <div className="font-body">
-        <main className="space-y-6 pt-2 md:py-6">
+        <main className="space-y-6 pt-0 md:py-6">
             <Carousel 
                 className="w-full"
                 opts={{
@@ -116,7 +116,7 @@ export default function StorePage() {
                           <Card className="overflow-hidden rounded-lg">
                             <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
                               <Image
-                                src="https://placehold.co/800x350.png"
+                                src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
                                 alt="Bride Deals"
                                 width={800}
                                 height={350}
@@ -134,7 +134,7 @@ export default function StorePage() {
                           <Card className="overflow-hidden rounded-lg">
                             <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
                                <Image
-                                src="https://placehold.co/800x350.png"
+                                src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
                                 alt="Bride Market"
                                 width={800}
                                 height={350}
@@ -152,7 +152,7 @@ export default function StorePage() {
                           <Card className="overflow-hidden rounded-lg">
                             <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
                                <Image
-                                src="https://placehold.co/800x350.png"
+                                src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
                                 alt="Hilda by Bride"
                                 width={800}
                                 height={350}
