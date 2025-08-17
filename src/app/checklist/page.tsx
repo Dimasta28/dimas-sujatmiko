@@ -183,6 +183,13 @@ export default function ChecklistPage() {
       <main className="px-0 md:px-4">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="sticky top-0 z-10 bg-background md:static">
+             <header className="flex items-center p-4 border-b md:hidden">
+                <Link href="/">
+                    <ArrowLeft className="h-6 w-6" />
+                </Link>
+                <h1 className="text-lg font-semibold mx-auto">Wedding Checklist</h1>
+                 <div className="w-6"/>
+            </header>
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="checklist">Checklist</TabsTrigger>
               <TabsTrigger value="budgeting">Budgeting</TabsTrigger>
