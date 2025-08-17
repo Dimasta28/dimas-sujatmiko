@@ -13,6 +13,15 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 const initialChecklistData = [
   {
@@ -97,6 +106,8 @@ export default function ChecklistPage() {
 
   const [budgetItems, setBudgetItems] = useState(initialBudgetItems);
   const [newBudgetItem, setNewBudgetItem] = useState({ category: '', estimated: '' });
+  const [isBudgetDialogOpen, setIsBudgetDialogOpen] = useState(false);
+
 
   const handleCheckedChange = (taskId: string, checked: boolean) => {
     setCheckedTasks(prev => ({
@@ -158,6 +169,7 @@ export default function ChecklistPage() {
     };
     setBudgetItems(prev => [...prev, newItem]);
     setNewBudgetItem({ category: '', estimated: '' });
+    setIsBudgetDialogOpen(false);
   };
 
   const handleDeleteBudgetItem = (id: string) => {
@@ -322,10 +334,40 @@ export default function ChecklistPage() {
                                         })}
                                     </TableBody>
                                 </Table>
-                                <div className="flex flex-col sm:flex-row items-center gap-2 mt-4">
-                                    <Input placeholder="New Category" value={newBudgetItem.category} onChange={(e) => handleNewBudgetItemChange('category', e.target.value)} />
-                                    <Input placeholder="Estimated Cost" value={newBudgetItem.estimated} onChange={(e) => handleNewBudgetItemChange('estimated', e.target.value)} />
-                                    <Button onClick={handleAddBudgetItem} className="w-full sm:w-auto"><PlusCircle className="h-4 w-4" /></Button>
+                                <div className="flex justify-end mt-4">
+                                  <Dialog open={isBudgetDialogOpen} onOpenChange={setIsBudgetDialogOpen}>
+                                    <DialogTrigger asChild>
+                                      <Button>
+                                        <PlusCircle className="mr-2 h-4 w-4" />
+                                        Add Budget Item
+                                      </Button>
+                                    </DialogTrigger>
+                                    <DialogContent className="sm:max-w-[425px]">
+                                      <DialogHeader>
+                                        <DialogTitle>Add New Budget Item</DialogTitle>
+                                        <DialogDescription>
+                                          Enter the details for your new budget category. Click save when you're done.
+                                        </DialogDescription>
+                                      </DialogHeader>
+                                      <div className="grid gap-4 py-4">
+                                        <div className="grid grid-cols-4 items-center gap-4">
+                                          <Label htmlFor="category" className="text-right">
+                                            Category
+                                          </Label>
+                                          <Input id="category" value={newBudgetItem.category} onChange={(e) => handleNewBudgetItemChange('category', e.target.value)} className="col-span-3" />
+                                        </div>
+                                        <div className="grid grid-cols-4 items-center gap-4">
+                                          <Label htmlFor="estimated" className="text-right">
+                                            Estimated Cost
+                                          </Label>
+                                          <Input id="estimated" value={newBudgetItem.estimated} onChange={(e) => handleNewBudgetItemChange('estimated', e.target.value)} className="col-span-3" />
+                                        </div>
+                                      </div>
+                                      <DialogFooter>
+                                        <Button onClick={handleAddBudgetItem} type="submit">Save changes</Button>
+                                      </DialogFooter>
+                                    </DialogContent>
+                                  </Dialog>
                                 </div>
                             </div>
                             <div className="lg:col-span-2">
