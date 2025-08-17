@@ -17,6 +17,7 @@ const tabs = [
 // Mock data for events
 const events = [
     {
+        slug: 'bridestory-market-2025',
         title: 'Bridestory Market 2025',
         date: '4 - 7 September 2025',
         location: 'ICE BSD Hall 3-3A',
@@ -25,6 +26,7 @@ const events = [
         description: 'Pameran pernikahan terbesar di Indonesia kembali hadir! Temukan lebih dari 500 vendor pernikahan terbaik dari berbagai kategori.'
     },
     {
+        slug: 'wedding-expo-surabaya',
         title: 'Wedding Expo Surabaya',
         date: '12 - 14 Oktober 2025',
         location: 'Grand City Convention and Exhibition',
@@ -33,6 +35,7 @@ const events = [
         description: 'Jangan lewatkan pameran pernikahan terbesar di Surabaya. Dapatkan diskon eksklusif dan berbagai penawaran menarik lainnya.'
     },
     {
+        slug: 'bali-wedding-fair',
         title: 'Bali Wedding Fair',
         date: '8 - 10 November 2025',
         location: 'Bali Nusa Dua Convention Center',
@@ -86,7 +89,9 @@ export default function EventsPage() {
                                             <span>{event.location}</span>
                                         </div>
                                         <p className="text-muted-foreground mt-3 text-sm">{event.description}</p>
-                                        <Button variant="outline" className="w-full mt-4">Lihat Detail</Button>
+                                        <Link href={`/inspirations/events/${event.slug}`}>
+                                          <Button variant="outline" className="w-full mt-4">Lihat Detail</Button>
+                                        </Link>
                                     </div>
                                 </CardContent>
                             </Card>
