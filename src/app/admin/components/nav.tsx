@@ -10,7 +10,14 @@ import React, { useState } from 'react';
 const navItems = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/banners', label: 'Banners', icon: ImageIcon },
-    { href: '/admin/blog', label: 'Blog', icon: Newspaper },
+    { 
+        label: 'Blog', 
+        icon: Newspaper,
+        subItems: [
+            { href: '/admin/blog/posts', label: 'Posts' },
+            { href: '/admin/blog/categories', label: 'Categories' },
+        ]
+    },
     { href: '/admin/inspirations', label: 'Inspirations', icon: Heart },
     { href: '/admin/packages', label: 'Packages', icon: Package },
     { 

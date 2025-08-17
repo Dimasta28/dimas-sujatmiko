@@ -47,6 +47,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from '@/components/ui/textarea';
+import Link from 'next/link';
 
 
 // Mock data for blog posts, aligned with /inspirations/blog page
@@ -143,6 +144,13 @@ export default function BlogAdminPage() {
               Export
             </span>
           </Button>
+           <Link href="/admin/blog/categories">
+             <Button size="sm" variant="outline" className="h-7 gap-1">
+                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                Manage Categories
+                </span>
+            </Button>
+          </Link>
           <Dialog>
               <DialogTrigger asChild>
                 <Button size="sm" className="h-7 gap-1">
