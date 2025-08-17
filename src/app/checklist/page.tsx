@@ -231,14 +231,15 @@ export default function ChecklistPage() {
                                   </Label>
                                 </div>
                               ))}
-                              <div className="flex items-center gap-2 pt-4">
+                              <div className="flex flex-col sm:flex-row items-center gap-2 pt-4">
                                 <Input 
                                   placeholder="Add a new task..."
                                   value={newTaskInputs[group.title] || ''}
                                   onChange={(e) => handleNewTaskInputChange(group.title, e.target.value)}
                                   onKeyPress={(e) => e.key === 'Enter' && handleAddTask(group.title)}
+                                  className="w-full"
                                 />
-                                <Button onClick={() => handleAddTask(group.title)} size="sm">
+                                <Button onClick={() => handleAddTask(group.title)} size="sm" className="w-full sm:w-auto">
                                   <PlusCircle className="h-4 w-4 mr-2" />
                                   Add Task
                                 </Button>
@@ -263,36 +264,36 @@ export default function ChecklistPage() {
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <div className="grid md:grid-cols-3 gap-4 mb-6 text-center">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-center">
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-base font-medium text-muted-foreground">Total Estimated</CardTitle>
+                                    <CardTitle className="text-sm font-medium text-muted-foreground">Total Estimated</CardTitle>
                                     <p className="text-2xl font-bold">{formatCurrency(totalEstimated)}</p>
                                 </CardHeader>
                             </Card>
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-base font-medium text-muted-foreground">Total Spent</CardTitle>
+                                    <CardTitle className="text-sm font-medium text-muted-foreground">Total Spent</CardTitle>
                                     <p className="text-2xl font-bold">{formatCurrency(totalActual)}</p>
                                 </CardHeader>
                             </Card>
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-base font-medium text-muted-foreground">Remaining</CardTitle>
+                                    <CardTitle className="text-sm font-medium text-muted-foreground">Remaining</CardTitle>
                                     <p className={`text-2xl font-bold ${totalEstimated - totalActual < 0 ? 'text-destructive' : 'text-green-600'}`}>{formatCurrency(totalEstimated - totalActual)}</p>
                                 </CardHeader>
                             </Card>
                         </div>
 
-                         <div className="grid md:grid-cols-5 gap-6">
-                            <div className="md:col-span-3">
+                         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                            <div className="lg:col-span-3">
                                  <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="w-[35%]">Category</TableHead>
+                                            <TableHead className="w-[30%]">Category</TableHead>
                                             <TableHead>Estimated</TableHead>
                                             <TableHead>Actual</TableHead>
-                                            <TableHead>Difference</TableHead>
+                                            <TableHead className="hidden sm:table-cell">Difference</TableHead>
                                             <TableHead><span className="sr-only">Actions</span></TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -301,14 +302,14 @@ export default function ChecklistPage() {
                                             const difference = item.actual - item.estimated;
                                             return (
                                                 <TableRow key={item.id}>
-                                                    <TableCell className="font-medium">{item.category}</TableCell>
+                                                    <TableCell className="font-medium break-words">{item.category}</TableCell>
                                                     <TableCell>
-                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.estimated)} onChange={(e) => handleBudgetChange(item.id, 'estimated', e.target.value)} className="h-8" />
+                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.estimated)} onChange={(e) => handleBudgetChange(item.id, 'estimated', e.target.value)} className="h-8 min-w-[100px]" />
                                                     </TableCell>
                                                     <TableCell>
-                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.actual)} onChange={(e) => handleBudgetChange(item.id, 'actual', e.target.value)} className="h-8" />
+                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.actual)} onChange={(e) => handleBudgetChange(item.id, 'actual', e.target.value)} className="h-8 min-w-[100px]" />
                                                     </TableCell>
-                                                    <TableCell className={difference > 0 ? 'text-destructive' : 'text-green-600'}>
+                                                    <TableCell className={`hidden sm:table-cell ${difference > 0 ? 'text-destructive' : 'text-green-600'}`}>
                                                         {formatCurrency(difference)}
                                                     </TableCell>
                                                     <TableCell>
@@ -321,13 +322,13 @@ export default function ChecklistPage() {
                                         })}
                                     </TableBody>
                                 </Table>
-                                <div className="flex items-center gap-2 mt-4">
+                                <div className="flex flex-col sm:flex-row items-center gap-2 mt-4">
                                     <Input placeholder="New Category" value={newBudgetItem.category} onChange={(e) => handleNewBudgetItemChange('category', e.target.value)} />
                                     <Input placeholder="Estimated Cost" value={newBudgetItem.estimated} onChange={(e) => handleNewBudgetItemChange('estimated', e.target.value)} />
-                                    <Button onClick={handleAddBudgetItem}><PlusCircle className="h-4 w-4" /></Button>
+                                    <Button onClick={handleAddBudgetItem} className="w-full sm:w-auto"><PlusCircle className="h-4 w-4" /></Button>
                                 </div>
                             </div>
-                            <div className="md:col-span-2">
+                            <div className="lg:col-span-2">
                                 <Card>
                                     <CardHeader>
                                         <CardTitle>Budget Allocation</CardTitle>
@@ -355,5 +356,3 @@ export default function ChecklistPage() {
     </div>
   );
 }
-
-    
