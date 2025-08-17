@@ -188,7 +188,7 @@ export default function InspirationsPage() {
                     <div className="px-4">
                         <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-4 space-y-4">
                             {filteredInspirations.map((inspiration, index) => (
-                                <Link key={index} href={`/inspirations/blog/${inspiration.slug}`} className="block break-inside-avoid">
+                                <Link key={index} href={`/inspirations/${inspiration.slug}`} className="block break-inside-avoid">
                                     <Card className="overflow-hidden rounded-lg shadow-sm cursor-pointer h-full relative group">
                                         <Image 
                                             src={inspiration.image} 
