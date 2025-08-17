@@ -28,25 +28,6 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
 
 
@@ -151,77 +132,14 @@ export default function BlogAdminPage() {
                 </span>
             </Button>
           </Link>
-          <Dialog>
-              <DialogTrigger asChild>
-                <Button size="sm" className="h-7 gap-1">
-                  <PlusCircle className="h-3.5 w-3.5" />
-                  <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                    Add Post
-                  </span>
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-[625px]">
-                <DialogHeader>
-                  <DialogTitle>Add New Blog Post</DialogTitle>
-                  <DialogDescription>
-                    Fill in the details below to create a new blog post.
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="grid gap-4 py-4">
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="title" className="text-right">
-                      Title
-                    </Label>
-                    <Input id="title" placeholder="Enter post title" className="col-span-3" />
-                  </div>
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="category" className="text-right">
-                      Category
-                    </Label>
-                     <Select>
-                        <SelectTrigger className="col-span-3">
-                            <SelectValue placeholder="Select a category" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="real-weddings">Real Weddings</SelectItem>
-                            <SelectItem value="wedding-ideas">Wedding Ideas</SelectItem>
-                            <SelectItem value="pre-weddings">Pre-Weddings</SelectItem>
-                        </SelectContent>
-                    </Select>
-                  </div>
-                   <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="image-url" className="text-right">
-                      Image URL
-                    </Label>
-                    <Input id="image-url" placeholder="https://example.com/image.jpg" className="col-span-3" />
-                  </div>
-                  <div className="grid grid-cols-4 items-start gap-4">
-                    <Label htmlFor="content" className="text-right pt-2">
-                      Content
-                    </Label>
-                    <Textarea id="content" placeholder="Write your blog post content here..." className="col-span-3" rows={8}/>
-                  </div>
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="status" className="text-right">
-                      Status
-                    </Label>
-                     <Select>
-                        <SelectTrigger className="col-span-3">
-                            <SelectValue placeholder="Select status" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="published">Published</SelectItem>
-                            <SelectItem value="draft">Draft</SelectItem>
-                        </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-                <DialogFooter>
-                  <Button type="button" variant="outline">Cancel</Button>
-                  <Button type="submit">Create Post</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
+          <Link href="/admin/blog/posts/new">
+            <Button size="sm" className="h-7 gap-1">
+              <PlusCircle className="h-3.5 w-3.5" />
+              <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                Add Post
+              </span>
+            </Button>
+          </Link>
         </div>
       </div>
       <Card x-chunk="dashboard-06-chunk-0" className="mt-4">
