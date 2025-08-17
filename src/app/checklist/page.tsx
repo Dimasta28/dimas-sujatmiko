@@ -181,27 +181,27 @@ export default function ChecklistPage() {
     <div className="bg-background text-foreground min-h-screen">
       <Header />
       <main className="container mx-auto py-8 px-0 md:px-4">
-        <Card className="shadow-lg rounded-none md:rounded-lg">
-           <CardHeader className="p-4">
-            <div className="flex items-center">
-                 <ListChecks className="mr-3 h-8 w-8 text-primary" />
-                 <div>
-                    <CardTitle className="text-2xl font-bold">
-                        Wedding Tools
-                    </CardTitle>
-                    <CardDescription className="pt-1">
-                        Your personalized guide to planning the perfect day.
-                    </CardDescription>
-                 </div>
-            </div>
-          </CardHeader>
-          <CardContent className="p-4 pt-0 md:pt-4">
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="checklist">Checklist</TabsTrigger>
-                <TabsTrigger value="budgeting">Budgeting</TabsTrigger>
-              </TabsList>
-              <TabsContent value="checklist" className="mt-4">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-4">
+            <TabsTrigger value="checklist">Checklist</TabsTrigger>
+            <TabsTrigger value="budgeting">Budgeting</TabsTrigger>
+          </TabsList>
+          <TabsContent value="checklist">
+            <Card className="shadow-lg rounded-none md:rounded-lg">
+               <CardHeader className="p-4">
+                <div className="flex items-center">
+                     <ListChecks className="mr-3 h-8 w-8 text-primary" />
+                     <div>
+                        <CardTitle className="text-2xl font-bold">
+                            Wedding Checklist
+                        </CardTitle>
+                        <CardDescription className="pt-1">
+                            Your personalized guide to planning the perfect day.
+                        </CardDescription>
+                     </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-4 pt-0 md:pt-4">
                 <div>
                   <div className="flex justify-between items-center mb-1">
                     <span className="text-sm font-medium text-muted-foreground">{completedTasks} of {totalTasks} tasks completed</span>
@@ -250,8 +250,25 @@ export default function ChecklistPage() {
                     </AccordionItem>
                   ))}
                 </Accordion>
-              </TabsContent>
-              <TabsContent value="budgeting" className="mt-4">
+              </CardContent>
+            </Card>
+          </TabsContent>
+          <TabsContent value="budgeting">
+            <Card className="shadow-lg rounded-none md:rounded-lg">
+               <CardHeader className="p-4">
+                <div className="flex items-center">
+                     <ListChecks className="mr-3 h-8 w-8 text-primary" />
+                     <div>
+                        <CardTitle className="text-2xl font-bold">
+                            Wedding Budgeting
+                        </CardTitle>
+                        <CardDescription className="pt-1">
+                            Manage your wedding expenses.
+                        </CardDescription>
+                     </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-4 pt-0 md:pt-4">
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
                   <div className="lg:col-span-3 space-y-4">
                     <Card>
@@ -372,10 +389,10 @@ export default function ChecklistPage() {
                     </Card>
                   </div>
                 </div>
-              </TabsContent>
-            </Tabs>
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );
