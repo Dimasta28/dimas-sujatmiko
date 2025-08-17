@@ -89,7 +89,7 @@ export default function DealsPage() {
                     </div>
                 </header>
 
-                <main className="space-y-4 py-6">
+                <main className="space-y-4 pt-2 md:py-6">
                     <Carousel 
                         className="w-full"
                         opts={{ align: "center", loop: true }}

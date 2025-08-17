@@ -60,7 +60,7 @@ export default function Home() {
     <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:container">
-        <main className="space-y-6 py-6">
+        <main className="space-y-6 pt-2 md:py-6">
           <Carousel 
               className="w-full"
               opts={{
