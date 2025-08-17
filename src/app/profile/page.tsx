@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, Settings, Shield, Bell, LogOut, ChevronRight, Palette, List } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, Settings, Shield, Bell, LogOut, ChevronRight, List } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -56,13 +56,6 @@ export default function ProfilePage() {
                         <span>Privacy & Security</span>
                     </div>
                     <ChevronRight size={20} className="text-muted-foreground" />
-                </div>
-                 <Separator />
-                 <div className="flex items-center justify-between p-3 rounded-lg hover:bg-accent cursor-pointer">
-                    <div className="flex items-center">
-                        <Palette size={20} className="mr-3" />
-                        <span>Appearance</span>
-                    </div>
                 </div>
                  <Separator />
                 <div className="flex items-center justify-between p-3 rounded-lg hover:bg-accent text-red-500 cursor-pointer">
