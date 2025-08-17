@@ -4,6 +4,7 @@ import { Search, ShoppingBag, Bell, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { usePathname } from 'next/navigation';
 
 const topNavLinks = [
   { name: 'Home', href: '/' },
@@ -17,6 +18,8 @@ const topNavLinks = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
+  const isChecklistPage = pathname === '/checklist';
 
   return (
     <header className="sticky top-0 z-20 bg-background shadow-sm">
@@ -70,18 +73,20 @@ export function Header() {
       </div>
 
       {/* Mobile Header */}
-      <div className="md:hidden p-4 sm:px-6 lg:px-8 bg-background border-b">
-        <div className="flex items-center gap-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-              <Input placeholder="Cari vendor, produk, dan lain-lain" className="pl-10 w-full bg-muted border-muted rounded-full" />
-            </div>
-            <div className="flex items-center gap-4">
-                <Bell size={24} className="text-muted-foreground" />
-                <ShoppingBag size={24} className="text-muted-foreground" />
-            </div>
+      {!isChecklistPage && (
+        <div className="md:hidden p-4 sm:px-6 lg:px-8 bg-background border-b">
+          <div className="flex items-center gap-4">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+                <Input placeholder="Cari vendor, produk, dan lain-lain" className="pl-10 w-full bg-muted border-muted rounded-full" />
+              </div>
+              <div className="flex items-center gap-4">
+                  <Bell size={24} className="text-muted-foreground" />
+                  <ShoppingBag size={24} className="text-muted-foreground" />
+              </div>
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }
