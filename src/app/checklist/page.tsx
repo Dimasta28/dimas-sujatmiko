@@ -182,7 +182,7 @@ export default function ChecklistPage() {
       <Header />
       <main className="container mx-auto py-8 px-0 md:px-4">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <div className="sticky top-0 z-10 bg-background md:static py-2">
+          <div className="sticky top-0 z-10 bg-background md:static">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="checklist">Checklist</TabsTrigger>
               <TabsTrigger value="budgeting">Budgeting</TabsTrigger>
