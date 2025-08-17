@@ -1,20 +1,18 @@
 
 'use client';
-import { useState, useMemo, FC } from 'react';
+import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Header } from '@/components/Header';
-import { ListChecks, PlusCircle, ArrowLeft, PieChart as PieChartIcon, Trash2 } from 'lucide-react';
+import { ListChecks, PlusCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from '@/components/ui/dialog';
-import { cn } from '@/lib/utils';
-import Link from 'next/link';
 
 const initialChecklistData = [
   {
@@ -165,7 +163,7 @@ export default function ChecklistPage() {
   }, [budgetData]);
   
   const RADIAN = Math.PI / 180;
-  const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }: any) => {
+  const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) => {
     const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
     const x = cx + radius * Math.cos(-midAngle * RADIAN);
     const y = cy + radius * Math.sin(-midAngle * RADIAN);
@@ -181,18 +179,6 @@ export default function ChecklistPage() {
   return (
     <div className="bg-background text-foreground min-h-screen">
       <Header />
-       <div className="md:hidden sticky top-0 bg-background z-10 shadow-sm flex items-center">
-        <Link href="/" className="p-3">
-            <ArrowLeft />
-        </Link>
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 rounded-none h-auto p-0">
-              <TabsTrigger value="checklist" className={cn("py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/10", { 'bg-primary text-primary-foreground': activeTab === 'checklist', 'text-muted-foreground': activeTab !== 'checklist' })}>Checklist</TabsTrigger>
-              <TabsTrigger value="budgeting" className={cn("py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/10", { 'bg-primary text-primary-foreground': activeTab === 'budgeting', 'text-muted-foreground': activeTab !== 'budgeting' })}>Budgeting</TabsTrigger>
-            </TabsList>
-        </Tabs>
-      </div>
-
       <main className="container mx-auto py-8 px-0 md:px-4">
         <Card className="shadow-lg rounded-none md:rounded-lg">
            <CardHeader className="p-4">
@@ -210,7 +196,7 @@ export default function ChecklistPage() {
           </CardHeader>
           <CardContent className="p-4 pt-0 md:pt-4">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="hidden md:grid w-full grid-cols-2">
+              <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="checklist">Checklist</TabsTrigger>
                 <TabsTrigger value="budgeting">Budgeting</TabsTrigger>
               </TabsList>
