@@ -8,10 +8,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Header } from '@/components/Header';
-import Link from 'next/link';
-import { Home as HomeIcon, Users, Store, Heart, User, ListChecks, PlusCircle, DollarSign } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart, User, ListChecks, PlusCircle, DollarSign, Trash2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 
 const initialChecklistData = [
   {
@@ -76,6 +77,16 @@ const initialChecklistData = [
   },
 ];
 
+const initialBudgetItems = [
+    { id: 'b1', category: 'Venue', estimated: 75000000, actual: 80000000 },
+    { id: 'b2', category: 'Catering (100 guests)', estimated: 50000000, actual: 55000000 },
+    { id: 'b3', category: 'Photography & Videography', estimated: 25000000, actual: 25000000 },
+    { id: 'b4', category: 'Wedding Attire', estimated: 20000000, actual: 22000000 },
+    { id: 'b5', category: 'Decorations & Flowers', estimated: 15000000, actual: 18000000 },
+    { id: 'b6', category: 'Entertainment', estimated: 10000000, actual: 10000000 },
+];
+
+const COLORS = ['#FFC107', '#FF5722', '#8BC34A', '#2196F3', '#9C27B0', '#009688', '#E91E63'];
 
 export default function ChecklistPage() {
   const [checklistData, setChecklistData] = useState(initialChecklistData);
@@ -83,6 +94,9 @@ export default function ChecklistPage() {
 
   const allTasks = useMemo(() => checklistData.flatMap(group => group.tasks), [checklistData]);
   const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({});
+
+  const [budgetItems, setBudgetItems] = useState(initialBudgetItems);
+  const [newBudgetItem, setNewBudgetItem] = useState({ category: '', estimated: '' });
 
   const handleCheckedChange = (taskId: string, checked: boolean) => {
     setCheckedTasks(prev => ({
@@ -124,6 +138,45 @@ export default function ChecklistPage() {
   const totalTasks = allTasks.length;
   const completedTasks = Object.values(checkedTasks).filter(Boolean).length;
   const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+
+  const handleBudgetChange = (id: string, field: 'estimated' | 'actual', value: string) => {
+    const numericValue = value === '' ? 0 : parseInt(value.replace(/[^0-9]/g, ''), 10);
+    setBudgetItems(items => items.map(item => item.id === id ? { ...item, [field]: numericValue } : item));
+  };
+  
+  const handleNewBudgetItemChange = (field: 'category' | 'estimated', value: string) => {
+      setNewBudgetItem(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleAddBudgetItem = () => {
+    if (!newBudgetItem.category || !newBudgetItem.estimated) return;
+    const newItem = {
+        id: `b${Date.now()}`,
+        category: newBudgetItem.category,
+        estimated: parseInt(newBudgetItem.estimated.replace(/[^0-9]/g, ''), 10),
+        actual: 0
+    };
+    setBudgetItems(prev => [...prev, newItem]);
+    setNewBudgetItem({ category: '', estimated: '' });
+  };
+
+  const handleDeleteBudgetItem = (id: string) => {
+      setBudgetItems(items => items.filter(item => item.id !== id));
+  };
+
+  const { totalEstimated, totalActual } = useMemo(() => {
+    return budgetItems.reduce((acc, item) => {
+        acc.totalEstimated += item.estimated;
+        acc.totalActual += item.actual;
+        return acc;
+    }, { totalEstimated: 0, totalActual: 0 });
+  }, [budgetItems]);
+
+  const formatCurrency = (value: number) => {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(value);
+  };
+  
+  const pieData = budgetItems.map(item => ({ name: item.category, value: item.estimated }));
 
   return (
     <div className="bg-background text-foreground min-h-screen">
@@ -210,38 +263,97 @@ export default function ChecklistPage() {
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-muted-foreground">Budgeting tools and features are coming soon!</p>
+                        <div className="grid md:grid-cols-3 gap-4 mb-6 text-center">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle className="text-base font-medium text-muted-foreground">Total Estimated</CardTitle>
+                                    <p className="text-2xl font-bold">{formatCurrency(totalEstimated)}</p>
+                                </CardHeader>
+                            </Card>
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle className="text-base font-medium text-muted-foreground">Total Spent</CardTitle>
+                                    <p className="text-2xl font-bold">{formatCurrency(totalActual)}</p>
+                                </CardHeader>
+                            </Card>
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle className="text-base font-medium text-muted-foreground">Remaining</CardTitle>
+                                    <p className={`text-2xl font-bold ${totalEstimated - totalActual < 0 ? 'text-destructive' : 'text-green-600'}`}>{formatCurrency(totalEstimated - totalActual)}</p>
+                                </CardHeader>
+                            </Card>
+                        </div>
+
+                         <div className="grid md:grid-cols-5 gap-6">
+                            <div className="md:col-span-3">
+                                 <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[35%]">Category</TableHead>
+                                            <TableHead>Estimated</TableHead>
+                                            <TableHead>Actual</TableHead>
+                                            <TableHead>Difference</TableHead>
+                                            <TableHead><span className="sr-only">Actions</span></TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {budgetItems.map(item => {
+                                            const difference = item.actual - item.estimated;
+                                            return (
+                                                <TableRow key={item.id}>
+                                                    <TableCell className="font-medium">{item.category}</TableCell>
+                                                    <TableCell>
+                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.estimated)} onChange={(e) => handleBudgetChange(item.id, 'estimated', e.target.value)} className="h-8" />
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.actual)} onChange={(e) => handleBudgetChange(item.id, 'actual', e.target.value)} className="h-8" />
+                                                    </TableCell>
+                                                    <TableCell className={difference > 0 ? 'text-destructive' : 'text-green-600'}>
+                                                        {formatCurrency(difference)}
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <Button variant="ghost" size="icon" onClick={() => handleDeleteBudgetItem(item.id)}>
+                                                            <Trash2 className="h-4 w-4 text-muted-foreground"/>
+                                                        </Button>
+                                                    </TableCell>
+                                                </TableRow>
+                                            )
+                                        })}
+                                    </TableBody>
+                                </Table>
+                                <div className="flex items-center gap-2 mt-4">
+                                    <Input placeholder="New Category" value={newBudgetItem.category} onChange={(e) => handleNewBudgetItemChange('category', e.target.value)} />
+                                    <Input placeholder="Estimated Cost" value={newBudgetItem.estimated} onChange={(e) => handleNewBudgetItemChange('estimated', e.target.value)} />
+                                    <Button onClick={handleAddBudgetItem}><PlusCircle className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
+                            <div className="md:col-span-2">
+                                <Card>
+                                    <CardHeader>
+                                        <CardTitle>Budget Allocation</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                         <ResponsiveContainer width="100%" height={300}>
+                                            <PieChart>
+                                                <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
+                                                    {pieData.map((entry, index) => <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />)}
+                                                </Pie>
+                                                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                                                <Legend />
+                                            </PieChart>
+                                        </ResponsiveContainer>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        </div>
+
                     </CardContent>
                 </Card>
             </TabsContent>
         </Tabs>
       </main>
-      <div className="pb-20 md:pb-0">
-        <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
-          <div className="flex justify-around py-2">
-            <Link href="/" className="flex flex-col items-center text-muted-foreground">
-              <HomeIcon size={24} />
-              <span className="text-xs mt-1">Home</span>
-            </Link>
-            <Link href="/vendors" className="flex flex-col items-center text-muted-foreground">
-              <Users size={24} />
-              <span className="text-xs mt-1">Vendors</span>
-            </Link>
-            <Link href="/store" className="flex flex-col items-center text-muted-foreground">
-              <Store size={24} />
-              <span className="text-xs mt-1">Store</span>
-            </Link>
-            <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
-              <Heart size={24} />
-              <span className="text-xs mt-1">Inspirations</span>
-            </Link>
-            <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
-              <User size={24} />
-              <span className="text-xs mt-1">Profile</span>
-            </Link>
-          </div>
-        </nav>
-      </div>
     </div>
   );
 }
+
+    
