@@ -201,9 +201,9 @@ export default function Home() {
                     }}
                     className="w-full"
                 >
-                    <CarouselContent className="ml-4">
+                    <CarouselContent className="ml-4 md:ml-0">
                         {vendors.map((vendor, index) => (
-                            <CarouselItem key={index} className="basis-2/5 pl-2">
+                            <CarouselItem key={index} className="basis-2/5 pl-2 md:basis-1/4 lg:basis-1/5">
                                 <Card className="overflow-hidden rounded-lg shadow-sm h-full">
                                     <CardContent className="p-0">
                                        <div className="relative">

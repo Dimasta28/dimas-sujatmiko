@@ -8,7 +8,6 @@ import Link from 'next/link';
 import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User } from 'lucide-react';
 import React from "react";
 import { Input } from "@/components/ui/input";
-import { useParams } from "next/navigation";
 
 const allVendors = [
     { name: 'Elois Wedding Planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
@@ -26,14 +25,17 @@ const categoryNames: { [key: string]: string } = {
     'wedding-planner': 'Wedding Planner',
     'gifts': 'Gifts & Favors',
     'invitations': 'Invitations',
+    'vendors': 'All Vendors',
 };
 
 
-export default function VendorCategoryPage() {
-    const params = useParams();
-    const categorySlug = params.category as string;
+export default function VendorCategoryPage({ params }: { params: { category: string } }) {
+    const categorySlug = params.category;
     
-    const vendors = allVendors.filter(vendor => vendor.categorySlug === categorySlug);
+    const vendors = categorySlug === 'vendors' 
+        ? allVendors 
+        : allVendors.filter(vendor => vendor.categorySlug === categorySlug);
+
     const categoryName = categoryNames[categorySlug] || 'Vendor';
 
     return (
