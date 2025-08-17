@@ -188,9 +188,9 @@ export default function ChecklistPage() {
               <TabsTrigger value="budgeting">Budgeting</TabsTrigger>
             </TabsList>
           </div>
-          <div className="p-4 md:p-0">
+          <div className="pt-4 md:p-0">
           <TabsContent value="checklist">
-            <Card className="shadow-lg rounded-none md:rounded-lg">
+            <Card className="shadow-lg rounded-none border-x-0 md:rounded-lg md:border-x">
                <CardHeader className="p-4">
                 <div className="flex items-center">
                      <ListChecks className="mr-3 h-8 w-8 text-primary" />
@@ -257,7 +257,7 @@ export default function ChecklistPage() {
             </Card>
           </TabsContent>
           <TabsContent value="budgeting">
-            <Card className="shadow-lg rounded-none md:rounded-lg">
+            <Card className="shadow-lg rounded-none border-x-0 md:rounded-lg md:border-x">
                <CardHeader className="p-4">
                 <div className="flex items-center">
                      <ListChecks className="mr-3 h-8 w-8 text-primary" />
