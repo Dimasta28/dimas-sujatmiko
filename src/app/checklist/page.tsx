@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 
 const initialChecklistData = [
   {
@@ -181,9 +182,9 @@ export default function ChecklistPage() {
       <Header />
       <div className="md:hidden sticky top-0 bg-background z-10 shadow-sm">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 rounded-none">
-              <TabsTrigger value="checklist" className="rounded-none">Checklist</TabsTrigger>
-              <TabsTrigger value="budgeting" className="rounded-none">Budgeting</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 rounded-none h-auto p-0">
+              <TabsTrigger value="checklist" className={cn("py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/10", { 'bg-primary text-primary-foreground': activeTab === 'checklist', 'text-muted-foreground': activeTab !== 'checklist' })}>Checklist</TabsTrigger>
+              <TabsTrigger value="budgeting" className={cn("py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/10", { 'bg-primary text-primary-foreground': activeTab === 'budgeting', 'text-muted-foreground': activeTab !== 'budgeting' })}>Budgeting</TabsTrigger>
             </TabsList>
         </Tabs>
       </div>
