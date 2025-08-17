@@ -304,10 +304,10 @@ export default function ChecklistPage() {
                                                 <TableRow key={item.id}>
                                                     <TableCell className="font-medium break-words">{item.category}</TableCell>
                                                     <TableCell>
-                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.estimated)} onChange={(e) => handleBudgetChange(item.id, 'estimated', e.target.value)} className="h-8 min-w-[100px]" />
+                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.estimated)} onChange={(e) => handleBudgetChange(item.id, 'estimated', e.target.value)} className="h-8 min-w-[80px]" />
                                                     </TableCell>
                                                     <TableCell>
-                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.actual)} onChange={(e) => handleBudgetChange(item.id, 'actual', e.target.value)} className="h-8 min-w-[100px]" />
+                                                        <Input value={new Intl.NumberFormat('id-ID').format(item.actual)} onChange={(e) => handleBudgetChange(item.id, 'actual', e.target.value)} className="h-8 min-w-[80px]" />
                                                     </TableCell>
                                                     <TableCell className={`hidden sm:table-cell ${difference > 0 ? 'text-destructive' : 'text-green-600'}`}>
                                                         {formatCurrency(difference)}
