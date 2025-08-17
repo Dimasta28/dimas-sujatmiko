@@ -27,6 +27,66 @@ const allArticlesData = {
             "Konsep ini membuktikan bahwa prewedding tidak harus selalu dilakukan di lokasi-lokasi wisata yang mainstream. Dengan sentuhan kreativitas, tempat-tempat sederhana seperti rumah makan pun bisa disulap menjadi studio foto yang berkarakter. Ini adalah inspirasi bagi pasangan yang ingin mengabadikan cinta mereka dengan cara yang unik dan personal, sekaligus melestarikan kekayaan budaya Indonesia."
         ]
     },
+     'balacuik-malapeh-bujang': {
+        slug: 'balacuik-malapeh-bujang',
+        category: 'Wedding Ideas',
+        title: 'Balacuik Malapeh Bujang: Tradisi Pelepasan Masa Lajang Calon Pengantin Minang',
+        date: 'Aug 08, 2025',
+        author: 'Budaya Kita',
+        authorImage: 'https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?q=80&w=100&h=100&fit=crop',
+        views: '15 views',
+        image: 'https://images.unsplash.com/photo-1522057313587-8452467b2a59?q=80&w=1200&h=800&fit=crop',
+        hint: 'wedding tradition ceremony',
+        content: [
+            "Balacuik Malapeh Bujang adalah salah satu prosesi adat dalam pernikahan Minangkabau yang sarat akan makna. Secara harfiah, tradisi ini berarti 'melepas masa lajang'. Ini adalah momen emosional di mana keluarga calon pengantin pria secara resmi melepasnya untuk memulai kehidupan baru.",
+            "Upacara ini biasanya diisi dengan nasihat dari para tetua adat, doa bersama, dan momen silaturahmi yang hangat. Ini adalah simbol dari restu dan dukungan keluarga terhadap pernikahan yang akan dilangsungkan. Memahami tradisi seperti ini tidak hanya memperkaya prosesi pernikahan tetapi juga memperkuat ikatan keluarga dan melestarikan warisan leluhur."
+        ]
+    },
+    'sarah-tom-modern-wedding': {
+        slug: 'sarah-tom-modern-wedding',
+        category: 'Real Weddings',
+        title: 'A Modern Fairytale: Sarah & Tom\'s Downtown Wedding',
+        date: 'Jul 28, 2025',
+        author: 'Modern Brides',
+        authorImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&h=100&fit=crop',
+        views: '250 views',
+        image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=1200&h=800&fit=crop',
+        hint: 'modern city wedding',
+        content: [
+            "Sarah and Tom's wedding was a beautiful blend of modern elegance and romantic details, set against the stunning backdrop of the city skyline. The couple exchanged vows at a rooftop venue, offering panoramic views that left guests in awe.",
+            "The reception was held in a contemporary art gallery, where minimalist decor was accented with lush white florals and gold accents. Every detail, from the custom cocktails to the curated playlist, reflected the couple's sophisticated taste. It was a celebration of love that proved a modern wedding can be both chic and deeply personal."
+        ]
+    },
+    'top-10-wedding-color-palettes': {
+        slug: 'top-10-wedding-color-palettes',
+        category: 'Wedding Ideas',
+        title: 'Top 10 Wedding Color Palettes for 2025',
+        date: 'Aug 01, 2025',
+        author: 'Color Trends',
+        authorImage: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=100&h=100&fit=crop',
+        views: '120 views',
+        image: 'https://images.unsplash.com/photo-1587823521362-e6133d45541e?q=80&w=1200&h=800&fit=crop',
+        hint: 'wedding color palette',
+        content: [
+            "Choosing your wedding color palette is one of the most exciting parts of the planning process. For 2025, we're seeing a beautiful mix of earthy tones, bold jewel colors, and timeless neutrals.",
+            "Think terracotta and sage green for a bohemian vibe, or deep emerald and sapphire for a touch of luxury. This guide will walk you through the top 10 color palettes trending for 2025, complete with inspiration on how to incorporate them into your invitations, decor, and attire."
+        ]
+    },
+    'narrel-tristan-prewedding': {
+        slug: 'narrel-tristan-prewedding',
+        category: 'Pre-Weddings',
+        title: 'Narrel & Tristan: Inspirasi Prewedding dengan Konsep Nusantara',
+        date: 'Aug 06, 2025',
+        author: 'WOKU Editorial',
+        authorImage: 'https://images.unsplash.com/photo-1557053910-d9eadeed1c58?q=80&w=100&h=100&fit=crop',
+        views: '10 views',
+        image: 'https://images.unsplash.com/photo-1542844827-068d13233b22?q=80&w=1200&h=800&fit=crop',
+        hint: 'couple prewedding nusantara',
+        content: [
+            "Narrel dan Tristan memilih untuk merayakan kekayaan budaya Indonesia dalam sesi foto prewedding mereka. Dengan latar belakang alam yang memukau, pasangan ini mengenakan berbagai busana adat dari seluruh nusantara.",
+            "Dari keanggunan kebaya Jawa hingga kemegahan busana Bali, setiap foto menceritakan kisah yang berbeda. Konsep ini tidak hanya menghasilkan gambar yang indah tetapi juga menjadi pengingat akan keragaman dan keindahan Indonesia. Ini adalah inspirasi sempurna bagi pasangan yang ingin menunjukkan kecintaan mereka pada tanah air dalam momen spesial mereka."
+        ]
+    },
 };
 
 const relatedArticles = [
