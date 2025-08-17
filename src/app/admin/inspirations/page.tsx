@@ -5,6 +5,7 @@ import {
   PlusCircle,
 } from 'lucide-react';
 import Image from 'next/image';
+import { useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,19 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 // Mock data for inspirations
 const inspirations = [
@@ -54,6 +68,61 @@ const inspirations = [
 ];
 
 export default function InspirationsAdminPage() {
+  const [isAddDialogOpen, setAddDialogOpen] = useState(false);
+
+  const publishedInspirations = inspirations.filter(i => i.status === 'Published');
+  const draftInspirations = inspirations.filter(i => i.status === 'Draft');
+
+  const renderTable = (items: typeof inspirations) => (
+     <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead className="hidden w-[100px] sm:table-cell">
+            <span className="sr-only">Image</span>
+          </TableHead>
+          <TableHead>Title</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="hidden md:table-cell">
+            Category
+          </TableHead>
+          <TableHead>
+            <span className="sr-only">Actions</span>
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {items.map((item) => (
+          <TableRow key={item.title}>
+            <TableCell className="hidden sm:table-cell">
+              <Image
+                alt={item.title}
+                className="aspect-video rounded-md object-cover"
+                height="64"
+                src={item.image}
+                width="114"
+                data-ai-hint="inspiration image"
+              />
+            </TableCell>
+            <TableCell className="font-medium">
+              {item.title}
+            </TableCell>
+            <TableCell>
+              <Badge variant={item.status === 'Published' ? 'default' : 'secondary'}>
+                {item.status}
+              </Badge>
+            </TableCell>
+            <TableCell className="hidden md:table-cell">
+              {item.category}
+            </TableCell>
+            <TableCell>
+               <Button size="sm" variant="outline">Edit</Button>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+
   return (
     <Tabs defaultValue="all">
       <div className="flex items-center">
@@ -69,78 +138,103 @@ export default function InspirationsAdminPage() {
               Export
             </span>
           </Button>
-          <Button size="sm" className="h-7 gap-1">
-            <PlusCircle className="h-3.5 w-3.5" />
-            <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-              Add Inspiration
-            </span>
-          </Button>
+          <Dialog open={isAddDialogOpen} onOpenChange={setAddDialogOpen}>
+            <DialogTrigger asChild>
+              <Button size="sm" className="h-7 gap-1">
+                <PlusCircle className="h-3.5 w-3.5" />
+                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                  Add Inspiration
+                </span>
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add New Inspiration</DialogTitle>
+                <DialogDescription>
+                  Fill in the details below to add a new inspiration item.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="space-y-2">
+                  <Label htmlFor="title">Title</Label>
+                  <Input id="title" placeholder="Enter inspiration title" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="category">Category</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="real-weddings">Real Weddings</SelectItem>
+                      <SelectItem value="wedding-ideas">Wedding Ideas</SelectItem>
+                      <SelectItem value="pre-weddings">Pre-Weddings</SelectItem>
+                       <SelectItem value="decorations">Decorations</SelectItem>
+                      <SelectItem value="venues">Venues</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="image-url">Image URL</Label>
+                    <Input id="image-url" placeholder="https://example.com/image.jpg" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="status">Status</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="published">Published</SelectItem>
+                      <SelectItem value="draft">Draft</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <DialogFooter>
+                 <DialogClose asChild>
+                    <Button type="button" variant="outline">Cancel</Button>
+                  </DialogClose>
+                <Button type="submit" onClick={() => setAddDialogOpen(false)}>Create</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
-      <TabsContent value="all">
-        <Card x-chunk="dashboard-06-chunk-0">
-          <CardHeader>
-            <CardTitle>Inspirations</CardTitle>
-            <CardDescription>
-              Manage your inspiration content.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="hidden w-[100px] sm:table-cell">
-                    <span className="sr-only">Image</span>
-                  </TableHead>
-                  <TableHead>Title</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="hidden md:table-cell">
-                    Category
-                  </TableHead>
-                  <TableHead>
-                    <span className="sr-only">Actions</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {inspirations.map((item) => (
-                  <TableRow key={item.title}>
-                    <TableCell className="hidden sm:table-cell">
-                      <Image
-                        alt={item.title}
-                        className="aspect-video rounded-md object-cover"
-                        height="64"
-                        src={item.image}
-                        width="114"
-                        data-ai-hint="inspiration image"
-                      />
-                    </TableCell>
-                    <TableCell className="font-medium">
-                      {item.title}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={item.status === 'Published' ? 'default' : 'secondary'}>
-                        {item.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      {item.category}
-                    </TableCell>
-                    <TableCell>
-                       <Button size="sm" variant="outline">Edit</Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-          <CardFooter>
-            <div className="text-xs text-muted-foreground">
-              Showing <strong>1-{inspirations.length}</strong> of <strong>{inspirations.length}</strong> inspirations
-            </div>
-          </CardFooter>
-        </Card>
-      </TabsContent>
+      <Card x-chunk="dashboard-06-chunk-0" className="mt-4">
+        <CardHeader>
+          <CardTitle>Inspirations</CardTitle>
+          <CardDescription>
+            Manage your inspiration content.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <TabsContent value="all">
+            {renderTable(inspirations)}
+            <CardFooter className="px-0 pt-6">
+              <div className="text-xs text-muted-foreground">
+                Showing <strong>1-{inspirations.length}</strong> of <strong>{inspirations.length}</strong> inspirations
+              </div>
+            </CardFooter>
+          </TabsContent>
+          <TabsContent value="published">
+             {renderTable(publishedInspirations)}
+             <CardFooter className="px-0 pt-6">
+                <div className="text-xs text-muted-foreground">
+                  Showing <strong>1-{publishedInspirations.length}</strong> of <strong>{publishedInspirations.length}</strong> published inspirations
+                </div>
+              </CardFooter>
+          </TabsContent>
+          <TabsContent value="draft">
+             {renderTable(draftInspirations)}
+              <CardFooter className="px-0 pt-6">
+                <div className="text-xs text-muted-foreground">
+                  Showing <strong>1-{draftInspirations.length}</strong> of <strong>{draftInspirations.length}</strong> draft inspirations
+                </div>
+              </CardFooter>
+          </TabsContent>
+        </CardContent>
+      </Card>
     </Tabs>
   );
 }
