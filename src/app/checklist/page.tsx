@@ -190,9 +190,9 @@ export default function ChecklistPage() {
                 <h1 className="text-lg font-semibold mx-auto">Wedding Checklist</h1>
                  <div className="w-6"/>
             </header>
-            <TabsList className="grid w-full grid-cols-2 rounded-none bg-muted p-0 md:rounded-md md:p-1">
-              <TabsTrigger value="checklist" className="rounded-none data-[state=active]:bg-primary data-[state=active]:text-primary-foreground md:rounded-sm">Checklist</TabsTrigger>
-              <TabsTrigger value="budgeting" className="rounded-none data-[state=active]:bg-primary data-[state=active]:text-primary-foreground md:rounded-sm">Budgeting</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 rounded-md bg-muted p-1">
+              <TabsTrigger value="checklist" className="rounded-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Checklist</TabsTrigger>
+              <TabsTrigger value="budgeting" className="rounded-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Budgeting</TabsTrigger>
             </TabsList>
           </div>
           <div className="pt-4 md:p-0">
@@ -408,5 +408,3 @@ export default function ChecklistPage() {
     </div>
   );
 }
-
-    
