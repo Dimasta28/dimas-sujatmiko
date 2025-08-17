@@ -9,6 +9,13 @@ import { useParams } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const allArticlesData = {
     'zetira-raul-prewedding': {
@@ -140,6 +147,9 @@ export default function BlogDetailPage() {
             </div>
         );
     }
+    
+    const allImages = [{src: article.image, alt: article.title, hint: article.hint}, ...(article.galleryImages || [])];
+
 
     return (
         <div className="bg-background text-foreground min-h-screen">
@@ -180,38 +190,26 @@ export default function BlogDetailPage() {
                             <span>{article.date}</span>
                         </div>
 
-                        <Card className="overflow-hidden rounded-lg shadow-lg mb-8">
-                            <Image
-                                src={article.image}
-                                alt={article.title}
-                                width={1200}
-                                height={600}
-                                className="w-full h-auto object-cover"
-                                data-ai-hint={article.hint}
-                                priority
-                            />
-                        </Card>
+                        <Carousel className="w-full mb-8 rounded-lg overflow-hidden shadow-lg">
+                            <CarouselContent>
+                                {allImages.map((photo, index) => (
+                                <CarouselItem key={index}>
+                                    <Image
+                                        src={photo.src}
+                                        alt={photo.alt}
+                                        width={1200}
+                                        height={600}
+                                        className="w-full h-auto object-cover aspect-video"
+                                        data-ai-hint={photo.hint}
+                                        priority={index === 0}
+                                    />
+                                </CarouselItem>
+                                ))}
+                            </CarouselContent>
+                            <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10" />
+                            <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10" />
+                        </Carousel>
                         
-                        {article.galleryImages && article.galleryImages.length > 0 && (
-                            <div className="mb-12">
-                                <h2 className="text-2xl font-bold mb-4">Photo Gallery</h2>
-                                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                                    {article.galleryImages.map((photo, index) => (
-                                        <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                                            <Image
-                                                src={photo.src}
-                                                alt={photo.alt}
-                                                width={600}
-                                                height={400}
-                                                className="w-full h-full object-cover aspect-[3/2] hover:scale-105 transition-transform duration-300"
-                                                data-ai-hint={photo.hint}
-                                            />
-                                        </Card>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-
                         <div className="prose max-w-none text-foreground/80 space-y-6">
                             {article.content.map((paragraph, index) => (
                                 <p key={index}>{paragraph}</p>
@@ -257,5 +255,3 @@ export default function BlogDetailPage() {
         </div>
     );
 }
-
-    
