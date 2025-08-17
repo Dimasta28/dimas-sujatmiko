@@ -29,31 +29,85 @@ import {
   TabsTrigger,
 } from '@/components/ui/tabs';
 
-// Mock data for blog posts
+// Mock data for blog posts, aligned with /inspirations/blog page
 const blogPosts = [
-  {
-    title: 'Zetira & Raul: Inspirasi Foto Prewedding Adat Minang',
-    status: 'Published',
-    createdAt: '2025-08-13',
-  },
-  {
-    title: 'Balacuik Malapeh Bujang: Tradisi Pelepasan Masa Lajang',
-    status: 'Published',
-    createdAt: '2025-08-08',
-  },
     {
-    title: 'Top 10 Wedding Color Palettes for 2025',
-    status: 'Draft',
-    createdAt: '2025-08-01',
-  },
-  {
-    title: 'A Modern Fairytale: Sarah & Tom\'s Downtown Wedding',
-    status: 'Published',
-    createdAt: '2025-07-28',
-  },
+        category: 'Real Weddings',
+        title: 'Zetira & Raul: Inspirasi Foto Prewedding Adat Minang',
+        status: 'Published',
+        date: 'Aug 13, 2025',
+        views: '71',
+    },
+    {
+        category: 'Wedding Ideas',
+        title: 'Balacuik Malapeh Bujang: Tradisi Pelepasan Masa Lajang',
+        status: 'Published',
+        date: 'Aug 08, 2025',
+        views: '15',
+    },
+     {
+        category: 'Wedding Ideas',
+        title: 'Top 10 Wedding Color Palettes for 2025',
+        status: 'Draft',
+        date: 'Aug 01, 2025',
+        views: '120',
+    },
+    {
+        category: 'Real Weddings',
+        title: 'A Modern Fairytale: Sarah & Tom\'s Downtown Wedding',
+        status: 'Published',
+        date: 'Jul 28, 2025',
+        views: '250',
+    }
 ];
 
 export default function BlogAdminPage() {
+  const publishedPosts = blogPosts.filter(p => p.status === 'Published');
+  const draftPosts = blogPosts.filter(p => p.status === 'Draft');
+
+  const renderTable = (posts: typeof blogPosts) => (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Title</TableHead>
+          <TableHead className="hidden md:table-cell">Category</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="hidden md:table-cell">Date</TableHead>
+          <TableHead className="hidden md:table-cell">Views</TableHead>
+          <TableHead>
+            <span className="sr-only">Actions</span>
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {posts.map((post) => (
+          <TableRow key={post.title}>
+            <TableCell className="font-medium">
+              {post.title}
+            </TableCell>
+            <TableCell className="hidden md:table-cell">
+              {post.category}
+            </TableCell>
+            <TableCell>
+              <Badge variant={post.status === 'Published' ? 'default' : 'secondary'}>
+                {post.status}
+              </Badge>
+            </TableCell>
+            <TableCell className="hidden md:table-cell">
+              {post.date}
+            </TableCell>
+             <TableCell className="hidden md:table-cell">
+              {post.views}
+            </TableCell>
+            <TableCell>
+               <Button size="sm" variant="outline">Edit</Button>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+
   return (
     <Tabs defaultValue="all">
       <div className="flex items-center">
@@ -77,57 +131,40 @@ export default function BlogAdminPage() {
           </Button>
         </div>
       </div>
-      <TabsContent value="all">
-        <Card x-chunk="dashboard-06-chunk-0">
+      <Card x-chunk="dashboard-06-chunk-0" className="mt-4">
           <CardHeader>
             <CardTitle>Blog Posts</CardTitle>
             <CardDescription>
-              Manage your blog articles and content.
+              Manage your blog articles and content for the inspirations page.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Title</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="hidden md:table-cell">
-                    Created at
-                  </TableHead>
-                  <TableHead>
-                    <span className="sr-only">Actions</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {blogPosts.map((post) => (
-                  <TableRow key={post.title}>
-                    <TableCell className="font-medium">
-                      {post.title}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={post.status === 'Published' ? 'default' : 'secondary'}>
-                        {post.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      {post.createdAt}
-                    </TableCell>
-                    <TableCell>
-                       <Button size="sm" variant="outline">Edit</Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+            <TabsContent value="all">
+              {renderTable(blogPosts)}
+               <CardFooter className="px-0 pt-6">
+                <div className="text-xs text-muted-foreground">
+                  Showing <strong>1-{blogPosts.length}</strong> of <strong>{blogPosts.length}</strong> posts
+                </div>
+              </CardFooter>
+            </TabsContent>
+            <TabsContent value="published">
+              {renderTable(publishedPosts)}
+               <CardFooter className="px-0 pt-6">
+                <div className="text-xs text-muted-foreground">
+                  Showing <strong>1-{publishedPosts.length}</strong> of <strong>{publishedPosts.length}</strong> published posts
+                </div>
+              </CardFooter>
+            </TabsContent>
+            <TabsContent value="draft">
+              {renderTable(draftPosts)}
+               <CardFooter className="px-0 pt-6">
+                <div className="text-xs text-muted-foreground">
+                  Showing <strong>1-{draftPosts.length}</strong> of <strong>{draftPosts.length}</strong> draft posts
+                </div>
+              </CardFooter>
+            </TabsContent>
           </CardContent>
-          <CardFooter>
-            <div className="text-xs text-muted-foreground">
-              Showing <strong>1-{blogPosts.length}</strong> of <strong>{blogPosts.length}</strong> posts
-            </div>
-          </CardFooter>
         </Card>
-      </TabsContent>
     </Tabs>
   );
 }
