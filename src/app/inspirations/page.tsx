@@ -18,6 +18,7 @@ import Autoplay from "embla-carousel-autoplay";
 
 const allArticles = [
     {
+        slug: 'zetira-raul-prewedding',
         category: 'Real Weddings',
         title: 'Zetira & Raul: Inspirasi Foto Prewedding Adat Minang di Rumah Makan Padang',
         date: 'Aug 13, 2025',
@@ -27,6 +28,7 @@ const allArticles = [
         description: 'Ketika cinta dan budaya bertemu, seperti sesi foto prewedding dari pasangan Zetira dan Raul. Mengangkat Adat...',
     },
     {
+        slug: 'calvin-revi-wedding',
         category: 'Real Weddings',
         title: 'Sebuah Panggung Cinta Bernuansa Maroon dari Sepasang Profesional Industri Pernikahan, Calvin dan Revi',
         date: 'Jul 30, 2025',
@@ -36,6 +38,7 @@ const allArticles = [
         description: 'Pernikahan Calvin dan Revi adalah perayaan cinta yang megah dengan nuansa maroon yang hangat dan romantis...',
     },
     {
+        slug: 'balacuik-malapeh-bujang',
         category: 'Wedding Ideas',
         title: 'Balacuik Malapeh Bujang: Tradisi Pelepasan Masa Lajang Calon Pengan...',
         date: 'Aug 08, 2025',
@@ -45,6 +48,7 @@ const allArticles = [
         description: 'Menyelami keindahan tradisi Balacuik Malapeh Bujang, sebuah upacara adat yang penuh makna dan haru.',
     },
     {
+        slug: 'narrel-tristan-prewedding',
         category: 'Pre-Weddings',
         title: 'Narrel & Tristan: Inspirasi Prewedding dengan Konsep Nusantara yang...',
         date: 'Aug 06, 2025',
@@ -196,24 +200,26 @@ export default function InspirationsPage() {
 
                     <div className="p-4 space-y-4 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3">
                         {filteredArticles.map((article, index) => (
-                            <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                                <CardContent className="p-0">
-                                    <div className="relative">
-                                        <Image src={article.image} alt={article.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={article.hint}/>
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                                        <div className="absolute bottom-0 left-0 p-4 text-white">
-                                            <p className="text-sm">{article.category}</p>
-                                            <h2 className="text-xl font-bold">{article.title}</h2>
-                                            <p className="text-xs mt-1">{article.date} | {article.views}</p>
+                            <Link key={index} href={`/inspirations/blog/${article.slug}`}>
+                                <Card className="overflow-hidden rounded-lg shadow-sm cursor-pointer h-full">
+                                    <CardContent className="p-0">
+                                        <div className="relative">
+                                            <Image src={article.image} alt={article.title} width={600} height={400} className="w-full h-auto object-cover" data-ai-hint={article.hint}/>
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                            <div className="absolute bottom-0 left-0 p-4 text-white">
+                                                <p className="text-sm">{article.category}</p>
+                                                <h2 className="text-xl font-bold">{article.title}</h2>
+                                                <p className="text-xs mt-1">{article.date} | {article.views}</p>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div className="p-4 bg-card">
-                                        <p className="text-sm text-muted-foreground">
-                                            {article.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
-                                        </p>
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                        <div className="p-4 bg-card">
+                                            <p className="text-sm text-muted-foreground">
+                                                {article.description} <span className="text-primary font-semibold">Read More</span>
+                                            </p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </Link>
                         ))}
                     </div>
                 </main>

@@ -18,6 +18,7 @@ import Autoplay from "embla-carousel-autoplay";
 
 const allArticles = [
     {
+        slug: 'zetira-raul-prewedding',
         category: 'Real Weddings',
         title: 'Zetira & Raul: Inspirasi Foto Prewedding Adat Minang di Rumah Makan Padang',
         date: 'Aug 13, 2025',
@@ -28,6 +29,7 @@ const allArticles = [
         featured: true,
     },
     {
+        slug: 'balacuik-malapeh-bujang',
         category: 'Wedding Ideas',
         title: 'Balacuik Malapeh Bujang: Tradisi Pelepasan Masa Lajang Calon Pengan...',
         date: 'Aug 08, 2025',
@@ -38,6 +40,7 @@ const allArticles = [
         featured: false,
     },
     {
+        slug: 'narrel-tristan-prewedding',
         category: 'Pre-Weddings',
         title: 'Narrel & Tristan: Inspirasi Prewedding dengan Konsep Nusantara yang...',
         date: 'Aug 06, 2025',
@@ -48,6 +51,7 @@ const allArticles = [
         featured: false,
     },
      {
+        slug: 'top-10-wedding-color-palettes',
         category: 'Wedding Ideas',
         title: 'Top 10 Wedding Color Palettes for 2025',
         date: 'Aug 01, 2025',
@@ -58,6 +62,7 @@ const allArticles = [
         featured: false,
     },
     {
+        slug: 'sarah-tom-modern-wedding',
         category: 'Real Weddings',
         title: 'A Modern Fairytale: Sarah & Tom\'s Downtown Wedding',
         date: 'Jul 28, 2025',
@@ -212,40 +217,44 @@ export default function BlogPage() {
 
                 <div className="p-4 space-y-4 md:grid md:grid-cols-3 md:gap-6">
                     {featuredArticle && (
-                        <Card className="overflow-hidden rounded-lg shadow-sm md:col-span-3">
-                            <CardContent className="p-0 md:flex">
-                                <div className="relative md:w-2/3">
-                                    <Image src={featuredArticle.image} alt={featuredArticle.title} width={800} height={450} className="w-full h-auto object-cover" data-ai-hint={featuredArticle.hint}/>
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent md:bg-gradient-to-r"></div>
-                                    <div className="absolute bottom-0 left-0 p-4 text-white">
-                                        <p className="text-sm">{featuredArticle.category}</p>
-                                        <h2 className="text-xl md:text-3xl font-bold">{featuredArticle.title}</h2>
-                                        <p className="text-xs mt-1">{featuredArticle.date} | {featuredArticle.views}</p>
+                         <Link href={`/inspirations/blog/${featuredArticle.slug}`} className="md:col-span-3">
+                            <Card className="overflow-hidden rounded-lg shadow-sm cursor-pointer">
+                                <CardContent className="p-0 md:flex">
+                                    <div className="relative md:w-2/3">
+                                        <Image src={featuredArticle.image} alt={featuredArticle.title} width={800} height={450} className="w-full h-auto object-cover" data-ai-hint={featuredArticle.hint}/>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent md:bg-gradient-to-r"></div>
+                                        <div className="absolute bottom-0 left-0 p-4 text-white">
+                                            <p className="text-sm">{featuredArticle.category}</p>
+                                            <h2 className="text-xl md:text-3xl font-bold">{featuredArticle.title}</h2>
+                                            <p className="text-xs mt-1">{featuredArticle.date} | {featuredArticle.views}</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="p-4 bg-card md:w-1/3 md:flex md:items-center">
-                                    <p className="text-sm text-muted-foreground">
-                                        {featuredArticle.description} <Link href="#" className="text-primary font-semibold">Read More</Link>
-                                    </p>
-                                </div>
-                            </CardContent>
-                        </Card>
+                                    <div className="p-4 bg-card md:w-1/3 md:flex md:items-center">
+                                        <p className="text-sm text-muted-foreground">
+                                            {featuredArticle.description} <span className="text-primary font-semibold">Read More</span>
+                                        </p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                         </Link>
                     )}
 
                     <div className="space-y-4 md:col-span-3 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
                         {otherArticles.map((article, index) => (
-                            <Card key={index} className="overflow-hidden rounded-lg shadow-sm">
-                               <CardContent className="p-0 flex md:flex-col">
-                                   <div className="w-1/3 md:w-full">
-                                    <Image src={article.image} alt={article.title} width={300} height={200} className="object-cover h-full w-full aspect-video" data-ai-hint={article.hint}/>
-                                   </div>
-                                   <div className="p-3 w-2/3 bg-card md:w-full">
-                                        <p className="text-xs text-muted-foreground">{article.category}</p>
-                                        <h3 className="text-sm font-semibold leading-tight mt-1">{article.title}</h3>
-                                        <p className="text-xs text-muted-foreground mt-1">{article.date} | {article.views}</p>
-                                   </div>
-                               </CardContent>
-                            </Card>
+                            <Link key={index} href={`/inspirations/blog/${article.slug}`}>
+                                <Card className="overflow-hidden rounded-lg shadow-sm cursor-pointer h-full">
+                                   <CardContent className="p-0 flex md:flex-col">
+                                       <div className="w-1/3 md:w-full">
+                                        <Image src={article.image} alt={article.title} width={300} height={200} className="object-cover h-full w-full aspect-video" data-ai-hint={article.hint}/>
+                                       </div>
+                                       <div className="p-3 w-2/3 bg-card md:w-full">
+                                            <p className="text-xs text-muted-foreground">{article.category}</p>
+                                            <h3 className="text-sm font-semibold leading-tight mt-1">{article.title}</h3>
+                                            <p className="text-xs text-muted-foreground mt-1">{article.date} | {article.views}</p>
+                                       </div>
+                                   </CardContent>
+                                </Card>
+                            </Link>
                         ))}
                     </div>
                 </div>
