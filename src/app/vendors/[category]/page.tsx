@@ -30,7 +30,8 @@ const categoryNames: { [key: string]: string } = {
 
 
 export default function VendorCategoryPage({ params }: { params: { category: string } }) {
-    const categorySlug = params.category;
+    const resolvedParams = React.use(Promise.resolve(params));
+    const categorySlug = resolvedParams.category;
     
     const vendors = categorySlug === 'vendors' 
         ? allVendors 
