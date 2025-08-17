@@ -38,7 +38,30 @@ const allVendorsData: any = {
             { name: 'Andi & Rina', quote: 'Professional, creative, and so easy to work with. Our wedding was more beautiful than we could have ever imagined.', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=100&h=100&fit=crop', hint: 'satisfied couple portrait' },
         ]
     },
-    // Add other vendor data here as needed, matching the slugs from other pages
+    'axioo-photography': {
+        name: 'Axioo Photography',
+        category: 'Photographer',
+        rating: '4.9',
+        reviews: 210,
+        location: 'Bali, ID',
+        avatar: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=100&h=100&fit=crop',
+        avatarHint: 'photography studio logo',
+        images: [
+            { src: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=800&h=600&fit=crop', hint: 'bride and groom portrait' },
+            { src: 'https://images.unsplash.com/photo-1597864837533-524ac192515b?q=80&w=800&h=600&fit=crop', hint: 'traditional prewedding photoshoot' },
+            { src: 'https://images.unsplash.com/photo-1611062194380-381b1a7f7b76?q=80&w=800&h=600&fit=crop', hint: 'minimalist prewedding stairs' },
+        ],
+        about: 'Axioo Photography is a collective of photographers, videographers, and storytellers who believe in capturing moments of love in their most authentic form. Our style is a blend of fine art and photojournalism, creating timeless images that you will cherish for a lifetime. We are based in Bali but travel worldwide to capture beautiful stories.',
+        packages: [
+            { name: 'Pre-Wedding Photoshoot', price: 'IDR 25,000,000', description: 'A full-day photoshoot at up to 3 locations, including 100 edited photos and a premium album.' },
+            { name: 'Wedding Day Documentation', price: 'IDR 45,000,000', description: '10 hours of coverage by 2 photographers and 2 videographers, including a cinematic wedding film.' },
+            { name: 'Engagement Session', price: 'IDR 10,000,000', description: 'A 2-hour lifestyle photoshoot to celebrate your engagement.' },
+        ],
+        testimonials: [
+            { name: 'Olivia & Liam', quote: 'Axioo captured our day perfectly. The photos are stunning and truly reflect the joy and love we felt. We couldn\'t be happier!', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&h=100&fit=crop', hint: 'happy bride portrait' },
+            { name: 'Beni & Gita', quote: 'They made us feel so comfortable in front of the camera. The result is a collection of natural, beautiful photos that we will treasure forever. Thank you, Axioo!', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&h=100&fit=crop', hint: 'happy couple portrait' },
+        ]
+    },
 };
 
 
@@ -195,3 +218,5 @@ export default function VendorDetailPage() {
         </div>
     );
 }
+
+    
