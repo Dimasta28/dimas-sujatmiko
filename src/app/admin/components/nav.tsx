@@ -45,11 +45,11 @@ export function AdminNav() {
     return (
         <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
             {navItems.map((item) => (
-                'subItems' in item ? (
+                'subItems' in item && item.subItems ? (
                      <Collapsible key={item.label} open={openCollapsible === item.label} onOpenChange={() => setOpenCollapsible(openCollapsible === item.label ? null : item.label)}>
                         <CollapsibleTrigger className={cn(
                             'flex items-center justify-between w-full gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
-                             {'bg-muted text-primary': item.subItems.some(sub => pathname.startsWith(sub.href))}
+                             {'bg-muted text-primary': item.subItems && item.subItems.some(sub => pathname.startsWith(sub.href))}
                         )}>
                             <div className="flex items-center gap-3">
                                <item.icon className="h-4 w-4" />
