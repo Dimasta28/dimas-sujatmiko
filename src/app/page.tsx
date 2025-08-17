@@ -76,7 +76,7 @@ export default function Home() {
                   <Link href="/store">
                     <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
-                        <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
+                        <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
                           <Image
                             src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&h=350&fit=crop"
                             alt="Bride Deals"
@@ -94,7 +94,7 @@ export default function Home() {
                   <Link href="/inspirations/blog">
                     <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
-                        <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
+                        <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
                            <Image
                             src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=350&fit=crop"
                             alt="Bride Market"
@@ -112,7 +112,7 @@ export default function Home() {
                   <Link href="/vendors">
                     <div className="p-1 md:p-0">
                       <Card className="overflow-hidden rounded-lg">
-                        <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
+                        <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
                            <Image
                             src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=350&fit=crop"
                             alt="Hilda by Bride"

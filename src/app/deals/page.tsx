@@ -102,7 +102,7 @@ export default function DealsPage() {
                             <Link href="/store">
                                 <div className="p-1">
                                   <Card className="overflow-hidden rounded-lg">
-                                    <CardContent className="relative flex aspect-video md:aspect-[16/7] items-center justify-center p-0">
+                                    <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
                                       <Image
                                         src="https://placehold.co/800x350.png"
                                         alt="Bride Deals"
