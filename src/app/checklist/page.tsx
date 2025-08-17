@@ -8,12 +8,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Header } from '@/components/Header';
-import { ListChecks, PlusCircle, PieChart as PieChartIcon, Trash2 } from 'lucide-react';
+import { ListChecks, PlusCircle, ArrowLeft, PieChart as PieChartIcon, Trash2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 const initialChecklistData = [
   {
@@ -180,7 +181,10 @@ export default function ChecklistPage() {
   return (
     <div className="bg-background text-foreground min-h-screen">
       <Header />
-      <div className="md:hidden sticky top-0 bg-background z-10 shadow-sm">
+       <div className="md:hidden sticky top-0 bg-background z-10 shadow-sm flex items-center">
+        <Link href="/" className="p-3">
+            <ArrowLeft />
+        </Link>
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 rounded-none h-auto p-0">
               <TabsTrigger value="checklist" className={cn("py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/10", { 'bg-primary text-primary-foreground': activeTab === 'checklist', 'text-muted-foreground': activeTab !== 'checklist' })}>Checklist</TabsTrigger>
