@@ -6,7 +6,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Header } from '@/components/Header';
-import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 
 export default function ProfilePage() {
   return (
@@ -64,7 +63,6 @@ export default function ProfilePage() {
                         <Palette size={20} className="mr-3" />
                         <span>Appearance</span>
                     </div>
-                    <ThemeSwitcher />
                 </div>
                  <Separator />
                 <div className="flex items-center justify-between p-3 rounded-lg hover:bg-accent text-red-500 cursor-pointer">
