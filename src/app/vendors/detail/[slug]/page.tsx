@@ -50,12 +50,12 @@ const allVendorsData: any = {
         avatar: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=100&h=100&fit=crop',
         avatarHint: 'photography studio logo',
         images: [
-            { src: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=800&h=600&fit=crop', hint: 'bride and groom portrait' },
-            { src: 'https://images.unsplash.com/photo-1597864837533-524ac192515b?q=80&w=800&h=600&fit=crop', hint: 'traditional prewedding photoshoot' },
-            { src: 'https://images.unsplash.com/photo-1611062194380-381b1a7f7b76?q=80&w=800&h=600&fit=crop', hint: 'minimalist prewedding stairs' },
-            { src: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=800&h=600&fit=crop', hint: 'wedding photography session' },
-            { src: 'https://images.unsplash.com/photo-1542844827-068d13233b22?q=80&w=800&h=600&fit=crop', hint: 'couple prewedding nusantara' },
-            { src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=800&h=600&fit=crop', hint: 'couple holding hands' },
+            { src: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=700&fit=crop', hint: 'bride and groom portrait' },
+            { src: 'https://images.unsplash.com/photo-1597864837533-524ac192515b?q=80&w=600&h=800&fit=crop', hint: 'traditional prewedding photoshoot' },
+            { src: 'https://images.unsplash.com/photo-1611062194380-381b1a7f7b76?q=80&w=600&h=900&fit=crop', hint: 'minimalist prewedding stairs' },
+            { src: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=600&h=600&fit=crop', hint: 'wedding photography session' },
+            { src: 'https://images.unsplash.com/photo-1542844827-068d13233b22?q=80&w=600&h=400&fit=crop', hint: 'couple prewedding nusantara' },
+            { src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600&h=800&fit=crop', hint: 'couple holding hands' },
         ],
         about: 'Axioo Photography is a collective of photographers, videographers, and storytellers who believe in capturing moments of love in their most authentic form. Our style is a blend of fine art and photojournalism, creating timeless images that you will cherish for a lifetime. We are based in Bali but travel worldwide to capture beautiful stories.',
         packages: [
@@ -77,12 +77,12 @@ const allVendorsData: any = {
         avatar: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=100&h=100&fit=crop',
         avatarHint: 'decoration company logo',
         images: [
-            { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=600&fit=crop', hint: 'outdoor wedding reception' },
-            { src: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=800&h=600&fit=crop', hint: 'wedding floral backdrop' },
-            { src: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=800&h=600&fit=crop', hint: 'luxury ballroom decor' },
-            { src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=600&fit=crop', hint: 'pink wedding theme' },
-            { src: 'https://images.unsplash.com/photo-1587823521362-e6133d45541e?q=80&w=800&h=600&fit=crop', hint: 'wedding color palette' },
-            { src: 'https://images.unsplash.com/photo-1542119776-6819973229b4?q=80&w=800&h=600&fit=crop', hint: 'wedding expo decor' },
+            { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&h=800&fit=crop', hint: 'outdoor wedding reception' },
+            { src: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=600&h=800&fit=crop', hint: 'wedding floral backdrop' },
+            { src: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=750&fit=crop', hint: 'luxury ballroom decor' },
+            { src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=600&h=700&fit=crop', hint: 'pink wedding theme' },
+            { src: 'https://images.unsplash.com/photo-1587823521362-e6133d45541e?q=80&w=600&h=900&fit=crop', hint: 'wedding color palette' },
+            { src: 'https://images.unsplash.com/photo-1542119776-6819973229b4?q=80&w=600&h=500&fit=crop', hint: 'wedding expo decor' },
         ],
         about: 'Suryanto Decoration transforms spaces into magical wedding venues. We specialize in creating bespoke themes that reflect your personality, from classic elegance to modern romance. Our team of designers and florists work together to ensure every detail is perfect, creating an unforgettable atmosphere for you and your guests.',
         packages: [
@@ -136,120 +136,92 @@ export default function VendorDetailPage() {
                     <span className="text-foreground truncate max-w-xs">{vendor.name}</span>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                    {/* Main Content */}
-                    <div className="lg:col-span-3">
-                        <div className="mt-8">
-                             <Tabs defaultValue="portfolio" className="w-full">
-                                <TabsList className="grid w-full grid-cols-4">
-                                    <TabsTrigger value="portfolio">Portfolio</TabsTrigger>
-                                    <TabsTrigger value="about">About</TabsTrigger>
-                                    <TabsTrigger value="packages">Packages</TabsTrigger>
-                                    <TabsTrigger value="reviews">Reviews</TabsTrigger>
-                                </TabsList>
-                                <TabsContent value="portfolio" className="mt-4">
-                                    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4">
-                                        {vendor.images.map((img: any, index: number) => (
-                                            <div key={index} className="rounded-lg overflow-hidden aspect-square">
-                                                <Image 
-                                                    src={img.src} 
-                                                    alt={img.hint} 
-                                                    width={400} 
-                                                    height={400} 
-                                                    className="w-full h-full object-cover"
-                                                    data-ai-hint={img.hint}
-                                                />
-                                            </div>
-                                        ))}
-                                    </div>
-                                </TabsContent>
-                                <TabsContent value="about" className="mt-4 prose max-w-none text-muted-foreground">
-                                    <p>{vendor.about}</p>
-                                </TabsContent>
-                                <TabsContent value="packages" className="mt-4 space-y-4">
-                                     {vendor.packages.map((pkg: any, index: number) => (
-                                        <Card key={index}>
-                                            <CardContent className="p-4">
-                                                <h4 className="font-semibold">{pkg.name}</h4>
-                                                <p className="text-primary font-bold mt-1">{pkg.price}</p>
-                                                <p className="text-sm text-muted-foreground mt-1">{pkg.description}</p>
-                                            </CardContent>
-                                        </Card>
-                                     ))}
-                                </TabsContent>
-                                <TabsContent value="reviews" className="mt-4 space-y-6">
-                                     {vendor.testimonials.map((testimonial: any, index: number) => (
-                                         <div key={index} className="flex items-start gap-4">
-                                             <Avatar>
-                                                <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint} />
-                                                <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                                             </Avatar>
-                                             <div>
-                                                 <p className="font-semibold">{testimonial.name}</p>
-                                                 <p className="text-sm text-muted-foreground italic">"{testimonial.quote}"</p>
-                                             </div>
-                                         </div>
-                                     ))}
-                                </TabsContent>
-                            </Tabs>
+                {/* Vendor Header */}
+                <div className="flex flex-col items-center text-center">
+                    <Avatar className="w-24 h-24 mb-4">
+                        <AvatarImage src={vendor.avatar} alt={vendor.name} data-ai-hint={vendor.avatarHint} />
+                        <AvatarFallback>{vendor.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <h1 className="text-3xl font-bold">{vendor.name}</h1>
+                    <p className="text-muted-foreground">{vendor.category}</p>
+                    <div className="flex items-center gap-4 mt-2">
+                        <div className="flex items-center gap-1">
+                            <Star size={16} className="text-yellow-500 fill-current" />
+                            <span>{vendor.rating} ({vendor.reviews} reviews)</span>
+                        </div>
+                         <div className="flex items-center gap-1">
+                            <MapPin size={16} className="text-muted-foreground" />
+                            <span>{vendor.location}</span>
                         </div>
                     </div>
-
-                    {/* Sidebar */}
-                    <div className="lg:col-span-2">
-                        <Card className="sticky top-24 shadow-lg">
-                            <CardHeader className="flex flex-row items-center gap-4">
-                                <Avatar className="w-16 h-16">
-                                    <AvatarImage src={vendor.avatar} alt={vendor.name} data-ai-hint={vendor.avatarHint} />
-                                    <AvatarFallback>{vendor.name.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <CardTitle className="text-2xl">{vendor.name}</CardTitle>
-                                    <p className="text-muted-foreground">{vendor.category}</p>
-                                </div>
-                            </CardHeader>
-                            <CardContent>
-                                <div className="flex justify-around items-center text-center bg-muted p-3 rounded-lg">
-                                    <div>
-                                        <p className="font-bold text-lg">{vendor.rating}</p>
-                                        <p className="text-xs text-muted-foreground">Rating</p>
-                                    </div>
-                                    <Separator orientation="vertical" className="h-8" />
-                                    <div>
-                                        <p className="font-bold text-lg">{vendor.reviews}</p>
-                                        <p className="text-xs text-muted-foreground">Reviews</p>
-                                    </div>
-                                     <Separator orientation="vertical" className="h-8" />
-                                    <div>
-                                        <p className="font-bold text-lg">10+</p>
-                                        <p className="text-xs text-muted-foreground">Years</p>
-                                    </div>
-                                </div>
-                                
-                                <div className="mt-4 space-y-3">
-                                    <div className="flex items-center">
-                                        <MapPin className="w-5 h-5 mr-3 text-primary" />
-                                        <span className="text-muted-foreground">{vendor.location}</span>
-                                    </div>
-                                     <div className="flex items-center">
-                                        <Phone className="w-5 h-5 mr-3 text-primary" />
-                                        <span className="text-muted-foreground">+62 123 4567 8910</span>
-                                    </div>
-                                </div>
-
-                                <div className="mt-6 flex flex-col gap-3">
-                                    <Button size="lg" className="w-full bg-primary">
-                                        <MessageSquare className="mr-2" />
-                                        Chat
-                                    </Button>
-                                    <Button size="lg" variant="outline" className="w-full">
-                                        <Heart className="mr-2" />
-                                        Follow
-                                    </Button>
-                                </div>
-                            </CardContent>
-                        </Card>
+                     <div className="mt-4 flex gap-3">
+                        <Button className="bg-primary">
+                            <MessageSquare className="mr-2" />
+                            Chat
+                        </Button>
+                        <Button variant="outline">
+                            <Heart className="mr-2" />
+                            Follow
+                        </Button>
                     </div>
+                </div>
+
+                {/* Tabs */}
+                <div className="mt-8">
+                     <Tabs defaultValue="portfolio" className="w-full">
+                        <div className="flex justify-center">
+                            <TabsList className="grid grid-cols-4">
+                                <TabsTrigger value="portfolio">Portfolio</TabsTrigger>
+                                <TabsTrigger value="about">About</TabsTrigger>
+                                <TabsTrigger value="packages">Packages</TabsTrigger>
+                                <TabsTrigger value="reviews">Reviews</TabsTrigger>
+                            </TabsList>
+                        </div>
+                        <TabsContent value="portfolio" className="mt-4">
+                            <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                                {vendor.images.map((img: any, index: number) => (
+                                    <div key={index} className="rounded-lg overflow-hidden break-inside-avoid">
+                                        <Image 
+                                            src={img.src} 
+                                            alt={img.hint} 
+                                            width={600} 
+                                            height={800} 
+                                            className="w-full h-auto object-cover"
+                                            data-ai-hint={img.hint}
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        </TabsContent>
+                        <TabsContent value="about" className="mt-4 prose max-w-none text-muted-foreground text-center">
+                            <p>{vendor.about}</p>
+                        </TabsContent>
+                        <TabsContent value="packages" className="mt-4 space-y-4 max-w-2xl mx-auto">
+                             {vendor.packages.map((pkg: any, index: number) => (
+                                <Card key={index}>
+                                    <CardContent className="p-4">
+                                        <h4 className="font-semibold">{pkg.name}</h4>
+                                        <p className="text-primary font-bold mt-1">{pkg.price}</p>
+                                        <p className="text-sm text-muted-foreground mt-1">{pkg.description}</p>
+                                    </CardContent>
+                                </Card>
+                             ))}
+                        </TabsContent>
+                        <TabsContent value="reviews" className="mt-4 space-y-6 max-w-2xl mx-auto">
+                             {vendor.testimonials.map((testimonial: any, index: number) => (
+                                 <div key={index} className="flex items-start gap-4 text-left">
+                                     <Avatar>
+                                        <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint} />
+                                        <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                                     </Avatar>
+                                     <div>
+                                         <p className="font-semibold">{testimonial.name}</p>
+                                         <p className="text-sm text-muted-foreground italic">"{testimonial.quote}"</p>
+                                     </div>
+                                 </div>
+                             ))}
+                        </TabsContent>
+                    </Tabs>
                 </div>
             </main>
         </div>
