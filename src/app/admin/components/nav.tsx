@@ -26,7 +26,6 @@ const navItems = [
             { href: '/admin/inspirations/categories', label: 'Categories' },
         ]
     },
-    { href: '/admin/packages', label: 'Packages', icon: Package },
     { 
         label: 'Store', 
         icon: StoreIcon,
