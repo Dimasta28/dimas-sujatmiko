@@ -39,6 +39,7 @@ export default function Home() {
     { name: 'Elois Wedding Planner', slug: 'elois-wedding-planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
     { name: 'The Ritz-Carlton', slug: 'the-ritz-carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
     { name: 'Axioo Photography', slug: 'axioo-photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
+    { name: 'Suryanto Decoration', slug: 'suryanto-decoration', category: 'Decoration', categorySlug: 'decoration', rating: '4.8', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&h=400&fit=crop', hint: 'wedding reception decor', location: 'Jakarta, ID' },
     { name: 'The Four Seasons', slug: 'the-four-seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue', location: 'Bali, ID' },
     { name: 'David Lee Photography', slug: 'david-lee-photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.8', image: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=600&h=400&fit=crop', hint: 'wedding photography session', location: 'Jakarta, ID' },
   ];
@@ -60,7 +61,7 @@ export default function Home() {
     <div className="bg-background text-foreground w-full">
        <Header />
       <div className="md:container">
-        <main className="space-y-6 pt-2 md:py-6">
+        <main className="space-y-6 pt-0 md:py-6">
           <Carousel 
               className="w-full"
               opts={{

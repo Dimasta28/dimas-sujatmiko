@@ -62,6 +62,30 @@ const allVendorsData: any = {
             { name: 'Beni & Gita', quote: 'They made us feel so comfortable in front of the camera. The result is a collection of natural, beautiful photos that we will treasure forever. Thank you, Axioo!', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&h=100&fit=crop', hint: 'happy couple portrait' },
         ]
     },
+    'suryanto-decoration': {
+        name: 'Suryanto Decoration',
+        category: 'Decoration',
+        rating: '4.8',
+        reviews: 95,
+        location: 'Jakarta, ID',
+        avatar: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=100&h=100&fit=crop',
+        avatarHint: 'decoration company logo',
+        images: [
+            { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=600&fit=crop', hint: 'outdoor wedding reception' },
+            { src: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=800&h=600&fit=crop', hint: 'wedding floral backdrop' },
+            { src: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=800&h=600&fit=crop', hint: 'luxury ballroom decor' },
+        ],
+        about: 'Suryanto Decoration transforms spaces into magical wedding venues. We specialize in creating bespoke themes that reflect your personality, from classic elegance to modern romance. Our team of designers and florists work together to ensure every detail is perfect, creating an unforgettable atmosphere for you and your guests.',
+        packages: [
+            { name: 'Classic Elegance Package', price: 'IDR 80,000,000', description: 'Full venue decoration with a classic and timeless theme, including stage, aisle, and table centerpieces.' },
+            { name: 'Modern Romance Package', price: 'IDR 120,000,000', description: 'A chic and modern decor setup with custom lighting and premium floral arrangements.' },
+            { name: 'Floral Fantasy Package', price: 'IDR 95,000,000', description: 'An abundance of fresh flowers to create a lush, garden-like feel indoors or outdoors.' },
+        ],
+        testimonials: [
+            { name: 'Eka & Dwi', quote: 'The decoration was breathtaking! It was exactly what we dreamed of and more. Thank you, Suryanto Decoration, for making our venue so magical.', avatar: 'https://images.unsplash.com/photo-1520466809213-7b9a56adcd45?q=80&w=100&h=100&fit=crop', hint: 'happy client couple' },
+            { name: 'Fajar & Senja', quote: 'Our guests couldn\'t stop complimenting the decor. The team was so professional and brought our vision to life flawlessly.', avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=100&h=100&fit=crop', hint: 'satisfied client man' },
+        ]
+    },
 };
 
 
