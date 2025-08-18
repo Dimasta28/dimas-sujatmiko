@@ -22,6 +22,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Trash2, PlusCircle } from 'lucide-react';
 import Image from 'next/image';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const allVendorsData: any = {
     'elois-wedding-planner': {
@@ -218,26 +219,35 @@ export default function EditVendorPage() {
           <CardDescription>Manage the service packages offered by this vendor.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          {vendor.packages.map((pkg: any, index: number) => (
-            <div key={index} className="p-4 border rounded-lg space-y-3 relative">
-                 <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-6 w-6">
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                </Button>
-              <div className="space-y-1">
-                <Label htmlFor={`pkg-name-${index}`}>Package Name</Label>
-                <Input id={`pkg-name-${index}`} defaultValue={pkg.name} />
-              </div>
-               <div className="space-y-1">
-                <Label htmlFor={`pkg-price-${index}`}>Price</Label>
-                <Input id={`pkg-price-${index}`} defaultValue={pkg.price} />
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor={`pkg-desc-${index}`}>Description</Label>
-                <Textarea id={`pkg-desc-${index}`} defaultValue={pkg.description} rows={3} />
-              </div>
-            </div>
-          ))}
-           <Button variant="outline" className="w-full">
+            <Accordion type="multiple" className="w-full">
+                {vendor.packages.map((pkg: any, index: number) => (
+                    <AccordionItem value={`item-${index}`} key={index}>
+                        <div className="flex items-center w-full">
+                            <AccordionTrigger className="flex-grow">{pkg.name}</AccordionTrigger>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 ml-2">
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                        </div>
+                        <AccordionContent>
+                             <div className="p-4 border-t space-y-3">
+                                <div className="space-y-1">
+                                    <Label htmlFor={`pkg-name-${index}`}>Package Name</Label>
+                                    <Input id={`pkg-name-${index}`} defaultValue={pkg.name} />
+                                </div>
+                                <div className="space-y-1">
+                                    <Label htmlFor={`pkg-price-${index}`}>Price</Label>
+                                    <Input id={`pkg-price-${index}`} defaultValue={pkg.price} />
+                                </div>
+                                <div className="space-y-1">
+                                    <Label htmlFor={`pkg-desc-${index}`}>Description</Label>
+                                    <Textarea id={`pkg-desc-${index}`} defaultValue={pkg.description} rows={3} />
+                                </div>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                 ))}
+            </Accordion>
+           <Button variant="outline" className="w-full mt-4">
             <PlusCircle className="mr-2 h-4 w-4" /> Add Package
           </Button>
         </CardContent>
