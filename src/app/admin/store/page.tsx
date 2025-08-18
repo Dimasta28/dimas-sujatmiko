@@ -61,45 +61,55 @@ import { Textarea } from '@/components/ui/textarea';
 const allProducts = [
     { 
         name: 'All In Premium Package', 
+        slug: 'all-in-premium-package',
         status: 'Active',
         originalPrice: 'IDR 350,000,000',
         price: 'IDR 332,500,000', 
         image: 'https://images.unsplash.com/photo-1595843484218-1121d5a499a2?q=80&w=400&h=400&fit=crop', 
         stock: 5,
         category: 'Wedding Package',
+        description: 'A comprehensive package for a grand wedding celebration. Includes venue, catering for 500 pax, premium decoration, entertainment, and full WO services.'
     },
     { 
         name: 'Java Paragon Hotel', 
+        slug: 'java-paragon-hotel',
         status: 'Active',
         originalPrice: 'IDR 151,350,000',
         price: 'IDR 143,782,500', 
         image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=400&h=400&fit=crop',
         stock: 10,
         category: 'Venue',
+        description: 'Host your wedding at the luxurious Java Paragon Hotel. This package includes ballroom rental, buffet for 300 pax, and a complimentary one-night stay.'
     },
     { 
         name: 'Luxury Beach Wedding', 
+        slug: 'luxury-beach-wedding',
         status: 'Draft',
         price: 'IDR 475,000,000', 
         image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=400&h=400&fit=crop', 
         stock: 2,
         category: 'Wedding Package',
+        description: 'An exclusive beach wedding package in Bali for an unforgettable experience. Includes private villa, catering for 100 pax, and international DJ.'
     },
     { 
         name: 'Garden Party Intimate', 
+        slug: 'garden-party-intimate',
         status: 'Active',
         price: 'IDR 110,000,000', 
         image: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=400&h=400&fit=crop', 
         stock: 8,
         category: 'Wedding Package',
+        description: 'Create a beautiful and intimate garden wedding party for up to 50 guests. Includes rustic decoration, canapes, and acoustic band.'
     },
     { 
         name: 'Classic Ballroom Grand', 
+        slug: 'classic-ballroom-grand',
         status: 'Archived',
         price: 'IDR 235,000,000', 
         image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=400&h=400&fit=crop', 
         stock: 0,
         category: 'Venue',
+        description: 'A classic and grand ballroom package for a timeless wedding celebration. Suitable for up to 800 guests.'
     },
 ];
 
@@ -344,7 +354,9 @@ export default function StoreManagementPage() {
                       {product.stock}
                     </TableCell>
                     <TableCell>
-                       <Button size="sm" variant="outline">Edit</Button>
+                      <Link href={`/admin/store/${product.slug}/edit`}>
+                        <Button size="sm" variant="outline">Edit</Button>
+                      </Link>
                     </TableCell>
                   </TableRow>
                 ))}
