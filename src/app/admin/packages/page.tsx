@@ -46,6 +46,7 @@ import {
 const allPackages = [
     { 
         name: 'All In Premium Package', 
+        slug: 'all-in-premium-package',
         status: 'Active',
         price: 'IDR 332,500,000', 
         image: 'https://images.unsplash.com/photo-1595843484218-1121d5a499a2?q=80&w=400&h=400&fit=crop', 
@@ -55,6 +56,7 @@ const allPackages = [
     },
     { 
         name: 'Luxury Beach Wedding', 
+        slug: 'luxury-beach-wedding',
         status: 'Draft',
         price: 'IDR 475,000,000', 
         image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=400&h=400&fit=crop', 
@@ -64,6 +66,7 @@ const allPackages = [
     },
     { 
         name: 'Garden Party Intimate', 
+        slug: 'garden-party-intimate',
         status: 'Active',
         price: 'IDR 110,000,000', 
         image: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=400&h=400&fit=crop', 
@@ -133,7 +136,9 @@ export default function PackagesPage() {
               {pkg.stock}
             </TableCell>
             <TableCell>
-               <Button size="sm" variant="outline">Edit</Button>
+               <Link href={`/admin/packages/${pkg.slug}/edit`}>
+                 <Button size="sm" variant="outline">Edit</Button>
+               </Link>
             </TableCell>
           </TableRow>
         ))}
