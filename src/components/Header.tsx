@@ -38,7 +38,9 @@ export function Header() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" className="text-sm font-normal">Menjadi Vendor</Button>
+            <Link href="/vendors/register">
+                <Button variant="ghost" className="text-sm font-normal">Menjadi Vendor</Button>
+            </Link>
             <Button variant="outline" className="text-sm font-normal">Masuk</Button>
             <Button className="text-sm font-normal bg-primary hover:bg-primary/90">Daftar</Button>
             <div className="flex items-center">
