@@ -24,15 +24,20 @@ import {
 
 // Mock data for recommended vendors
 const vendors = [
-    { name: 'Elois Wedding Planner', category: 'Wedding Planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', status: 'Active' },
-    { name: 'The Ritz-Carlton', category: 'Venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', status: 'Active' },
-    { name: 'Axioo Photography', category: 'Photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', status: 'Draft' },
+    { name: 'Elois Wedding Planner', category: 'Wedding Planner', status: 'Active', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay' },
+    { name: 'The Ritz-Carlton', category: 'Venue', status: 'Active', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom' },
+    { name: 'Axioo Photography', category: 'Photographer', status: 'Draft', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography' },
+    { name: 'Suryanto Decoration', category: 'Decoration', status: 'Active', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&h=400&fit=crop', hint: 'wedding reception decor' },
+    { name: 'Adhika Catering', category: 'Catering', status: 'Active', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&h=400&fit=crop', hint: 'wedding catering food' },
+    { name: 'The Wedding Gown', category: 'Dress & Attire', status: 'Draft', image: 'https://images.unsplash.com/photo-1587348422409-900511a37c86?q=80&w=600&h=400&fit=crop', hint: 'wedding dress boutique' },
+    { name: 'Bespoke Invitations', category: 'Invitations', status: 'Active', image: 'https://images.unsplash.com/photo-1586934351379-354c01732eda?q=80&w=600&h=400&fit=crop', hint: 'wedding invitation flatlay' },
 ];
 
 export default function VendorsPage() {
   return (
     <>
       <div className="flex items-center">
+        <h1 className="text-lg font-semibold md:text-2xl">Vendors</h1>
         <div className="ml-auto flex items-center gap-2">
           <Button size="sm" className="h-7 gap-1">
             <PlusCircle className="h-3.5 w-3.5" />
@@ -42,11 +47,11 @@ export default function VendorsPage() {
           </Button>
         </div>
       </div>
-        <Card x-chunk="dashboard-06-chunk-0">
+        <Card x-chunk="dashboard-06-chunk-0" className="mt-6">
           <CardHeader>
-            <CardTitle>Vendor Recommendations</CardTitle>
+            <CardTitle>Vendor Management</CardTitle>
             <CardDescription>
-              Manage your recommended vendors.
+              View and manage all vendors registered on your platform.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -58,7 +63,7 @@ export default function VendorsPage() {
                   </TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Category</TableHead>
-                   <TableHead>Status</TableHead>
+                  <TableHead>Status</TableHead>
                   <TableHead>
                     <span className="sr-only">Actions</span>
                   </TableHead>
@@ -83,7 +88,7 @@ export default function VendorsPage() {
                     <TableCell>
                       {vendor.category}
                     </TableCell>
-                     <TableCell>
+                    <TableCell>
                       <Badge variant={vendor.status === 'Active' ? 'default' : 'secondary'}>
                         {vendor.status}
                       </Badge>
