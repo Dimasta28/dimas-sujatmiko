@@ -26,6 +26,9 @@ const allVendorsData: any = {
             { src: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=800&h=600&fit=crop', hint: 'wedding planning details' },
             { src: 'https://images.unsplash.com/photo-1523438943922-386d77334a5d?q=80&w=800&h=600&fit=crop', hint: 'wedding setup' },
             { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=600&fit=crop', hint: 'wedding aisle decor' },
+            { src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd51725?q=80&w=800&h=600&fit=crop', hint: 'wedding reception' },
+            { src: 'https://images.unsplash.com/photo-1521133573892-e449261b3964?q=80&w=800&h=600&fit=crop', hint: 'restaurant wedding' },
+            { src: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=800&h=600&fit=crop', hint: 'wedding decoration' },
         ],
         about: 'Elois Wedding Planner is a passionate team of event professionals dedicated to creating unforgettable wedding experiences. With over 10 years in the industry, we pride ourselves on our meticulous attention to detail, creative designs, and a vast network of trusted vendors. We believe that every couple deserves a unique and stress-free journey to their big day.',
         packages: [
@@ -50,6 +53,9 @@ const allVendorsData: any = {
             { src: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=800&h=600&fit=crop', hint: 'bride and groom portrait' },
             { src: 'https://images.unsplash.com/photo-1597864837533-524ac192515b?q=80&w=800&h=600&fit=crop', hint: 'traditional prewedding photoshoot' },
             { src: 'https://images.unsplash.com/photo-1611062194380-381b1a7f7b76?q=80&w=800&h=600&fit=crop', hint: 'minimalist prewedding stairs' },
+            { src: 'https://images.unsplash.com/photo-1542042161-d19331191071?q=80&w=800&h=600&fit=crop', hint: 'wedding photography session' },
+            { src: 'https://images.unsplash.com/photo-1542844827-068d13233b22?q=80&w=800&h=600&fit=crop', hint: 'couple prewedding nusantara' },
+            { src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=800&h=600&fit=crop', hint: 'couple holding hands' },
         ],
         about: 'Axioo Photography is a collective of photographers, videographers, and storytellers who believe in capturing moments of love in their most authentic form. Our style is a blend of fine art and photojournalism, creating timeless images that you will cherish for a lifetime. We are based in Bali but travel worldwide to capture beautiful stories.',
         packages: [
@@ -74,6 +80,9 @@ const allVendorsData: any = {
             { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&h=600&fit=crop', hint: 'outdoor wedding reception' },
             { src: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=800&h=600&fit=crop', hint: 'wedding floral backdrop' },
             { src: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=800&h=600&fit=crop', hint: 'luxury ballroom decor' },
+            { src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800&h=600&fit=crop', hint: 'pink wedding theme' },
+            { src: 'https://images.unsplash.com/photo-1587823521362-e6133d45541e?q=80&w=800&h=600&fit=crop', hint: 'wedding color palette' },
+            { src: 'https://images.unsplash.com/photo-1542119776-6819973229b4?q=80&w=800&h=600&fit=crop', hint: 'wedding expo decor' },
         ],
         about: 'Suryanto Decoration transforms spaces into magical wedding venues. We specialize in creating bespoke themes that reflect your personality, from classic elegance to modern romance. Our team of designers and florists work together to ensure every detail is perfect, creating an unforgettable atmosphere for you and your guests.',
         packages: [
@@ -130,26 +139,30 @@ export default function VendorDetailPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
                     {/* Main Content */}
                     <div className="lg:col-span-3">
-                         <div className="grid grid-cols-2 gap-2">
-                            {vendor.images.slice(0, 1).map((img: any, index: number) => (
-                                <div key={index} className="col-span-2 row-span-2 rounded-lg overflow-hidden">
-                                     <Image src={img.src} alt={img.hint} width={800} height={600} className="w-full h-full object-cover aspect-[4/3]" data-ai-hint={img.hint} />
-                                </div>
-                            ))}
-                            {vendor.images.slice(1, 3).map((img: any, index: number) => (
-                                <div key={index} className="rounded-lg overflow-hidden">
-                                     <Image src={img.src} alt={img.hint} width={400} height={300} className="w-full h-full object-cover aspect-[4/3]" data-ai-hint={img.hint} />
-                                </div>
-                            ))}
-                        </div>
-
                         <div className="mt-8">
-                             <Tabs defaultValue="about" className="w-full">
-                                <TabsList className="grid w-full grid-cols-3">
+                             <Tabs defaultValue="portfolio" className="w-full">
+                                <TabsList className="grid w-full grid-cols-4">
+                                    <TabsTrigger value="portfolio">Portfolio</TabsTrigger>
                                     <TabsTrigger value="about">About</TabsTrigger>
                                     <TabsTrigger value="packages">Packages</TabsTrigger>
                                     <TabsTrigger value="reviews">Reviews</TabsTrigger>
                                 </TabsList>
+                                <TabsContent value="portfolio" className="mt-4">
+                                    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4">
+                                        {vendor.images.map((img: any, index: number) => (
+                                            <div key={index} className="rounded-lg overflow-hidden aspect-square">
+                                                <Image 
+                                                    src={img.src} 
+                                                    alt={img.hint} 
+                                                    width={400} 
+                                                    height={400} 
+                                                    className="w-full h-full object-cover"
+                                                    data-ai-hint={img.hint}
+                                                />
+                                            </div>
+                                        ))}
+                                    </div>
+                                </TabsContent>
                                 <TabsContent value="about" className="mt-4 prose max-w-none text-muted-foreground">
                                     <p>{vendor.about}</p>
                                 </TabsContent>
@@ -242,5 +255,3 @@ export default function VendorDetailPage() {
         </div>
     );
 }
-
-    
