@@ -138,7 +138,13 @@ export default function StoreManagementPage() {
   };
 
   const products = allProducts.filter(product => {
-    const tabFilter = activeTab === 'all' || product.status.toLowerCase() === activeTab;
+    let tabFilter;
+    if (activeTab === 'venue-deals') {
+      tabFilter = product.category === 'Venue' && !!product.originalPrice;
+    } else {
+      tabFilter = activeTab === 'all' || product.status.toLowerCase() === activeTab;
+    }
+    
     const statusFilter = filters.status.includes(product.status);
     const categoryFilter = filters.category.includes(product.category);
     return tabFilter && statusFilter && categoryFilter;
@@ -152,6 +158,7 @@ export default function StoreManagementPage() {
           <TabsTrigger value="all">All</TabsTrigger>
           <TabsTrigger value="active">Active</TabsTrigger>
           <TabsTrigger value="draft">Draft</TabsTrigger>
+          <TabsTrigger value="venue-deals">Venue Deals</TabsTrigger>
           <TabsTrigger value="archived" className="hidden sm:flex">
             Archived
           </TabsTrigger>
