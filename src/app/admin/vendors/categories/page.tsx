@@ -38,22 +38,30 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 // Mock data for vendor categories
 const initialCategories = [
-  { name: 'Wedding Planner', vendorCount: 1, status: 'Active' },
-  { name: 'Venue', vendorCount: 1, status: 'Active' },
-  { name: 'Photographer', vendorCount: 1, status: 'Draft' },
-  { name: 'Decoration', vendorCount: 1, status: 'Active' },
-  { name: 'Catering', vendorCount: 1, status: 'Active' },
-  { name: 'Dress & Attire', vendorCount: 1, status: 'Draft' },
-  { name: 'Invitations', vendorCount: 1, status: 'Active' },
-  { name: 'Gifts & Favors', vendorCount: 0, status: 'Draft' },
+  { name: 'Wedding Planner', vendorCount: 1, status: 'Active', iconUrl: 'https://placehold.co/48x48.png', backgroundUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Venue', vendorCount: 1, status: 'Active', iconUrl: 'https://placehold.co/48x48.png', backgroundUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Photographer', vendorCount: 1, status: 'Draft', iconUrl: 'https://placehold.co/48x48.png', backgroundUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Decoration', vendorCount: 1, status: 'Active', iconUrl: 'https://placehold.co/48x48.png', backgroundUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Catering', vendorCount: 1, status: 'Active', iconUrl: 'https://placehold.co/48x48.png', backgroundUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Dress & Attire', vendorCount: 1, status: 'Draft', iconUrl: 'https://placehold.co/48x48.png', backgroundUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Invitations', vendorCount: 1, status: 'Active', iconUrl: 'https://placehold.co/48x48.png', backgroundUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Gifts & Favors', vendorCount: 0, status: 'Draft', iconUrl: 'https://placehold.co/48x48.png', backgroundUrl: 'https://placehold.co/300x300.png' },
 ];
+
+interface Category {
+  name: string;
+  vendorCount: number;
+  status: string;
+  iconUrl: string;
+  backgroundUrl: string;
+}
 
 export default function VendorCategoriesPage() {
   const [categories, setCategories] = useState(initialCategories);
   const [isEditDialogOpen, setEditDialogOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState<{ name: string; vendorCount: number; status: string } | null>(null);
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
 
-  const handleEditClick = (category: { name: string; vendorCount: number; status: string }) => {
+  const handleEditClick = (category: Category) => {
     setEditingCategory(category);
     setEditDialogOpen(true);
   };
@@ -61,9 +69,11 @@ export default function VendorCategoriesPage() {
   const handleSaveChanges = () => {
     if (editingCategory) {
       // Here you would typically call an API to save the changes.
-      // For this mock, we'll just log it.
+      // For this mock, we'll just log it and update the local state.
       console.log('Saving changes for:', editingCategory);
-      // You might want to update the main categories list here if needed
+       setCategories(prev => 
+        prev.map(cat => (cat.name === editingCategory.name ? editingCategory : cat))
+      );
       setEditDialogOpen(false);
       setEditingCategory(null);
     }
@@ -161,6 +171,14 @@ export default function VendorCategoriesPage() {
                               <SelectItem value="Draft">Draft</SelectItem>
                             </SelectContent>
                           </Select>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="icon-url">Icon URL</Label>
+                          <Input id="icon-url" value={editingCategory.iconUrl} onChange={(e) => setEditingCategory({...editingCategory, iconUrl: e.target.value})} placeholder="https://example.com/icon.svg" />
+                        </div>
+                         <div className="space-y-2">
+                          <Label htmlFor="background-url">Background Image URL</Label>
+                          <Input id="background-url" value={editingCategory.backgroundUrl} onChange={(e) => setEditingCategory({...editingCategory, backgroundUrl: e.target.value})} placeholder="https://example.com/background.jpg" />
                         </div>
                     </div>
                   )}
