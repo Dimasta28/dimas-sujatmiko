@@ -1,6 +1,7 @@
 
 'use client';
 import { PlusCircle } from 'lucide-react';
+import React, { useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,9 +21,23 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
 
 // Mock data for vendor categories
-const categories = [
+const initialCategories = [
   { name: 'Wedding Planner', vendorCount: 1, status: 'Active' },
   { name: 'Venue', vendorCount: 1, status: 'Active' },
   { name: 'Photographer', vendorCount: 1, status: 'Draft' },
@@ -34,6 +49,27 @@ const categories = [
 ];
 
 export default function VendorCategoriesPage() {
+  const [categories, setCategories] = useState(initialCategories);
+  const [isEditDialogOpen, setEditDialogOpen] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<{ name: string; vendorCount: number; status: string } | null>(null);
+
+  const handleEditClick = (category: { name: string; vendorCount: number; status: string }) => {
+    setEditingCategory(category);
+    setEditDialogOpen(true);
+  };
+  
+  const handleSaveChanges = () => {
+    if (editingCategory) {
+      // Here you would typically call an API to save the changes.
+      // For this mock, we'll just log it.
+      console.log('Saving changes for:', editingCategory);
+      // You might want to update the main categories list here if needed
+      setEditDialogOpen(false);
+      setEditingCategory(null);
+    }
+  };
+
+
   return (
     <>
       <div className="flex items-center">
@@ -83,7 +119,7 @@ export default function VendorCategoriesPage() {
                       {category.vendorCount}
                     </TableCell>
                     <TableCell>
-                       <Button size="sm" variant="outline" disabled>Edit</Button>
+                       <Button size="sm" variant="outline" onClick={() => handleEditClick(category)}>Edit</Button>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -96,6 +132,46 @@ export default function VendorCategoriesPage() {
             </div>
           </CardFooter>
         </Card>
+        
+        <Dialog open={isEditDialogOpen} onOpenChange={setEditDialogOpen}>
+            <DialogContent>
+                 <DialogHeader>
+                    <DialogTitle>Edit Category</DialogTitle>
+                    <DialogDescription>
+                      Update the details for the category.
+                    </DialogDescription>
+                  </DialogHeader>
+                  {editingCategory && (
+                    <div className="grid gap-4 py-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="category-name">Category Name</Label>
+                          <Input id="category-name" value={editingCategory.name} onChange={(e) => setEditingCategory({...editingCategory, name: e.target.value})} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="status">Status</Label>
+                          <Select
+                            value={editingCategory.status}
+                            onValueChange={(value) => setEditingCategory({...editingCategory, status: value})}
+                          >
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="Active">Active</SelectItem>
+                              <SelectItem value="Draft">Draft</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                    </div>
+                  )}
+                  <DialogFooter>
+                    <DialogClose asChild>
+                      <Button type="button" variant="outline">Cancel</Button>
+                    </DialogClose>
+                    <Button type="submit" onClick={handleSaveChanges}>Save Changes</Button>
+                  </DialogFooter>
+            </DialogContent>
+        </Dialog>
     </>
   );
 }
