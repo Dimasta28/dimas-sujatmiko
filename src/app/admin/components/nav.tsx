@@ -48,10 +48,17 @@ export function AdminNav() {
             if ('subItems' in item && item.subItems) {
                 return item.subItems.some(sub => pathname.startsWith(sub.href));
             }
+            if ('href' in item && item.href) {
+                return pathname.startsWith(item.href);
+            }
             return false;
         });
         if (activeItem) {
-            setOpenCollapsible(activeItem.label);
+             if ('subItems' in activeItem && activeItem.subItems) {
+                setOpenCollapsible(activeItem.label);
+             } else {
+                 setOpenCollapsible(null);
+             }
         }
     }, [pathname]);
 
@@ -94,7 +101,7 @@ export function AdminNav() {
                         href={item.href!}
                         className={cn(
                             'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
-                            { 'bg-muted text-primary': pathname === item.href }
+                            { 'bg-muted text-primary': pathname.startsWith(item.href!) && item.href !== '/admin' || pathname === item.href }
                         )}
                     >
                         <item.icon className="h-4 w-4" />

@@ -2,6 +2,7 @@
 'use client';
 import { PlusCircle } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -24,13 +25,13 @@ import {
 
 // Mock data for recommended vendors
 const vendors = [
-    { name: 'Elois Wedding Planner', category: 'Wedding Planner', status: 'Active', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay' },
-    { name: 'The Ritz-Carlton', category: 'Venue', status: 'Active', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom' },
-    { name: 'Axioo Photography', category: 'Photographer', status: 'Draft', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography' },
-    { name: 'Suryanto Decoration', category: 'Decoration', status: 'Active', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&h=400&fit=crop', hint: 'wedding reception decor' },
-    { name: 'Adhika Catering', category: 'Catering', status: 'Active', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&h=400&fit=crop', hint: 'wedding catering food' },
-    { name: 'The Wedding Gown', category: 'Dress & Attire', status: 'Draft', image: 'https://images.unsplash.com/photo-1587348422409-900511a37c86?q=80&w=600&h=400&fit=crop', hint: 'wedding dress boutique' },
-    { name: 'Bespoke Invitations', category: 'Invitations', status: 'Active', image: 'https://images.unsplash.com/photo-1586934351379-354c01732eda?q=80&w=600&h=400&fit=crop', hint: 'wedding invitation flatlay' },
+    { name: 'Elois Wedding Planner', slug: 'elois-wedding-planner', category: 'Wedding Planner', status: 'Active', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay' },
+    { name: 'The Ritz-Carlton', slug: 'the-ritz-carlton', category: 'Venue', status: 'Active', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom' },
+    { name: 'Axioo Photography', slug: 'axioo-photography', category: 'Photographer', status: 'Draft', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography' },
+    { name: 'Suryanto Decoration', slug: 'suryanto-decoration', category: 'Decoration', status: 'Active', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&h=400&fit=crop', hint: 'wedding reception decor' },
+    { name: 'Adhika Catering', slug: 'adhika-catering', category: 'Catering', status: 'Active', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&h=400&fit=crop', hint: 'wedding catering food' },
+    { name: 'The Wedding Gown', slug: 'the-wedding-gown', category: 'Dress & Attire', status: 'Draft', image: 'https://images.unsplash.com/photo-1587348422409-900511a37c86?q=80&w=600&h=400&fit=crop', hint: 'wedding dress boutique' },
+    { name: 'Bespoke Invitations', slug: 'bespoke-invitations', category: 'Invitations', status: 'Active', image: 'https://images.unsplash.com/photo-1586934351379-354c01732eda?q=80&w=600&h=400&fit=crop', hint: 'wedding invitation flatlay' },
 ];
 
 export default function VendorsPage() {
@@ -94,7 +95,9 @@ export default function VendorsPage() {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                       <Button size="sm" variant="outline">Edit</Button>
+                      <Link href={`/admin/vendors/${vendor.slug}/edit`}>
+                        <Button size="sm" variant="outline">Edit</Button>
+                      </Link>
                     </TableCell>
                   </TableRow>
                 ))}
