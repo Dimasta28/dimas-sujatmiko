@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { usePathname } from 'next/navigation';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import VendorRegistrationForm from '@/app/vendors/register/VendorRegistrationForm';
+import { useState } from 'react';
 
 const topNavLinks = [
   { name: 'Home', href: '/' },
@@ -20,6 +23,7 @@ const topNavLinks = [
 export function Header() {
   const pathname = usePathname();
   const isChecklistPage = pathname === '/checklist';
+  const [isVendorDialogOpwn, setVendorDialogOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-20 bg-background shadow-sm">
@@ -38,9 +42,14 @@ export function Header() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Link href="/vendors/register">
-                <Button variant="ghost" className="text-sm font-normal">Menjadi Vendor</Button>
-            </Link>
+             <Dialog open={isVendorDialogOpwn} onOpenChange={setVendorDialogOpen}>
+                <DialogTrigger asChild>
+                    <Button variant="ghost" className="text-sm font-normal">Menjadi Vendor</Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-[425px]">
+                    <VendorRegistrationForm setOpen={setVendorDialogOpen}/>
+                </DialogContent>
+            </Dialog>
             <Button variant="outline" className="text-sm font-normal">Masuk</Button>
             <Button className="text-sm font-normal bg-primary hover:bg-primary/90">Daftar</Button>
             <div className="flex items-center">
