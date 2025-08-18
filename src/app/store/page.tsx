@@ -21,7 +21,7 @@ const categories = [
     { name: 'All Inclusive', icon: <Heart className="w-6 h-6" />, link: '/store/all-inclusive' },
     { name: 'Venue Deals', icon: <Building className="w-6 h-6" />, link: '/deals' },
     { name: 'Deals', icon: <Percent className="w-6 h-6" />, link: '/deals' },
-    { name: 'All Products', icon: <Package className="w-6 h-6" />, link: '#' },
+    { name: 'All Products', icon: <Package className="w-6 h-6" />, link: '/store/all-inclusive' },
 ]
 
 const allInclusivePackages = [
