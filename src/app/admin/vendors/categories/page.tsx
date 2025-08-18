@@ -83,7 +83,7 @@ export default function VendorCategoriesPage() {
                       {category.vendorCount}
                     </TableCell>
                     <TableCell>
-                       <Button size="sm" variant="outline">Edit</Button>
+                       <Button size="sm" variant="outline" disabled>Edit</Button>
                     </TableCell>
                   </TableRow>
                 ))}
