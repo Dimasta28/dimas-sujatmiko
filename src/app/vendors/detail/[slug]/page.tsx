@@ -17,6 +17,7 @@ const allVendorsData: any = {
     'elois-wedding-planner': {
         name: 'Elois Wedding Planner',
         category: 'Wedding Planner',
+        categorySlug: 'wedding-planner',
         rating: '5.0',
         reviews: 152,
         location: 'Jakarta, ID',
@@ -44,6 +45,7 @@ const allVendorsData: any = {
     'axioo-photography': {
         name: 'Axioo Photography',
         category: 'Photographer',
+        categorySlug: 'photographer',
         rating: '4.9',
         reviews: 210,
         location: 'Bali, ID',
@@ -71,6 +73,7 @@ const allVendorsData: any = {
     'suryanto-decoration': {
         name: 'Suryanto Decoration',
         category: 'Decoration',
+        categorySlug: 'decoration',
         rating: '4.8',
         reviews: 95,
         location: 'Jakarta, ID',
@@ -95,6 +98,52 @@ const allVendorsData: any = {
             { name: 'Fajar & Senja', quote: 'Our guests couldn\'t stop complimenting the decor. The team was so professional and brought our vision to life flawlessly.', avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=100&h=100&fit=crop', hint: 'satisfied client man' },
         ]
     },
+    'the-ritz-carlton': {
+        name: 'The Ritz-Carlton',
+        category: 'Venue',
+        categorySlug: 'venue',
+        rating: '4.9',
+        reviews: 180,
+        location: 'Jakarta, ID',
+        avatar: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=100&h=100&fit=crop',
+        avatarHint: 'luxury hotel logo',
+        images: [
+            { src: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=800&h=600&fit=crop', hint: 'luxury hotel ballroom' },
+            { src: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=800&h=600&fit=crop', hint: 'hotel wedding venue' },
+            { src: 'https://images.unsplash.com/photo-1542314831-068cd1dbb5ed?q=80&w=800&h=600&fit=crop', hint: 'hotel exterior' },
+        ],
+        about: 'Experience timeless luxury and legendary service at The Ritz-Carlton, Jakarta. Our magnificent ballrooms and elegant event spaces provide the perfect backdrop for a wedding of any scale. Let our dedicated wedding specialists craft an unforgettable celebration for you.',
+        packages: [
+            { name: 'Grand Ballroom Wedding', price: 'IDR 500,000,000', description: 'For up to 1000 guests, including buffet, standard decoration, and a complimentary stay in our Bridal Suite.' },
+            { name: 'Intimate Celebration', price: 'IDR 150,000,000', description: 'For up to 100 guests in one of our exclusive private rooms.' },
+        ],
+        testimonials: [
+            { name: 'Kevin & Vina', quote: 'The service was impeccable. The venue was stunning. Our wedding at The Ritz-Carlton was a dream come true.', avatar: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?q=80&w=100&h=100&fit=crop', hint: 'happy groom' },
+        ]
+    },
+    'adhika-catering': {
+        name: 'Adhika Catering',
+        category: 'Catering',
+        categorySlug: 'catering',
+        rating: '4.8',
+        reviews: 112,
+        location: 'Surabaya, ID',
+        avatar: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=100&h=100&fit=crop',
+        avatarHint: 'catering company logo',
+        images: [
+            { src: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&h=600&fit=crop', hint: 'wedding catering food' },
+            { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&h=600&fit=crop', hint: 'food buffet line' },
+            { src: 'https://images.unsplash.com/photo-1627888639599-2543bbc651c3?q=80&w=800&h=600&fit=crop', hint: 'elegant food plating' },
+        ],
+        about: 'Adhika Catering offers a culinary experience that will delight your guests. We combine the best ingredients with creative presentation to create a menu that is both delicious and beautiful. From traditional Indonesian cuisine to international flavors, we cater to your every need.',
+        packages: [
+            { name: 'Buffet Package', price: 'IDR 250,000 /pax', description: 'Minimum 100 pax. Includes 5 main courses, 2 appetizers, 2 desserts, and beverages.' },
+            { name: 'Food Stall Package', price: 'IDR 50,000,000', description: 'Includes 5 food stalls with a capacity of 100 portions each.' },
+        ],
+        testimonials: [
+            { name: 'Dian & Bayu', quote: 'The food was amazing! All of our guests raved about it. Thank you Adhika Catering for making our wedding feast so memorable.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&h=100&fit=crop', hint: 'happy woman client' },
+        ]
+    }
 };
 
 
@@ -170,7 +219,7 @@ export default function VendorDetailPage() {
                 <div className="mt-8">
                      <Tabs defaultValue="portfolio" className="w-full">
                         <div className="flex justify-center">
-                            <TabsList className="grid grid-cols-4">
+                            <TabsList className="grid w-full grid-cols-4 md:grid-cols-4 md:w-auto">
                                 <TabsTrigger value="portfolio">Portfolio</TabsTrigger>
                                 <TabsTrigger value="about">About</TabsTrigger>
                                 <TabsTrigger value="packages">Packages</TabsTrigger>

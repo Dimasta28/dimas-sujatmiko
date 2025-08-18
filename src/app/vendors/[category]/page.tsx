@@ -15,8 +15,9 @@ const allVendors = [
     { name: 'The Ritz-Carlton', slug: 'the-ritz-carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
     { name: 'Axioo Photography', slug: 'axioo-photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
     { name: 'Adhika Catering', slug: 'adhika-catering', category: 'Catering', categorySlug: 'catering', rating: '4.8', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&h=400&fit=crop', hint: 'wedding catering food', location: 'Surabaya, ID' },
-    { name: 'The Four Seasons', slug: 'the-four-seasons', category: 'Venue', categorySlug: 'venue', rating: '5.0', image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=600&h=400&fit=crop', hint: 'hotel wedding venue', location: 'Bali, ID' },
     { name: 'Suryanto Decoration', slug: 'suryanto-decoration', category: 'Decoration', categorySlug: 'decoration', rating: '4.8', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&h=400&fit=crop', hint: 'wedding reception decor', location: 'Jakarta, ID' },
+    { name: 'The Wedding Gown', slug: 'the-wedding-gown', category: 'Dress & Attire', categorySlug: 'dress-attire', rating: '4.9', image: 'https://images.unsplash.com/photo-1587348422409-900511a37c86?q=80&w=600&h=400&fit=crop', hint: 'wedding dress boutique', location: 'Jakarta, ID' },
+    { name: 'Bespoke Invitations', slug: 'bespoke-invitations', category: 'Invitations', categorySlug: 'invitations', rating: '4.7', image: 'https://images.unsplash.com/photo-1586934351379-354c01732eda?q=80&w=600&h=400&fit=crop', hint: 'wedding invitation flatlay', location: 'Bandung, ID' },
 ];
 
 const categoryNames: { [key: string]: string } = {
@@ -27,6 +28,7 @@ const categoryNames: { [key: string]: string } = {
     'wedding-planner': 'Wedding Planner',
     'gifts': 'Gifts & Favors',
     'invitations': 'Invitations',
+    'dress-attire': 'Dress & Attire',
     'vendors': 'All Vendors',
 };
 
