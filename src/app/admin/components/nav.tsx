@@ -35,7 +35,14 @@ const navItems = [
             { href: '/admin/store/categories', label: 'Categories' },
         ]
     },
-    { href: '/admin/vendors', label: 'Vendors', icon: Users },
+    { 
+        label: 'Vendors', 
+        icon: Users,
+        subItems: [
+            { href: '/admin/vendors', label: 'Vendors' },
+            { href: '/admin/vendors/categories', label: 'Categories' },
+        ]
+    },
     { href: '/admin/registrations', label: 'Registrations', icon: UserPlus },
     { href: '/admin/weddingsite', label: 'Wedding Site', icon: Globe },
 ];
