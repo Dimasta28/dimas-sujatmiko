@@ -41,12 +41,28 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+
 
 // Mock data for store products/packages
 const allProducts = [
     { 
         name: 'All In Premium Package', 
         status: 'Active',
+        originalPrice: 'IDR 350,000,000',
         price: 'IDR 332,500,000', 
         image: 'https://images.unsplash.com/photo-1595843484218-1121d5a499a2?q=80&w=400&h=400&fit=crop', 
         stock: 5,
@@ -55,6 +71,7 @@ const allProducts = [
     { 
         name: 'Java Paragon Hotel', 
         status: 'Active',
+        originalPrice: 'IDR 151,350,000',
         price: 'IDR 143,782,500', 
         image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=400&h=400&fit=crop',
         stock: 10,
@@ -86,13 +103,14 @@ const allProducts = [
     },
 ];
 
-const categories = ['Wedding Package', 'Venue'];
+const categories = ['Wedding Package', 'Venue', 'Photography', 'Catering'];
 
 export default function StoreManagementPage() {
   const [activeTab, setActiveTab] = useState('all');
+  const [isAddDialogOpen, setAddDialogOpen] = useState(false);
   const [filters, setFilters] = useState({
     status: ['Active', 'Draft', 'Archived'],
-    category: categories,
+    category: ['Wedding Package', 'Venue'],
   });
 
   const handleStatusFilterChange = (status: string, checked: boolean) => {
@@ -162,7 +180,7 @@ export default function StoreManagementPage() {
               <DropdownMenuSeparator />
               <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              {categories.map(category => (
+              {['Wedding Package', 'Venue'].map(category => (
                 <DropdownMenuCheckboxItem 
                   key={category}
                   checked={filters.category.includes(category)}
@@ -186,12 +204,77 @@ export default function StoreManagementPage() {
                 </span>
             </Button>
           </Link>
-          <Button size="sm" className="h-7 gap-1">
-            <PlusCircle className="h-3.5 w-3.5" />
-            <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-              Add Product
-            </span>
-          </Button>
+          <Dialog open={isAddDialogOpen} onOpenChange={setAddDialogOpen}>
+            <DialogTrigger asChild>
+              <Button size="sm" className="h-7 gap-1">
+                <PlusCircle className="h-3.5 w-3.5" />
+                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                  Add Product
+                </span>
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add New Product</DialogTitle>
+                <DialogDescription>
+                  Fill in the details below to create a new product.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="space-y-2">
+                  <Label htmlFor="name">Product Name</Label>
+                  <Input id="name" placeholder="Enter product name" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="category">Category</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categories.map(cat => <SelectItem key={cat} value={cat.toLowerCase().replace(' ', '-')}>{cat}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                 <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="original-price">Original Price</Label>
+                        <Input id="original-price" placeholder="e.g. 1000000" type="number"/>
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="price">Discounted Price (optional)</Label>
+                        <Input id="price" placeholder="e.g. 800000" type="number"/>
+                    </div>
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="stock">Stock</Label>
+                    <Input id="stock" placeholder="e.g. 10" type="number" />
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="image-url">Image URL</Label>
+                    <Input id="image-url" placeholder="https://example.com/image.jpg" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="status">Status</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="active">Active</SelectItem>
+                      <SelectItem value="draft">Draft</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <DialogFooter>
+                 <DialogClose asChild>
+                    <Button type="button" variant="outline">Cancel</Button>
+                  </DialogClose>
+                <Button type="submit" onClick={() => setAddDialogOpen(false)}>Create</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
       <TabsContent value={activeTab}>
@@ -252,6 +335,9 @@ export default function StoreManagementPage() {
                       {product.category}
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
+                      {product.originalPrice && (
+                        <span className="line-through text-muted-foreground mr-2">{product.originalPrice}</span>
+                      )}
                       {product.price}
                     </TableCell>
                      <TableCell className="hidden md:table-cell">
@@ -275,5 +361,3 @@ export default function StoreManagementPage() {
     </Tabs>
   );
 }
-
-    
