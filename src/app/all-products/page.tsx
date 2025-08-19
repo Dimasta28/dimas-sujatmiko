@@ -19,76 +19,123 @@ import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
 
 
-const packages = [
-    {
-        name: 'Bunga Rampai Menteng All in Package',
-        vendor: 'by ELOIS Wedding&EventPlanner-PartyDesign - Wedding Package',
+const allProducts = [
+    { 
+        name: 'All In Premium Package', 
+        slug: 'all-in-premium-package',
+        status: 'Active',
+        vendor: 'by FIOR',
+        originalPrice: 'IDR 350,000,000',
+        price: 'IDR 332,500,000', 
+        image: 'https://images.unsplash.com/photo-1595843484218-1121d5a499a2?q=80&w=400&h=400&fit=crop', 
+        category: 'Wedding Package',
+        hint: 'premium wedding package',
+        save: '17.5jt',
+        location: 'Jakarta, ID',
+        pax: '500 pax',
+        bestPrice: true,
+    },
+    { 
+        name: 'Java Paragon Hotel', 
+        slug: 'java-paragon-hotel',
+        status: 'Active',
+        vendor: 'by ELOIS Wedding',
+        originalPrice: 'IDR 151,350,000',
+        price: 'IDR 143,782,500', 
+        image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=400&h=400&fit=crop',
+        category: 'Venue',
+        hint: 'hotel wedding package',
+        save: '7.6jt',
+        location: 'Surabaya, ID',
+        pax: '300 pax',
+        bestPrice: true,
+    },
+    { 
+        name: 'Luxury Beach Wedding', 
+        slug: 'luxury-beach-wedding',
+        status: 'Draft',
+        vendor: 'by Bali Signature',
+        originalPrice: '',
+        price: 'IDR 475,000,000', 
+        image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=400&h=400&fit=crop', 
+        category: 'Wedding Package',
+        hint: 'luxury beach wedding',
+        save: '25jt',
+        location: 'Bali, ID',
+        pax: '100 pax',
+        bestPrice: false,
+    },
+    { 
+        name: 'Garden Party Intimate', 
+        slug: 'garden-party-intimate',
+        status: 'Active',
+        vendor: 'by Jakarta Wedding Co.',
+        originalPrice: '',
+        price: 'IDR 110,000,000', 
+        image: 'https://images.unsplash.com/photo-1565223362142-63321588f170?q=80&w=400&h=400&fit=crop', 
+        category: 'Wedding Package',
+        hint: 'intimate garden wedding',
+        save: '10jt',
+        location: 'Jakarta, ID',
+        pax: '50 pax',
+        bestPrice: false,
+    },
+    { 
+        name: 'Classic Ballroom Grand', 
+        slug: 'classic-ballroom-grand',
+        status: 'Archived',
+        vendor: 'by Bandung Royal Wedding',
+        originalPrice: '',
+        price: 'IDR 235,000,000', 
+        image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=400&h=400&fit=crop', 
+        category: 'Venue',
+        hint: 'grand ballroom wedding',
+        save: '15jt',
+        location: 'Bandung, ID',
+        pax: '800 pax',
+        bestPrice: false,
+    },
+     {
+        name: 'Bunga Rampai Menteng Package',
+        vendor: 'by ELOIS Wedding',
         originalPrice: 'IDR 74,900,000',
-        discountedPrice: 'IDR 71,155,000',
+        price: 'IDR 71,155,000',
         image: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=400&h=400&fit=crop',
         hint: 'modern restaurant wedding',
         save: '3.7jt',
         location: 'Jakarta, ID',
         pax: '30 pax',
         bestPrice: true,
-        type: 'Wedding Package',
+        category: 'Wedding Package',
         slug: 'bunga-rampai-menteng'
     },
     {
-        name: 'Barn Event Hire Surabaya All in Package',
-        vendor: 'by ELOIS Wedding&EventPlanner-PartyDesign - Wedding Package',
+        name: 'Barn Event Hire Surabaya Package',
+        vendor: 'by ELOIS Wedding',
         originalPrice: '',
-        discountedPrice: '',
+        price: 'Ask for price',
         image: 'https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=400&h=400&fit=crop',
         hint: 'rustic outdoor wedding',
         save: '6.2jt',
         location: 'Surabaya, ID',
-        pax: '',
+        pax: 'N/A',
         bestPrice: true,
-        type: 'Wedding Package',
+        category: 'Wedding Package',
         slug: 'barn-event-hire'
     },
     {
         name: 'Romantic Engagement at The Beach',
-        vendor: 'by Bali Event Planners - Engagement Package',
+        vendor: 'by Bali Event Planners',
         originalPrice: 'IDR 25,000,000',
-        discountedPrice: 'IDR 22,500,000',
+        price: 'IDR 22,500,000',
         image: 'https://images.unsplash.com/photo-1542742582-419a7c469b43?q=80&w=400&h=400&fit=crop',
         hint: 'beach engagement',
         save: '2.5jt',
         location: 'Bali, ID',
         pax: '2 pax',
         bestPrice: false,
-        type: 'Engagement Package',
+        category: 'Engagement Package',
         slug: 'romantic-engagement'
-    },
-     { 
-        name: 'All In Premium Package', 
-        vendor: 'by FIOR - Wedding Package',
-        originalPrice: 'IDR 350,000,000', 
-        discountedPrice: 'IDR 332,500,000', 
-        image: 'https://images.unsplash.com/photo-1595843484218-1121d5a499a2?q=80&w=400&h=400&fit=crop', 
-        hint: 'premium wedding package',
-        save: '17.5jt',
-        location: 'Jakarta, ID',
-        pax: '500 pax',
-        bestPrice: true,
-        type: 'Wedding Package',
-        slug: 'all-in-premium'
-    },
-    { 
-        name: 'Java Paragon Hotel', 
-        vendor: 'by ELOIS Wedding&E',
-        originalPrice: 'IDR 151,350,000', 
-        discountedPrice: 'IDR 143,782,500', 
-        image: 'https://images.unsplash.com/photo-1518199249738-6f71a2a41738?q=80&w=400&h=400&fit=crop', 
-        hint: 'hotel wedding package',
-        save: '7.6jt',
-        location: 'Surabaya, ID',
-        pax: '300 pax',
-        bestPrice: true,
-        type: 'Venue',
-        slug: 'java-paragon-hotel'
     },
 ];
 
@@ -125,9 +172,9 @@ export default function AllProductsPage() {
     const [isFilterSheetOpen, setFilterSheetOpen] = useState(false);
     const [flexiReschedule, setFlexiReschedule] = useState(false);
 
-    const filteredPackages = packages.filter(pkg => {
+    const filteredPackages = allProducts.filter(pkg => {
         if (activeFilter === 'All') return true;
-        return pkg.type === activeFilter;
+        return pkg.category === activeFilter;
     });
 
     return (
@@ -321,13 +368,13 @@ export default function AllProductsPage() {
                         </Button>
                     </div>
 
-                    <div className="px-3 md:px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="px-3 md:px-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                         {filteredPackages.map((pkg, index) => (
                             <Link href={`/store/package-detail?package=${pkg.slug}`} key={index}>
                                 <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full">
                                 <div className="relative">
                                     <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={pkg.hint} />
-                                    <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
+                                    {pkg.save && <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>}
                                     {pkg.bestPrice && (
                                         <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
                                             <Star size={12} className="mr-1 fill-white" />
@@ -342,7 +389,7 @@ export default function AllProductsPage() {
                                     <h3 className="text-md font-bold">{pkg.name}</h3>
                                     <p className="text-xs text-muted-foreground truncate">{pkg.vendor}</p>
                                     {pkg.originalPrice && <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>}
-                                    {pkg.discountedPrice && <p className="text-lg font-bold text-foreground">{pkg.discountedPrice}</p>}
+                                    {pkg.price && <p className="text-lg font-bold text-foreground">{pkg.price}</p>}
                                     {pkg.pax && (
                                         <div className="pt-2">
                                         <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full">{pkg.pax}</span>
