@@ -300,9 +300,16 @@ export default function AllInclusivePackagePage() {
                     <div className="px-3 md:px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {filteredPackages.map((pkg, index) => (
                             <Link href={`/store/package-detail?package=${pkg.slug}`} key={index}>
-                                <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full">
+                                <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full flex flex-col">
                                 <div className="relative">
                                     <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={pkg.hint} />
+                                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                     <div className="absolute bottom-0 left-0 p-3 text-white">
+                                        <h3 className="text-md font-bold truncate">{pkg.name}</h3>
+                                         <div className="flex items-center text-xs text-white/90">
+                                            <MapPin size={12} className="mr-1" /> {pkg.location}
+                                        </div>
+                                    </div>
                                     <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
                                     {pkg.bestPrice && (
                                         <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
@@ -311,14 +318,12 @@ export default function AllInclusivePackagePage() {
                                         </div>
                                     )}
                                 </div>
-                                <CardContent className="p-3 space-y-1">
-                                    <div className="flex items-center text-xs text-muted-foreground">
-                                        <MapPin size={12} className="mr-1" /> {pkg.location}
+                                <CardContent className="p-3 space-y-1 flex-grow flex flex-col justify-between">
+                                    <div>
+                                        <p className="text-xs text-muted-foreground truncate">{pkg.vendor}</p>
+                                        {pkg.originalPrice && <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>}
+                                        {pkg.discountedPrice && <p className="text-lg font-bold text-foreground">{pkg.discountedPrice}</p>}
                                     </div>
-                                    <h3 className="text-md font-bold">{pkg.name}</h3>
-                                    <p className="text-xs text-muted-foreground truncate">{pkg.vendor}</p>
-                                    {pkg.originalPrice && <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>}
-                                    {pkg.discountedPrice && <p className="text-lg font-bold text-foreground">{pkg.discountedPrice}</p>}
                                     {pkg.pax && (
                                         <div className="pt-2">
                                         <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full">{pkg.pax}</span>

@@ -204,17 +204,24 @@ export default function StorePage() {
                             {allInclusivePackages.map((pkg, index) => (
                                  <CarouselItem key={index} className="pl-4 basis-3/4 md:basis-1/3 lg:basis-1/5 md:pl-2">
                                     <Link href={`/store/package-detail?package=${pkg.slug}`}>
-                                        <Card className="rounded-lg overflow-hidden relative bg-card">
-                                            <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
-                                            <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-square" data-ai-hint={pkg.hint} />
-                                            <CardContent className="p-3 space-y-1">
-                                                <div className="flex items-center text-xs text-muted-foreground">
-                                                    <MapPin size={12} className="mr-1" /> {pkg.location}
+                                        <Card className="rounded-lg overflow-hidden relative bg-card h-full flex flex-col">
+                                            <div className="relative">
+                                                <Image src={pkg.image} alt={pkg.name} width={400} height={400} className="w-full object-cover aspect-square" data-ai-hint={pkg.hint} />
+                                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                                <div className="absolute bottom-0 left-0 p-3 text-white">
+                                                    <h3 className="text-sm font-bold truncate">{pkg.name}</h3>
+                                                    <div className="flex items-center text-xs text-white/90">
+                                                        <MapPin size={12} className="mr-1" /> {pkg.location}
+                                                    </div>
                                                 </div>
-                                                <h3 className="text-sm font-bold truncate text-foreground">{pkg.name}</h3>
-                                                <p className="text-xs text-muted-foreground">{pkg.vendor}</p>
-                                                <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>
-                                                <p className="text-base font-bold text-red-600">{pkg.discountedPrice}</p>
+                                                <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {pkg.save}</div>
+                                            </div>
+                                            <CardContent className="p-3 space-y-1 flex-grow flex flex-col justify-between">
+                                                <div>
+                                                    <p className="text-xs text-muted-foreground">{pkg.vendor}</p>
+                                                    <p className="text-xs text-muted-foreground line-through">{pkg.originalPrice}</p>
+                                                    <p className="text-base font-bold text-red-600">{pkg.discountedPrice}</p>
+                                                </div>
                                                 <div className="flex items-center space-x-2 pt-1">
                                                     {pkg.tags.map((tag, i) => (
                                                         <span key={i} className="bg-muted text-muted-foreground text-xs px-2 py-1 rounded">{tag}</span>

@@ -200,9 +200,16 @@ export default function VenueDealsPage() {
                              const discount = calculateDiscount(deal.originalPrice, deal.discountedPrice);
                              return (
                                 <Link href="#" key={index}>
-                                    <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full">
+                                    <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full flex flex-col">
                                     <div className="relative">
                                         <Image src={deal.image} alt={deal.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={deal.hint} />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                        <div className="absolute bottom-0 left-0 p-3 text-white">
+                                            <h3 className="text-sm font-bold truncate">{deal.name}</h3>
+                                            <div className="flex items-center text-[10px] text-white/90">
+                                                <MapPin size={10} className="mr-1" /> {deal.location}
+                                            </div>
+                                        </div>
                                         {discount && <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Diskon {discount}</div>}
                                         {deal.bestPrice && (
                                             <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
@@ -211,11 +218,7 @@ export default function VenueDealsPage() {
                                             </div>
                                         )}
                                     </div>
-                                    <CardContent className="p-3 space-y-1">
-                                        <div className="flex items-center text-xs text-muted-foreground">
-                                            <MapPin size={12} className="mr-1" /> {deal.location}
-                                        </div>
-                                        <h3 className="text-sm font-bold">{deal.name}</h3>
+                                    <CardContent className="p-3 space-y-1 flex-grow">
                                         <p className="text-xs text-muted-foreground truncate">{deal.vendor}</p>
                                         <p className="text-xs text-muted-foreground line-through">{deal.originalPrice}</p>
                                         <p className="text-base font-bold text-foreground">{deal.discountedPrice}</p>

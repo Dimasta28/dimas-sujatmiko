@@ -1,6 +1,6 @@
 
 'use client';
-import { Award, Globe, Briefcase, FilePenLine, ArrowRight, MapPin, ListChecks as ListChecksIcon } from 'lucide-react';
+import { Award, Globe, Briefcase, FilePenLine, ArrowRight, MapPin, ListChecks as ListChecksIcon, Star, Heart } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import React from 'react';
 import { Header } from '@/components/Header';
-import { Home as HomeIcon, Users, Store, Heart, User, Building, Camera, Flower2, Utensils, Gift, Mail, Sparkles, Star } from 'lucide-react';
+import { Home as HomeIcon, Users, Store, Heart as HeartIcon, User as UserIcon, Building, Camera, Flower2, Utensils, Gift, Mail, Sparkles } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import Autoplay from "embla-carousel-autoplay";
 
@@ -207,24 +207,27 @@ export default function Home() {
                         {vendors.map((vendor, index) => (
                             <CarouselItem key={index} className="basis-2/5 pl-2 md:basis-1/4 lg:basis-1/5">
                                 <Link href={`/vendors/detail/${vendor.slug}`}>
-                                    <Card className="overflow-hidden rounded-lg shadow-sm h-full">
+                                    <Card className="overflow-hidden rounded-lg shadow-sm h-full flex flex-col">
                                         <CardContent className="p-0">
                                         <div className="relative">
                                             <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                            <div className="absolute bottom-0 left-0 p-3 text-white">
+                                                <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
+                                                <div className="flex items-center text-xs text-white/90">
+                                                    <MapPin size={10} className="mr-1" /> {vendor.location}
+                                                </div>
+                                            </div>
                                             <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
-                                                <Heart size={16} className="text-primary" />
+                                                <HeartIcon size={16} className="text-primary" />
                                             </Button>
                                         </div>
                                         <div className="p-2 space-y-0.5">
-                                                <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
-                                                <p className="text-xs text-muted-foreground">{vendor.category}</p>
-                                                <div className="flex items-center text-xs text-muted-foreground">
-                                                    <MapPin size={10} className="mr-1" /> {vendor.location}
-                                                </div>
-                                                <div className="flex items-center pt-0.5">
-                                                    <Star size={12} className="text-yellow-500 fill-current" />
-                                                    <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
-                                                </div>
+                                            <p className="text-xs text-muted-foreground">{vendor.category}</p>
+                                            <div className="flex items-center pt-0.5">
+                                                <Star size={12} className="text-yellow-500 fill-current" />
+                                                <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
+                                            </div>
                                         </div>
                                         </CardContent>
                                     </Card>
@@ -256,11 +259,11 @@ export default function Home() {
               <span className="text-xs mt-1">Store</span>
             </Link>
             <Link href="/inspirations" className="flex flex-col items-center text-muted-foreground">
-              <Heart size={24} />
+              <HeartIcon size={24} />
               <span className="text-xs mt-1">Inspirations</span>
             </Link>
             <Link href="/profile" className="flex flex-col items-center text-muted-foreground">
-              <User size={24} />
+              <UserIcon size={24} />
               <span className="text-xs mt-1">Profile</span>
             </Link>
           </div>
