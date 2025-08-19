@@ -191,7 +191,7 @@ export default function AllProductsPage() {
 
                 <main className="space-y-4 md:pt-6">
                     <Carousel 
-                        className="w-full"
+                        className="w-full hidden md:block"
                         opts={{
                           align: "center",
                           loop: true,
