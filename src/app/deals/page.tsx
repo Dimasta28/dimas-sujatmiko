@@ -228,7 +228,7 @@ export default function DealsPage() {
                     </div>
                 </main>
 
-                <div className="fixed bottom-24 right-4 z-20 md:hidden">
+                <div className="fixed bottom-20 right-4 z-20 md:hidden">
                     <Button variant="default" className="rounded-full shadow-lg h-10 bg-primary">
                         <FilterIcon size={16} className="mr-2" />
                         Filter

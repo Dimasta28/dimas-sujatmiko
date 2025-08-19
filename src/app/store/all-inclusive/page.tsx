@@ -112,7 +112,7 @@ export default function AllInclusivePackagePage() {
             <div>
                  <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
-                         <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
+                        <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                             <ArrowLeft className="cursor-pointer" />
                         </Button>
                         <div className="flex flex-col items-start">
@@ -331,7 +331,7 @@ export default function AllInclusivePackagePage() {
                     </div>
                 </main>
             </div>
-             <div className="fixed bottom-24 right-4 z-20 md:hidden">
+             <div className="fixed bottom-20 right-4 z-20 md:hidden">
                 <Button variant="default" className="rounded-full shadow-lg h-10 bg-primary">
                     <FilterIcon size={16} className="mr-2" />
                     Filter
