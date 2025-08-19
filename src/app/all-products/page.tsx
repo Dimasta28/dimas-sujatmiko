@@ -142,26 +142,26 @@ const allProducts = [
 const filterOptions = ['All', 'Wedding Package', 'Engagement Package', 'Venue', 'Photography', 'Catering'];
 
 const categories = [
-    { name: 'Bride Exclusive Offer', icon: <span className="font-bold text-lg">b</span> },
-    { name: 'Wedding Accessories', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5"/><path d="M18.3 12a.3.3 0 0 1-.3-.3V7a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v4.7a.3.3 0 0 1-.3.3.3.3 0 0 1-.3-.3V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4.7a.3.3 0 0 1-.3.3Z"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m12 12 1 3 2-2.5-2-2.5-2 2.5 2 2.5Z"/></svg> },
-    { name: 'Favor & Gifts', icon: <Gift size={24} /> },
-    { name: 'Dress & Attire', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg> },
-    { name: 'Bridal', icon: <Heart size={24} /> },
-    { name: 'Online Services', icon: <Tv size={24} /> },
-    { name: 'Men\'s Formal Wear', icon: <Users size={24} /> },
-    { name: 'Wedding Planning', icon: <ListChecksIcon size={24} /> },
-    { name: 'Hair & Makeup', icon: <Brush size={24} /> },
-    { name: 'Photography', icon: <Camera size={24} /> },
-    { name: 'Decoration & Lighting', icon: <Sparkles size={24} /> },
-    { name: 'Entertainment', icon: <Mic size={24} /> },
-    { name: 'Videography', icon: <Film size={24} /> },
-    { name: 'Food & Beverage', icon: <Utensils size={24} /> },
-    { name: 'Invitations', icon: <Briefcase size={24} /> },
-    { name: 'Venue', icon: <Building size={24} /> },
-    { name: 'Men Accessories', icon: <Gem size={24} /> },
-    { name: 'Jewelry', icon: <Gem size={24} /> },
-    { name: 'Event Rentals', icon: <Briefcase size={24} /> },
-    { name: 'Honeymoon', icon: <Plane size={24} /> },
+    { name: 'Bride Exclusive Offer', icon: <span className="font-bold text-lg">b</span>, slug: "exclusive-offer" },
+    { name: 'Wedding Accessories', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5"/><path d="M18.3 12a.3.3 0 0 1-.3-.3V7a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v4.7a.3.3 0 0 1-.3.3.3.3 0 0 1-.3-.3V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4.7a.3.3 0 0 1-.3.3Z"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m12 12 1 3 2-2.5-2-2.5-2 2.5 2 2.5Z"/></svg>, slug: "accessories" },
+    { name: 'Favor & Gifts', icon: <Gift size={24} />, slug: "gifts" },
+    { name: 'Dress & Attire', icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3v5c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4V3"/><path d="M12 12s-4-2-4-8"/><path d="M12 12s4-2 4-8"/><path d="M4 21h16"/><path d="m12 12-1.5 9h3L12 12Z"/></svg>, slug: "dress-attire" },
+    { name: 'Bridal', icon: <Heart size={24} />, slug: "bridal" },
+    { name: 'Online Services', icon: <Tv size={24} />, slug: "online-services" },
+    { name: 'Men\'s Formal Wear', icon: <Users size={24} />, slug: "mens-formalwear" },
+    { name: 'Wedding Planning', icon: <ListChecksIcon size={24} />, slug: "wedding-planner" },
+    { name: 'Hair & Makeup', icon: <Brush size={24} />, slug: "hair-makeup" },
+    { name: 'Photography', icon: <Camera size={24} />, slug: "photographer" },
+    { name: 'Decoration & Lighting', icon: <Sparkles size={24} />, slug: "decoration" },
+    { name: 'Entertainment', icon: <Mic size={24} />, slug: "entertainment" },
+    { name: 'Videography', icon: <Film size={24} />, slug: "videography" },
+    { name: 'Food & Beverage', icon: <Utensils size={24} />, slug: "catering" },
+    { name: 'Invitations', icon: <Briefcase size={24} />, slug: "invitations" },
+    { name: 'Venue', icon: <Building size={24} />, slug: "venue" },
+    { name: 'Men Accessories', icon: <Gem size={24} />, slug: "mens-accessories" },
+    { name: 'Jewelry', icon: <Gem size={24} />, slug: "jewelry" },
+    { name: 'Event Rentals', icon: <Briefcase size={24} />, slug: "event-rentals" },
+    { name: 'Honeymoon', icon: <Plane size={24} />, slug: "honeymoon" },
 ];
 
 
@@ -275,12 +275,12 @@ export default function AllProductsPage() {
                       <CarouselContent>
                         {categories.map((category, index) => (
                           <CarouselItem key={category.name} className={`basis-1/4 md:basis-1/6 lg:basis-1/8 pl-2 ${index === 0 ? 'ml-4' : ''} ${index === categories.length - 1 ? 'mr-4' : ''}`}>
-                             <div className="flex flex-col items-center text-center space-y-2 cursor-pointer group">
+                             <Link href={`/vendors/${category.slug}`} className="flex flex-col items-center text-center space-y-2 cursor-pointer group">
                                 <div className="w-14 h-14 bg-primary/10 text-primary rounded-full flex items-center justify-center group-hover:bg-primary/20">
                                     {category.icon}
                                 </div>
                                 <span className="text-xs">{category.name}</span>
-                            </div>
+                            </Link>
                           </CarouselItem>
                         ))}
                       </CarouselContent>
@@ -370,5 +370,3 @@ export default function AllProductsPage() {
         </div>
     );
 }
-
-    

@@ -9,11 +9,12 @@ import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User }
 import React from "react";
 import { Input } from "@/components/ui/input";
 import { useParams } from "next/navigation";
+import { Header } from "@/components/Header";
 
 const allVendors = [
     { name: 'Elois Wedding Planner', slug: 'elois-wedding-planner', category: 'Wedding Planner', categorySlug: 'wedding-planner', rating: '5.0', image: 'https://images.unsplash.com/photo-1587825140708-df876a5b28b7?q=80&w=600&h=400&fit=crop', hint: 'wedding planner flatlay', location: 'Jakarta, ID' },
     { name: 'The Ritz-Carlton', slug: 'the-ritz-carlton', category: 'Venue', categorySlug: 'venue', rating: '4.9', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=600&h=400&fit=crop', hint: 'luxury hotel ballroom', location: 'Jakarta, ID' },
-    { name: 'Axioo Photography', slug: 'axioo-photography', category: 'Photographer', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
+    { name: 'Axioo Photography', slug: 'axioo-photography', category: 'Photography', categorySlug: 'photographer', rating: '4.9', image: 'https://images.unsplash.com/photo-1511285560921-4c9262785121?q=80&w=600&h=400&fit=crop', hint: 'wedding photography', location: 'Bali, ID' },
     { name: 'Adhika Catering', slug: 'adhika-catering', category: 'Catering', categorySlug: 'catering', rating: '4.8', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&h=400&fit=crop', hint: 'wedding catering food', location: 'Surabaya, ID' },
     { name: 'Suryanto Decoration', slug: 'suryanto-decoration', category: 'Decoration', categorySlug: 'decoration', rating: '4.8', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&h=400&fit=crop', hint: 'wedding reception decor', location: 'Jakarta, ID' },
     { name: 'The Wedding Gown', slug: 'the-wedding-gown', category: 'Dress & Attire', categorySlug: 'dress-attire', rating: '4.9', image: 'https://images.unsplash.com/photo-1587348422409-900511a37c86?q=80&w=600&h=400&fit=crop', hint: 'wedding dress boutique', location: 'Jakarta, ID' },
@@ -30,6 +31,18 @@ const categoryNames: { [key: string]: string } = {
     'invitations': 'Invitations',
     'dress-attire': 'Dress & Attire',
     'vendors': 'All Vendors',
+    'exclusive-offer': 'Bride Exclusive Offer',
+    'accessories': 'Wedding Accessories',
+    'bridal': 'Bridal',
+    'online-services': 'Online Services',
+    'mens-formalwear': "Men's Formal Wear",
+    'hair-makeup': 'Hair & Makeup',
+    'entertainment': 'Entertainment',
+    'videography': 'Videography',
+    'mens-accessories': 'Men Accessories',
+    'jewelry': 'Jewelry',
+    'event-rentals': 'Event Rentals',
+    'honeymoon': 'Honeymoon'
 };
 
 
@@ -41,10 +54,11 @@ export default function VendorCategoryPage() {
         ? allVendors 
         : allVendors.filter(vendor => vendor.categorySlug === categorySlug);
 
-    const categoryName = categoryNames[categorySlug] || 'Vendor';
+    const categoryName = categoryNames[categorySlug] || 'Vendor Category';
 
     return (
         <div className="bg-background text-foreground min-h-screen">
+            <Header />
           <header className="sticky top-0 z-10 bg-background flex items-center p-3 shadow-sm md:hidden">
             <Link href="/vendors">
               <ArrowLeft className="mr-4" />
@@ -58,7 +72,7 @@ export default function VendorCategoryPage() {
             </Button>
           </header>
 
-          <main className="p-4">
+          <main className="p-4 md:container md:mx-auto">
             <div className="hidden md:flex items-center text-sm text-muted-foreground mb-4">
                 <Link href="/vendors" className="hover:text-primary">Vendor</Link>
                 <ChevronRight size={16} className="mx-1" />
