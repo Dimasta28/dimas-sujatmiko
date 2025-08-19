@@ -1,10 +1,10 @@
 
 'use client';
-import { Search, ShoppingBag, Bell, ChevronDown } from 'lucide-react';
+import { Search, ShoppingBag, Bell, ChevronDown, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import VendorRegistrationForm from '@/app/vendors/register/VendorRegistrationForm';
 import { useState } from 'react';
@@ -22,7 +22,9 @@ const topNavLinks = [
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const isChecklistPage = pathname === '/checklist';
+  const isAllProductsPage = pathname === '/all-products';
   const [isVendorDialogOpwn, setVendorDialogOpen] = useState(false);
 
   return (
@@ -87,6 +89,11 @@ export function Header() {
       {!isChecklistPage && (
         <div className="md:hidden p-4 sm:px-6 lg:px-8 bg-background border-b">
           <div className="flex items-center gap-4">
+              {isAllProductsPage && (
+                 <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0 -ml-2">
+                    <ArrowLeft className="cursor-pointer" />
+                </Button>
+              )}
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
                 <Input placeholder="Cari vendor, produk, dan lain-lain" className="pl-10 w-full bg-muted border-muted rounded-full" />

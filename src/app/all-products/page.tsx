@@ -182,15 +182,6 @@ export default function AllProductsPage() {
         <div className="bg-background text-foreground min-h-screen relative font-sans">
             <Header />
             <div>
-                <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
-                    <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
-                            <ArrowLeft className="cursor-pointer" />
-                        </Button>
-                        <h1 className="text-lg font-bold">All Products</h1>
-                    </div>
-                </header>
-
                 <main className="space-y-4 md:pt-6">
                     <Carousel 
                         className="w-full hidden md:block"
