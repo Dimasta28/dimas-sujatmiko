@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight, Building, Flower2, ListChecks as ListChecksIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -149,7 +149,7 @@ const categories = [
     { name: 'Bridal', icon: <Heart size={24} /> },
     { name: 'Online Services', icon: <Tv size={24} /> },
     { name: 'Men\'s Formal Wear', icon: <Users size={24} /> },
-    { name: 'Wedding Planning', icon: <ListChecks size={24} /> },
+    { name: 'Wedding Planning', icon: <ListChecksIcon size={24} /> },
     { name: 'Hair & Makeup', icon: <Brush size={24} /> },
     { name: 'Photography', icon: <Camera size={24} /> },
     { name: 'Decoration & Lighting', icon: <Sparkles size={24} /> },
@@ -157,7 +157,7 @@ const categories = [
     { name: 'Videography', icon: <Film size={24} /> },
     { name: 'Food & Beverage', icon: <Utensils size={24} /> },
     { name: 'Invitations', icon: <Briefcase size={24} /> },
-    { name: 'Venue', icon: <Briefcase size={24} /> },
+    { name: 'Venue', icon: <Building size={24} /> },
     { name: 'Men Accessories', icon: <Gem size={24} /> },
     { name: 'Jewelry', icon: <Gem size={24} /> },
     { name: 'Event Rentals', icon: <Briefcase size={24} /> },
@@ -168,7 +168,6 @@ const categories = [
 export default function AllProductsPage() {
     const [activeFilter, setActiveFilter] = useState('All');
     const [selectedCategory, setSelectedCategory] = useState('All Products');
-    const [isCategorySheetOpen, setCategorySheetOpen] = useState(false);
     const [isFilterSheetOpen, setFilterSheetOpen] = useState(false);
     const [flexiReschedule, setFlexiReschedule] = useState(false);
 
@@ -181,37 +180,12 @@ export default function AllProductsPage() {
         <div className="bg-background text-foreground min-h-screen relative font-sans">
             <Header />
             <div>
-                 <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
+                <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
                         <Link href="/store">
                             <ArrowLeft className="cursor-pointer" />
                         </Link>
-                        <div className="flex flex-col items-start">
-                            <span className="text-xs text-muted-foreground">Category</span>
-                            <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
-                                <SheetTrigger asChild>
-                                    <div className="flex items-center cursor-pointer">
-                                      <h1 className="text-lg font-bold">{selectedCategory}</h1>
-                                      <ChevronDown className="h-4 w-4 ml-1" />
-                                    </div>
-                                </SheetTrigger>
-                                <SheetContent side="bottom" className="rounded-t-2xl h-auto md:w-1/2 md:mx-auto md:h-auto">
-                                    <SheetHeader className="text-left">
-                                        <SheetTitle className="text-center">Select Category</SheetTitle>
-                                    </SheetHeader>
-                                    <div className="grid grid-cols-4 gap-4 py-4 text-center">
-                                        {categories.map((category) => (
-                                            <div key={category.name} className="flex flex-col items-center cursor-pointer" onClick={() => { setSelectedCategory(category.name); setCategorySheetOpen(false); }}>
-                                                <div className="w-14 h-14 bg-primary/10 text-primary rounded-full flex items-center justify-center">
-                                                    {category.icon}
-                                                </div>
-                                                <span className="text-xs mt-2">{category.name}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </SheetContent>
-                            </Sheet>
-                        </div>
+                        <h1 className="text-lg font-bold">All Products</h1>
                     </div>
                 </header>
 
@@ -294,32 +268,23 @@ export default function AllProductsPage() {
                     </Carousel>
                     
                     
-                       <Carousel
-                        opts={{
-                          align: "start",
-                          dragFree: true,
-                        }}
-                        className="w-full pt-4"
-                      >
-                        <CarouselContent>
-                          {filterOptions.map((filter, index) => (
-                            <CarouselItem key={filter} className={`basis-auto pl-1 ${index === 0 ? 'ml-4' : ''} ${index === filterOptions.length - 1 ? 'mr-4' : ''}`}>
-                              <Button
-                                variant={activeFilter === filter ? "default" : "outline"}
-                                className={`rounded-full text-sm font-normal h-8 px-4 ${
-                                  activeFilter === filter
-                                    ? "bg-primary text-primary-foreground"
-                                    : "bg-card text-foreground"
-                                }`}
-                                onClick={() => setActiveFilter(filter)}
-                              >
-                                {filter}
-                              </Button>
-                            </CarouselItem>
-                          ))}
-                        </CarouselContent>
-                      </Carousel>
-                    
+                    <Carousel
+                      opts={{ align: "start", dragFree: true }}
+                      className="w-full pt-4"
+                    >
+                      <CarouselContent>
+                        {categories.map((category, index) => (
+                          <CarouselItem key={category.name} className={`basis-1/4 md:basis-1/6 lg:basis-1/8 pl-2 ${index === 0 ? 'ml-4' : ''} ${index === categories.length - 1 ? 'mr-4' : ''}`}>
+                             <div className="flex flex-col items-center text-center space-y-2 cursor-pointer group">
+                                <div className="w-14 h-14 bg-primary/10 text-primary rounded-full flex items-center justify-center group-hover:bg-primary/20">
+                                    {category.icon}
+                                </div>
+                                <span className="text-xs">{category.name}</span>
+                            </div>
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                    </Carousel>
 
                     <div className="px-3 md:px-4 flex space-x-2">
                         <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
@@ -405,3 +370,5 @@ export default function AllProductsPage() {
         </div>
     );
 }
+
+    
