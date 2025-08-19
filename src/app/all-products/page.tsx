@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight, Building, Flower2, ListChecks as ListChecksIcon } from "lucide-react";
+import { ArrowLeft, ChevronDown, Filter as FilterIcon, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight, Building, Flower2, ListChecks as ListChecksIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -288,11 +288,11 @@ export default function AllProductsPage() {
                       </CarouselContent>
                     </Carousel>
 
-                    <div className="px-3 md:px-4 flex space-x-2">
+                    <div className="hidden px-3 md:px-4 md:flex space-x-2">
                         <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
                             <SheetTrigger asChild>
                                 <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8">
-                                    <Filter size={16} className="mr-1" /> Filter
+                                    <FilterIcon size={16} className="mr-1" /> Filter
                                 </Button>
                             </SheetTrigger>
                             <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh] md:w-1/2 md:mx-auto md:h-auto">
@@ -334,7 +334,7 @@ export default function AllProductsPage() {
                             <ArrowUpDown size={16} className="mr-1" /> Recommendation
                         </Button>
                     </div>
-
+                    
                     <div className="px-3 md:px-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                         {filteredPackages.map((pkg, index) => (
                             <Link href={`/store/package-detail?package=${pkg.slug}`} key={index}>
@@ -368,6 +368,13 @@ export default function AllProductsPage() {
                         ))}
                     </div>
                 </main>
+            </div>
+            
+            <div className="fixed bottom-24 right-4 z-20 md:hidden">
+                <Button variant="default" className="rounded-full shadow-lg h-10 bg-primary">
+                    <FilterIcon size={16} className="mr-2" />
+                    Filter
+                </Button>
             </div>
         </div>
     );

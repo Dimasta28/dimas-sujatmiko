@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronDown, Filter as FilterIcon, ArrowUpDown, Star, MapPin, X, Heart, Utensils, Camera, Gift, Tv, Users, Mic, Film, Plane, Sparkles, Gem, Briefcase, Brush, ListChecks, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -112,7 +112,7 @@ export default function AllInclusivePackagePage() {
             <div>
                  <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
+                         <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                             <ArrowLeft className="cursor-pointer" />
                         </Button>
                         <div className="flex flex-col items-start">
@@ -250,11 +250,11 @@ export default function AllInclusivePackagePage() {
                       </Carousel>
                     
 
-                    <div className="px-3 md:px-4 flex space-x-2">
+                    <div className="hidden px-3 md:px-4 md:flex space-x-2">
                         <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
                             <SheetTrigger asChild>
                                 <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8">
-                                    <Filter size={16} className="mr-1" /> Filter
+                                    <FilterIcon size={16} className="mr-1" /> Filter
                                 </Button>
                             </SheetTrigger>
                             <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh] md:w-1/2 md:mx-auto md:h-auto">
@@ -330,6 +330,12 @@ export default function AllInclusivePackagePage() {
                         ))}
                     </div>
                 </main>
+            </div>
+             <div className="fixed bottom-24 right-4 z-20 md:hidden">
+                <Button variant="default" className="rounded-full shadow-lg h-10 bg-primary">
+                    <FilterIcon size={16} className="mr-2" />
+                    Filter
+                </Button>
             </div>
         </div>
     );

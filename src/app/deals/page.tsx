@@ -6,10 +6,8 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ArrowLeft, ChevronDown, Filter, ArrowUpDown, Star, MapPin, Heart, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronRight, Filter as FilterIcon, ArrowUpDown, Star, MapPin, Heart, Home as HomeIcon, Users, Store, Heart as HeartIcon, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -17,7 +15,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
-import { Home as HomeIcon, Users, Store, Heart as HeartIcon, User } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay";
 import { useRouter } from "next/navigation";
 
@@ -154,11 +151,11 @@ export default function DealsPage() {
                     </Carousel>
                     
 
-                    <div className="px-4 flex space-x-2">
+                    <div className="hidden px-4 md:flex space-x-2">
                         <Sheet open={isFilterSheetOpen} onOpenChange={setFilterSheetOpen}>
                             <SheetTrigger asChild>
                                 <Button variant="outline" className="rounded-full bg-card text-foreground font-normal h-8 text-xs">
-                                    <Filter size={14} className="mr-1" /> Filter
+                                    <FilterIcon size={14} className="mr-1" /> Filter
                                 </Button>
                             </SheetTrigger>
                              <SheetContent side="bottom" className="rounded-t-2xl flex flex-col h-[60vh] md:w-1/2 md:mx-auto md:h-auto">
@@ -230,6 +227,13 @@ export default function DealsPage() {
                         })}
                     </div>
                 </main>
+
+                <div className="fixed bottom-24 right-4 z-20 md:hidden">
+                    <Button variant="default" className="rounded-full shadow-lg h-10 bg-primary">
+                        <FilterIcon size={16} className="mr-2" />
+                        Filter
+                    </Button>
+                </div>
 
                 <div className="pb-20 md:pb-0">
                     <nav className="fixed bottom-0 left-0 right-0 bg-background border-t md:hidden">
