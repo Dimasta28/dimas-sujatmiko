@@ -17,6 +17,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
+import { useRouter } from "next/navigation";
 
 
 const packages = [
@@ -91,6 +92,7 @@ const categories = [
 
 
 export default function AllInclusivePackagePage() {
+    const router = useRouter();
     const [activeFilter, setActiveFilter] = useState('All');
     const [selectedCategory, setSelectedCategory] = useState('All Inclusive Package');
     const [isCategorySheetOpen, setCategorySheetOpen] = useState(false);
@@ -110,9 +112,9 @@ export default function AllInclusivePackagePage() {
             <div>
                  <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
-                        <Link href="/store">
+                        <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                             <ArrowLeft className="cursor-pointer" />
-                        </Link>
+                        </Button>
                         <div className="flex flex-col items-start">
                             <span className="text-xs text-muted-foreground">Category</span>
                             <Sheet open={isCategorySheetOpen} onOpenChange={setCategorySheetOpen}>
@@ -142,7 +144,7 @@ export default function AllInclusivePackagePage() {
                     </div>
                 </header>
 
-                <main className="space-y-4 pt-0 md:pt-6">
+                <main className="space-y-4 md:pt-6">
                     <Carousel 
                         className="w-full"
                         opts={{

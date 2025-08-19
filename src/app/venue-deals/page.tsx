@@ -17,6 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
 import { Home as HomeIcon, Users, Store, Heart as HeartIcon, User } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay";
+import { useRouter } from "next/navigation";
 
 
 const venueDeals = [
@@ -61,6 +62,7 @@ const venueDeals = [
 const filterOptions = ['All', 'Ballroom', 'Outdoor', 'Restaurant', 'Intimate'];
 
 export default function VenueDealsPage() {
+    const router = useRouter();
     const [activeFilter, setActiveFilter] = useState('All');
     const [isFilterSheetOpen, setFilterSheetOpen] = useState(false);
     const [flexiReschedule, setFlexiReschedule] = useState(false);
@@ -89,9 +91,9 @@ export default function VenueDealsPage() {
             <div>
                  <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
-                        <Link href="/store">
+                        <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                             <ArrowLeft className="cursor-pointer" />
-                        </Link>
+                        </Button>
                         <h1 className="text-base font-bold">Venue Deals</h1>
                     </div>
                 </header>

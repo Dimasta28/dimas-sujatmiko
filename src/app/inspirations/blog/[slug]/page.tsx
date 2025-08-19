@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, ChevronRight, MessageCircle, Heart as HeartIcon, Twitter, Facebook } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
@@ -137,6 +137,7 @@ const relatedArticles = [
 
 export default function BlogDetailPage() {
     const params = useParams();
+    const router = useRouter();
     const articleSlug = params.slug as keyof typeof allArticlesData;
     const article = allArticlesData[articleSlug];
 
@@ -155,9 +156,9 @@ export default function BlogDetailPage() {
         <div className="bg-background text-foreground min-h-screen">
             <Header />
             <header className="sticky top-0 z-10 bg-background flex items-center p-3 shadow-sm md:hidden">
-                <Link href="/inspirations/blog">
+                 <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                     <ArrowLeft className="cursor-pointer" />
-                </Link>
+                </Button>
                 <h1 className="text-lg font-semibold mx-auto truncate px-4">{article.title}</h1>
                 <div className="w-6"/>
             </header>

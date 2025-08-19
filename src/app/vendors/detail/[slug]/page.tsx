@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, ChevronRight, MessageSquare, Phone, Share2, Star, MapPin, Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
@@ -33,7 +33,7 @@ const allVendorsData: any = {
         ],
         about: 'Elois Wedding Planner is a passionate team of event professionals dedicated to creating unforgettable wedding experiences. With over 10 years in the industry, we pride ourselves on our meticulous attention to detail, creative designs, and a vast network of trusted vendors. We believe that every couple deserves a unique and stress-free journey to their big day.',
         packages: [
-            { name: 'Full Wedding Planning', price: 'IDR 50,000,000', description: 'Complete planning from A to Z, including vendor management, budget, and coordination.' },
+            { name: 'Full Wedding Planning', price: 'IDR 50,000,000', description: 'Complete planning from A to Z, including vendor management, budget, and full coordination.' },
             { name: 'Day-Of Coordination', price: 'IDR 15,000,000', description: 'Ensure your wedding day runs smoothly with our professional coordination team.' },
             { name: 'Intimate Wedding Package', price: 'IDR 30,000,000', description: 'Perfect for smaller celebrations up to 50 guests.' },
         ],
@@ -149,6 +149,7 @@ const allVendorsData: any = {
 
 export default function VendorDetailPage() {
     const params = useParams();
+    const router = useRouter();
     const vendorSlug = params.slug as string;
     const vendor = allVendorsData[vendorSlug];
 
@@ -164,9 +165,9 @@ export default function VendorDetailPage() {
         <div className="bg-background text-foreground min-h-screen">
             <Header />
             <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
-                <Link href="/vendors">
+                <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                     <ArrowLeft className="cursor-pointer" />
-                </Link>
+                </Button>
                 <h1 className="text-lg font-semibold mx-auto truncate px-4">{vendor.name}</h1>
                 <div className="flex items-center">
                     <Button variant="ghost" size="icon">

@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Share2, Heart, Eye, MoreHorizontal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -64,6 +64,7 @@ otherInspirations.forEach(item => {
 
 export default function InspirationDetailPage() {
     const params = useParams();
+    const router = useRouter();
     const inspirationSlug = params.slug as keyof typeof allInspirationsData;
     const inspiration = allInspirationsData[inspirationSlug];
 
@@ -79,9 +80,9 @@ export default function InspirationDetailPage() {
         <div className="bg-background text-foreground min-h-screen">
             <Header />
             <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
-                <Link href="/inspirations">
+                <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                     <ArrowLeft className="cursor-pointer" />
-                </Link>
+                </Button>
                 <div className="flex items-center space-x-2">
                     <Avatar className="h-8 w-8">
                         <AvatarImage src={inspiration.authorImage} alt={inspiration.author} data-ai-hint="vendor logo" />

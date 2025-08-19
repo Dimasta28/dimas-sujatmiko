@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { Home as HomeIcon, Users as UsersIcon, Store, Heart as HeartIcon, User } from 'lucide-react';
 import React from "react";
 import { Input } from "@/components/ui/input";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
 
 const allVendors = [
@@ -48,6 +48,7 @@ const categoryNames: { [key: string]: string } = {
 
 export default function VendorCategoryPage() {
     const params = useParams();
+    const router = useRouter();
     const categorySlug = params.category as string;
     
     const vendors = categorySlug === 'vendors' 
@@ -60,9 +61,9 @@ export default function VendorCategoryPage() {
         <div className="bg-background text-foreground min-h-screen">
             <Header />
           <header className="sticky top-0 z-10 bg-background flex items-center p-3 shadow-sm md:hidden">
-            <Link href="/vendors">
-              <ArrowLeft className="mr-4" />
-            </Link>
+            <Button variant="ghost" size="icon" onClick={() => router.back()} className="mr-2 shrink-0">
+                <ArrowLeft />
+            </Button>
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
               <Input placeholder={`Cari di ${categoryName}...`} className="pl-10 w-full bg-muted border-muted rounded-full" />

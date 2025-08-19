@@ -14,6 +14,7 @@ import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recha
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from '@/components/ui/dialog';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const initialChecklistData = [
   {
@@ -106,6 +107,7 @@ const currencyFormatter = new Intl.NumberFormat('id-ID', {
 });
 
 export default function ChecklistPage() {
+  const router = useRouter();
   const [checklistData, setChecklistData] = useState(initialChecklistData);
   const [newTaskInputs, setNewTaskInputs] = useState<Record<string, string>>({});
   const allTasks = useMemo(() => checklistData.flatMap(group => group.tasks), [checklistData]);
@@ -184,9 +186,9 @@ export default function ChecklistPage() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="sticky top-0 z-10 bg-background md:static">
              <header className="flex items-center p-4 border-b md:hidden">
-                <Link href="/">
+                <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                     <ArrowLeft className="h-6 w-6" />
-                </Link>
+                </Button>
                 <h1 className="text-lg font-semibold mx-auto">Wedding Checklist</h1>
                  <div className="w-6"/>
             </header>

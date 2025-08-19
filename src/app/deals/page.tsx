@@ -19,6 +19,7 @@ import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
 import { Home as HomeIcon, Users, Store, Heart as HeartIcon, User } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay";
+import { useRouter } from "next/navigation";
 
 
 const deals = [
@@ -63,6 +64,7 @@ const deals = [
 const filterOptions = ['All', 'Photography', 'Catering', 'Venue', 'Dress & Attire'];
 
 export default function DealsPage() {
+    const router = useRouter();
     const [activeFilter, setActiveFilter] = useState('All');
     const [isFilterSheetOpen, setFilterSheetOpen] = useState(false);
     const [flexiReschedule, setFlexiReschedule] = useState(false);
@@ -76,15 +78,23 @@ export default function DealsPage() {
         return deal.category === activeFilter;
     });
 
+    const calculateDiscount = (original: string, discounted: string) => {
+        const originalNum = parseFloat(original.replace(/[^0-9]/g, ''));
+        const discountedNum = parseFloat(discounted.replace(/[^0-9]/g, ''));
+        if (isNaN(originalNum) || isNaN(discountedNum) || originalNum === 0) return null;
+        const discountPercentage = ((originalNum - discountedNum) / originalNum) * 100;
+        return `${Math.round(discountPercentage)}%`;
+    };
+
     return (
         <div className="bg-background text-foreground min-h-screen relative font-sans">
             <Header />
             <div>
                  <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-2">
-                        <Link href="/store">
+                        <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                             <ArrowLeft className="cursor-pointer" />
-                        </Link>
+                        </Button>
                         <h1 className="text-base font-bold">Deals</h1>
                     </div>
                 </header>
@@ -188,31 +198,36 @@ export default function DealsPage() {
                     </div>
 
                     <div className="px-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                        {filteredDeals.map((deal, index) => (
-                            <Link href="#" key={index}>
-                                <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full">
-                                <div className="relative">
-                                    <Image src={deal.image} alt={deal.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={deal.hint} />
-                                    <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Save {deal.save}</div>
-                                    {deal.bestPrice && (
-                                        <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
-                                            <Star size={12} className="mr-1 fill-white" />
-                                            Best Price
-                                        </div>
-                                    )}
-                                </div>
-                                <CardContent className="p-3 space-y-1">
-                                    <div className="flex items-center text-xs text-muted-foreground">
-                                        <MapPin size={12} className="mr-1" /> {deal.location}
+                        {filteredDeals.map((deal, index) => {
+                            const discount = calculateDiscount(deal.originalPrice, deal.discountedPrice);
+                            return (
+                                <Link href="#" key={index}>
+                                    <Card className="rounded-lg overflow-hidden shadow-md bg-card h-full">
+                                    <div className="relative">
+                                        <Image src={deal.image} alt={deal.name} width={400} height={400} className="w-full object-cover aspect-[4/3]" data-ai-hint={deal.hint} />
+                                        {discount && (
+                                            <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Diskon {discount}</div>
+                                        )}
+                                        {deal.bestPrice && (
+                                            <div className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center">
+                                                <Star size={12} className="mr-1 fill-white" />
+                                                Best Price
+                                            </div>
+                                        )}
                                     </div>
-                                    <h3 className="text-sm font-bold">{deal.name}</h3>
-                                    <p className="text-xs text-muted-foreground truncate">{deal.vendor}</p>
-                                    <p className="text-xs text-muted-foreground line-through">{deal.originalPrice}</p>
-                                    <p className="text-base font-bold text-foreground">{deal.discountedPrice}</p>
-                                </CardContent>
-                                </Card>
-                            </Link>
-                        ))}
+                                    <CardContent className="p-3 space-y-1">
+                                        <div className="flex items-center text-xs text-muted-foreground">
+                                            <MapPin size={12} className="mr-1" /> {deal.location}
+                                        </div>
+                                        <h3 className="text-sm font-bold">{deal.name}</h3>
+                                        <p className="text-xs text-muted-foreground truncate">{deal.vendor}</p>
+                                        <p className="text-xs text-muted-foreground line-through">{deal.originalPrice}</p>
+                                        <p className="text-base font-bold text-foreground">{deal.discountedPrice}</p>
+                                    </CardContent>
+                                    </Card>
+                                </Link>
+                            )
+                        })}
                     </div>
                 </main>
 

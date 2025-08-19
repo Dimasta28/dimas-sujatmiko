@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, Calendar, MapPin, Ticket, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Separator } from "@/components/ui/separator";
 
@@ -51,6 +51,7 @@ const allEventsData = {
 
 export default function EventDetailPage() {
     const params = useParams();
+    const router = useRouter();
     const eventSlug = params.slug as keyof typeof allEventsData;
     const event = allEventsData[eventSlug];
 
@@ -66,9 +67,9 @@ export default function EventDetailPage() {
         <div className="bg-background text-foreground min-h-screen">
             <Header />
             <header className="sticky top-0 z-10 bg-background flex items-center p-3 shadow-sm md:hidden">
-                <Link href="/inspirations/events">
+                <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                     <ArrowLeft className="cursor-pointer" />
-                </Link>
+                </Button>
                 <h1 className="text-lg font-semibold mx-auto truncate px-4">{event.title}</h1>
                 <div className="w-6"/>
             </header>

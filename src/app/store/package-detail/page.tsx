@@ -17,6 +17,7 @@ import Link from "next/link";
 import React from "react";
 import { Header } from "@/components/Header";
 import { Separator } from "@/components/ui/separator";
+import { useRouter } from "next/navigation";
 
 // Mock data, in a real app this would come from an API
 const packageData = {
@@ -46,6 +47,7 @@ const packageData = {
 };
 
 export default function PackageDetailPage() {
+    const router = useRouter();
 
     return (
         <div className="bg-background text-foreground">
@@ -54,9 +56,9 @@ export default function PackageDetailPage() {
             </div>
              <header className="sticky top-0 z-10 bg-background flex justify-between items-center p-3 shadow-sm md:hidden">
                     <div className="flex items-center gap-4">
-                        <Link href="/store/all-inclusive">
+                        <Button variant="ghost" size="icon" onClick={() => router.back()} className="shrink-0">
                             <ArrowLeft className="cursor-pointer" />
-                        </Link>
+                        </Button>
                         <h1 className="text-lg font-semibold truncate">{packageData.name}</h1>
                     </div>
                      <div className="flex gap-2">
