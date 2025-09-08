@@ -209,19 +209,20 @@ export default function Home() {
                                 <Link href={`/vendors/detail/${vendor.slug}`}>
                                     <Card className="overflow-hidden rounded-lg shadow-sm h-full flex flex-col">
                                         <CardContent className="p-0">
-                                        <div className="relative">
-                                            <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                                            <div className="absolute bottom-0 left-0 p-3 text-white">
-                                                <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
-                                                <div className="flex items-center text-xs text-white/90">
-                                                    <MapPin size={10} className="mr-1" /> {vendor.location}
-                                                </div>
-                                            </div>
-                                            <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
-                                                <HeartIcon size={16} className="text-primary" />
-                                            </Button>
-                                        </div>
+                                          <div className="relative">
+                                              <Image src={vendor.image} alt={vendor.name} width={400} height={400} className="object-cover h-auto w-full aspect-[4/3]" data-ai-hint={vendor.hint} />
+                                              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                              <div className="absolute bottom-0 left-0 p-3 text-white">
+                                                  <h3 className="font-bold truncate text-sm">{vendor.name}</h3>
+                                                  <div className="flex items-center text-xs text-white/90">
+                                                      <MapPin size={10} className="mr-1" /> {vendor.location}
+                                                  </div>
+                                              </div>
+                                              <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/70 hover:bg-white rounded-full h-8 w-8">
+                                                  <HeartIcon size={16} className="text-primary" />
+                                              </Button>
+                                          </div>
+                                        </CardContent>
                                         <div className="p-2 space-y-0.5">
                                             <p className="text-xs text-muted-foreground">{vendor.category}</p>
                                             <div className="flex items-center pt-0.5">
@@ -229,7 +230,6 @@ export default function Home() {
                                                 <span className="text-xs font-semibold ml-1">{vendor.rating}</span>
                                             </div>
                                         </div>
-                                        </CardContent>
                                     </Card>
                                 </Link>
                             </CarouselItem>
