@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronRight, PlayCircle } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import placeholderImages from '@/lib/placeholder-images.json';
@@ -51,7 +51,7 @@ export default function Home() {
           </div>
           <div className="absolute bottom-0 w-full h-2/3">
             <Image
-              src={`https://picsum.photos/seed/${iphone17pro.seed}/${iphone17pro.width}/${iphone17pro.height}`}
+              src="https://www.apple.com/v/iphone-17-pro/d/images/overview/highlights/highlights_design_endframe__flnga0hibmeu_large_2x.jpg"
               alt="iPhone 17 Pro"
               fill
               objectFit="contain"
