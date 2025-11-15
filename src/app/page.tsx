@@ -78,7 +78,7 @@ export default function Home() {
               src="https://www.apple.com/v/iphone-air/d/images/overview/welcome/hero_endframe__e89wrlp1kjee_xlarge_2x.jpg"
               alt="iPhone Air"
               fill
-              objectFit="contain"
+              objectFit="cover"
               objectPosition="bottom"
               className="z-0"
               data-ai-hint={iphoneAir.hint}
