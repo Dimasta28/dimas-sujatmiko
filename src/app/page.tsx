@@ -78,9 +78,9 @@ export default function Home() {
               src="https://www.apple.com/v/iphone-air/d/images/overview/welcome/hero_endframe__e89wrlp1kjee_xlarge_2x.jpg"
               alt="iPhone Air"
               fill
-              objectFit="cover"
+              objectFit="contain"
               objectPosition="bottom"
-              className="z-0"
+              className="z-0 rotate-90 md:rotate-0"
               data-ai-hint={iphoneAir.hint}
             />
           </div>
@@ -243,3 +243,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
