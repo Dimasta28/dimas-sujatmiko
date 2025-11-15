@@ -68,18 +68,16 @@ export default function Home() {
         
         {/* Mobile Menu */}
         <div className={cn(
-          "absolute top-full left-0 w-full bg-black transition-transform transform duration-300 ease-in-out lg:hidden",
-          isMenuOpen ? "translate-y-0" : "-translate-y-full"
+          "absolute top-full left-0 w-full bg-black transition-all duration-500 ease-in-out lg:hidden",
+          isMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
         )}>
-          {isMenuOpen && (
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col space-y-4">
-               {navLinks.map((link) => (
-                <Link key={link.label} href={link.href} className="text-gray-300 hover:text-white text-lg" onClick={() => setIsMenuOpen(false)}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          )}
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col space-y-4">
+             {navLinks.map((link) => (
+              <Link key={link.label} href={link.href} className="text-gray-300 hover:text-white text-lg" onClick={() => setIsMenuOpen(false)}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </header>
       
