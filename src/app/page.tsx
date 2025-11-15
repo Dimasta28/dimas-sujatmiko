@@ -111,7 +111,7 @@ export default function Home() {
                 src="https://www.apple.com/v/airpods-pro/r/images/overview/welcome/hero__b0eal3mn03ua_small_2x.jpg"
                 alt="AirPods Pro 3"
                 fill
-                objectFit="contain"
+                objectFit="cover"
                 className="z-0"
                 data-ai-hint={airpodsPro3.hint}
               />
