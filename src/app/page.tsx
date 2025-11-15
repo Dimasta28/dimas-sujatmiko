@@ -95,7 +95,7 @@ export default function Home() {
         </section>
 
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-white">
-          <Card className="w-full h-[500px] md:h-[600px] text-black text-center flex flex-col items-center justify-start bg-white rounded-3xl border-none overflow-hidden">
+          <Card className="w-full h-[500px] md:h-[600px] text-black text-center flex flex-col items-center justify-start bg-[#f5f5f7] rounded-3xl border-none overflow-hidden">
             <CardHeader className="p-6 pt-12 md:pt-16 z-10 w-full">
               <CardTitle className="text-3xl md:text-4xl font-semibold">AirPods Pro 3</CardTitle>
               <CardDescription className="text-lg md:text-xl mt-1 text-gray-600">The world's best in-ear Active Noise Cancellation.</CardDescription>
