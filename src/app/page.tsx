@@ -100,7 +100,7 @@ export default function Home() {
             </div>
             <div className="absolute bottom-0 w-full h-2/3">
               <Image
-                src={`https://picsum.photos/seed/${airpodsPro3.seed}/${airpodsPro3.width}/${airpodsPro3.height}`}
+                src="https://www.apple.com/v/airpods-pro/r/images/overview/welcome/hero__b0eal3mn03ua_small_2x.jpg"
                 alt="AirPods Pro 3"
                 fill
                 objectFit="contain"
