@@ -1,0 +1,44 @@
+{
+  "iphone15pro": {
+    "seed": "iphone15pro",
+    "width": 1800,
+    "height": 700,
+    "hint": "smartphone titanium"
+  },
+  "iphone15": {
+    "seed": "iphone15",
+    "width": 1200,
+    "height": 600,
+    "hint": "smartphone colorful"
+  },
+  "watch": {
+    "seed": "watch",
+    "width": 1200,
+    "height": 600,
+    "hint": "smartwatch futuristic"
+  },
+  "ipad": {
+    "seed": "ipad",
+    "width": 800,
+    "height": 500,
+    "hint": "tablet creative"
+  },
+  "macbook": {
+    "seed": "macbook",
+    "width": 800,
+    "height": 500,
+    "hint": "laptop professional"
+  },
+  "airpods": {
+    "seed": "airpods",
+    "width": 800,
+    "height": 500,
+    "hint": "earbuds white"
+  },
+  "homepod": {
+    "seed": "homepod",
+    "width": 800,
+    "height": 500,
+    "hint": "smart speaker"
+  }
+}

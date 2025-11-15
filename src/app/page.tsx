@@ -1,8 +1,10 @@
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import placeholderImages from "@/lib/placeholder-images.json";
 
 export default function Home() {
+  const { iphone15pro, iphone15, watch, ipad, macbook, airpods, homepod } = placeholderImages;
   return (
     <main className="flex flex-col items-center">
       <header className="w-full bg-black/80 backdrop-blur-sm sticky top-0 z-50">
@@ -32,14 +34,14 @@ export default function Home() {
         </nav>
       </header>
       
-      <section className="w-full h-[500px] md:h-[700px] relative text-white text-center flex flex-col items-center justify-start pt-12 md:pt-16">
+      <section className="w-full h-[500px] md:h-[700px] relative text-white text-center flex flex-col items-center justify-start pt-12 md:pt-16 bg-black">
         <Image
-          src="https://picsum.photos/seed/iphone15pro/1800/700"
+          src={`https://picsum.photos/seed/${iphone15pro.seed}/${iphone15pro.width}/${iphone15pro.height}`}
           alt="iPhone 15 Pro"
           fill
           objectFit="cover"
           className="z-0"
-          data-ai-hint="smartphone titanium"
+          data-ai-hint={iphone15pro.hint}
         />
         <div className="relative z-10 p-4">
           <h1 className="text-3xl md:text-5xl font-bold">iPhone 15 Pro</h1>
@@ -54,6 +56,149 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="w-full h-[500px] md:h-[700px] relative text-black text-center flex flex-col items-center justify-start pt-12 md:pt-16 bg-white">
+        <Image
+           src={`https://picsum.photos/seed/${iphone15.seed}/${iphone15.width}/${iphone15.height}`}
+           alt="iPhone 15"
+           fill
+           objectFit="cover"
+           className="z-0"
+           data-ai-hint={iphone15.hint}
+        />
+        <div className="relative z-10 p-4">
+          <h1 className="text-3xl md:text-5xl font-bold">iPhone 15</h1>
+          <h2 className="text-xl md:text-2xl mt-2">New camera. New design. Newphoria.</h2>
+          <div className="mt-4 flex space-x-4 justify-center">
+            <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm md:text-base">
+              Learn more <ChevronRight className="w-4 h-4 ml-1" />
+            </Link>
+            <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm md:text-base">
+              Buy <ChevronRight className="w-4 h-4 ml-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full h-[500px] md:h-[700px] relative text-white text-center flex flex-col items-center justify-start pt-12 md:pt-16 bg-black">
+        <Image
+          src={`https://picsum.photos/seed/${watch.seed}/${watch.width}/${watch.height}`}
+          alt="Apple Watch Series 9"
+          fill
+          objectFit="cover"
+          className="z-0"
+          data-ai-hint={watch.hint}
+        />
+        <div className="relative z-10 p-4">
+          <h1 className="text-3xl md:text-5xl font-bold">
+            <span className="text-red-500">WATCH</span>
+          </h1>
+          <h2 className="text-xl md:text-2xl mt-2">Smarter. Brighter. Mightier.</h2>
+          <div className="mt-4 flex space-x-4 justify-center">
+            <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm md:text-base">
+              Learn more <ChevronRight className="w-4 h-4 ml-1" />
+            </Link>
+            <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm md:text-base">
+              Buy <ChevronRight className="w-4 h-4 ml-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+        <section className="w-full h-[450px] md:h-[550px] relative text-black text-center flex flex-col items-center justify-start pt-8 md:pt-12 bg-gray-50">
+           <Image
+              src={`https://picsum.photos/seed/${ipad.seed}/${ipad.width}/${ipad.height}`}
+              alt="iPad"
+              fill
+              objectFit="cover"
+              objectPosition="bottom"
+              className="z-0"
+              data-ai-hint={ipad.hint}
+           />
+           <div className="relative z-10 p-4">
+              <h1 className="text-3xl md:text-4xl font-bold">iPad</h1>
+              <h2 className="text-lg md:text-xl mt-1">Lovable. Drawable. Magical.</h2>
+              <div className="mt-3 flex space-x-4 justify-center">
+                <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm">
+                  Learn more <ChevronRight className="w-4 h-4 ml-1" />
+                </Link>
+                <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm">
+                  Buy <ChevronRight className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+           </div>
+        </section>
+        <section className="w-full h-[450px] md:h-[550px] relative text-white text-center flex flex-col items-center justify-start pt-8 md:pt-12 bg-black">
+          <Image
+            src={`https://picsum.photos/seed/${macbook.seed}/${macbook.width}/${macbook.height}`}
+            alt="MacBook Pro"
+            fill
+            objectFit="cover"
+            objectPosition="bottom"
+            className="z-0"
+            data-ai-hint={macbook.hint}
+          />
+          <div className="relative z-10 p-4">
+            <h1 className="text-3xl md:text-4xl font-bold">MacBook Pro</h1>
+            <h2 className="text-lg md:text-xl mt-1">Mind-blowing. Head-turning.</h2>
+            <div className="mt-3 flex space-x-4 justify-center">
+              <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm">
+                Learn more <ChevronRight className="w-4 h-4 ml-1" />
+              </Link>
+              <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm">
+                Buy <ChevronRight className="w-4 h-4 ml-1" />
+              </Link>
+            </div>
+          </div>
+        </section>
+        <section className="w-full h-[450px] md:h-[550px] relative text-black text-center flex flex-col items-center justify-start pt-8 md:pt-12 bg-white">
+          <Image
+            src={`https://picsum.photos/seed/${airpods.seed}/${airpods.width}/${airpods.height}`}
+            alt="AirPods Pro"
+            fill
+            objectFit="cover"
+            objectPosition="bottom"
+            className="z-0"
+            data-ai-hint={airpods.hint}
+          />
+          <div className="relative z-10 p-4">
+            <h1 className="text-3xl md:text-4xl font-bold">AirPods Pro</h1>
+            <h2 className="text-lg md:text-xl mt-1">Adaptive Audio. Now playing.</h2>
+            <div className="mt-3 flex space-x-4 justify-center">
+              <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm">
+                Learn more <ChevronRight className="w-4 h-4 ml-1" />
+              </Link>
+              <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm">
+                Buy <ChevronRight className="w-4 h-4 ml-1" />
+              </Link>
+            </div>
+          </div>
+        </section>
+        <section className="w-full h-[450px] md:h-[550px] relative text-white text-center flex flex-col items-center justify-start pt-8 md:pt-12 bg-black">
+          <Image
+            src={`https://picsum.photos/seed/${homepod.seed}/${homepod.width}/${homepod.height}`}
+            alt="HomePod mini"
+            fill
+            objectFit="cover"
+            objectPosition="center"
+            className="z-0"
+            data-ai-hint={homepod.hint}
+          />
+          <div className="relative z-10 p-4">
+            <h1 className="text-3xl md:text-4xl font-bold">HomePod mini</h1>
+            <h2 className="text-lg md:text-xl mt-1">Full of innovation.</h2>
+            <div className="mt-3 flex space-x-4 justify-center">
+              <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm">
+                Learn more <ChevronRight className="w-4 h-4 ml-1" />
+              </Link>
+              <Link href="#" className="text-blue-500 hover:underline flex items-center text-sm">
+                Buy <ChevronRight className="w-4 h-4 ml-1" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }
