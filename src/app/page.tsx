@@ -95,11 +95,17 @@ export default function Home() {
         </section>
 
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-white">
-          <Card className="w-full h-[500px] md:h-[600px] text-white text-center flex flex-col items-center justify-start bg-black rounded-3xl border-none relative overflow-hidden">
+          <Card className="w-full h-[500px] md:h-[600px] text-white text-center flex flex-col items-center justify-start bg-black rounded-3xl border-none overflow-hidden">
             <CardHeader className="p-6 pt-12 md:pt-16 z-10 w-full">
               <CardTitle className="text-3xl md:text-4xl font-semibold">AirPods Pro 3</CardTitle>
-              <CardDescription className="text-lg md:text-xl mt-1 text-gray-300">3x more noise cancellation. And a new spatial audio experience.</CardDescription>
+              <CardDescription className="text-lg md:text-xl mt-1 text-gray-300">The world's best in-ear Active Noise Cancellation.</CardDescription>
             </CardHeader>
+            <CardFooter className="p-6 flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0 justify-center z-10">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-5">Learn more</Button>
+              <Link href="#" className="text-blue-500 hover:underline flex items-center text-base">
+                Buy <ChevronRight className="w-4 h-4 ml-1" />
+              </Link>
+            </CardFooter>
             <div className="relative w-full flex-grow">
               <Image
                 src="https://www.apple.com/v/airpods-pro/r/images/overview/welcome/hero__b0eal3mn03ua_small_2x.jpg"
@@ -110,12 +116,6 @@ export default function Home() {
                 data-ai-hint={airpodsPro3.hint}
               />
             </div>
-            <CardFooter className="p-6 flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0 justify-center z-10">
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-5">Learn more</Button>
-              <Link href="#" className="text-blue-500 hover:underline flex items-center text-base">
-                Buy <ChevronRight className="w-4 h-4 ml-1" />
-              </Link>
-            </CardFooter>
           </Card>
           
           <section className="w-full h-[500px] md:h-[600px] relative text-black text-center flex flex-col items-center justify-start pt-12 md:pt-16 bg-white rounded-3xl">
