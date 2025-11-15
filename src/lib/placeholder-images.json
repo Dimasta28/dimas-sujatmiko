@@ -1,50 +1,56 @@
 {
-  "iphone15pro": {
-    "seed": "iphone15pro",
+  "gift": {
+    "seed": "gift",
+    "width": 200,
+    "height": 200,
+    "hint": "apple logo gift"
+  },
+  "iphone17pro": {
+    "seed": "iphone17pro",
     "width": 1800,
     "height": 700,
-    "hint": "smartphone titanium"
+    "hint": "smartphone gold"
   },
-  "iphone15": {
-    "seed": "iphone15",
+  "iphoneAir": {
+    "seed": "iphoneAir",
     "width": 1200,
     "height": 600,
-    "hint": "smartphone colorful"
+    "hint": "smartphone slim white"
   },
-  "watch": {
-    "seed": "watch",
-    "width": 1200,
-    "height": 600,
-    "hint": "smartwatch futuristic"
+  "airpodsPro3": {
+    "seed": "airpodsPro3",
+    "width": 800,
+    "height": 500,
+    "hint": "earbuds white"
+  },
+  "ipadAir": {
+    "seed": "ipadAir",
+    "width": 800,
+    "height": 500,
+    "hint": "tablet blue"
+  },
+  "watchSeries11": {
+    "seed": "watchSeries11",
+    "width": 800,
+    "height": 500,
+    "hint": "smartwatch display"
   },
   "ipad": {
     "seed": "ipad",
     "width": 800,
     "height": 500,
-    "hint": "tablet creative"
+    "hint": "tablet colorful"
   },
-  "macbook": {
-    "seed": "macbook",
+  "tradeIn": {
+    "seed": "tradeIn",
     "width": 800,
     "height": 500,
-    "hint": "laptop professional"
+    "hint": "smartphone trade"
   },
-  "airpods": {
-    "seed": "airpods",
+  "appleCard": {
+    "seed": "appleCard",
     "width": 800,
     "height": 500,
-    "hint": "earbuds white"
-  },
-  "homepod": {
-    "seed": "homepod",
-    "width": 800,
-    "height": 500,
-    "hint": "smart speaker"
-  },
-  "iphone17pro": {
-    "seed": "iphone17pro",
-    "width": 1800,
-    "height": 1200,
-    "hint": "futuristic smartphone"
+    "hint": "credit card"
   }
 }
