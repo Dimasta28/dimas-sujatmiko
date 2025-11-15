@@ -40,5 +40,11 @@
     "width": 800,
     "height": 500,
     "hint": "smart speaker"
+  },
+  "iphone17pro": {
+    "seed": "iphone17pro",
+    "width": 1800,
+    "height": 1200,
+    "hint": "futuristic smartphone"
   }
 }
