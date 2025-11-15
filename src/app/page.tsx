@@ -96,26 +96,26 @@ export default function Home() {
 
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-white">
           <Card className="w-full h-[500px] md:h-[600px] text-white text-center flex flex-col items-center justify-start bg-black rounded-3xl border-none relative overflow-hidden">
-            <Image
-              src="https://www.apple.com/v/airpods-pro/r/images/overview/welcome/hero__b0eal3mn03ua_small_2x.jpg"
-              alt="AirPods Pro 3"
-              fill
-              objectFit="cover"
-              className="z-0"
-              data-ai-hint={airpodsPro3.hint}
-            />
-            <div className="relative z-10 flex flex-col h-full justify-between w-full">
-              <CardHeader className="p-6 pt-12 md:pt-16">
-                <CardTitle className="text-3xl md:text-4xl font-semibold">AirPods Pro 3</CardTitle>
-                <CardDescription className="text-lg md:text-xl mt-1 text-gray-300">3x more noise cancellation. And a new spatial audio experience.</CardDescription>
-              </CardHeader>
-              <CardFooter className="p-6 flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0 justify-center">
-                <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-5">Learn more</Button>
-                <Link href="#" className="text-blue-500 hover:underline flex items-center text-base">
-                  Buy <ChevronRight className="w-4 h-4 ml-1" />
-                </Link>
-              </CardFooter>
+            <CardHeader className="p-6 pt-12 md:pt-16 z-10 w-full">
+              <CardTitle className="text-3xl md:text-4xl font-semibold">AirPods Pro 3</CardTitle>
+              <CardDescription className="text-lg md:text-xl mt-1 text-gray-300">3x more noise cancellation. And a new spatial audio experience.</CardDescription>
+            </CardHeader>
+            <div className="relative w-full flex-grow">
+              <Image
+                src="https://www.apple.com/v/airpods-pro/r/images/overview/welcome/hero__b0eal3mn03ua_small_2x.jpg"
+                alt="AirPods Pro 3"
+                fill
+                objectFit="contain"
+                className="z-0"
+                data-ai-hint={airpodsPro3.hint}
+              />
             </div>
+            <CardFooter className="p-6 flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0 justify-center z-10">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-5">Learn more</Button>
+              <Link href="#" className="text-blue-500 hover:underline flex items-center text-base">
+                Buy <ChevronRight className="w-4 h-4 ml-1" />
+              </Link>
+            </CardFooter>
           </Card>
           
           <section className="w-full h-[500px] md:h-[600px] relative text-black text-center flex flex-col items-center justify-start pt-12 md:pt-16 bg-white rounded-3xl">
@@ -249,5 +249,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
