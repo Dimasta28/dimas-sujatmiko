@@ -15,7 +15,7 @@ export default function Iphone17ProPage() {
       <main className="w-full">
         <section className="w-full h-screen relative text-white text-center flex flex-col items-center justify-center bg-black">
           <Image
-            src={`https://picsum.photos/seed/${iphone17pro.seed}/${iphone17pro.width}/${iphone17pro.height}`}
+            src="https://www.apple.com/v/iphone-17-pro/d/images/overview/highlights/highlights_design_endframe__flnga0hibmeu_large_2x.jpg"
             alt="iPhone 17 Pro"
             fill
             objectFit="cover"
