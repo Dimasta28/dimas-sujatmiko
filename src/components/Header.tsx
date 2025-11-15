@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronRight, Menu, Search, ShoppingBag, X } from 'lucide-react';
-import Image from 'next/image';
+import { Menu, Search, ShoppingBag, X } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
@@ -16,7 +15,6 @@ export default function Header() {
     { href: '#', label: 'iPhone' },
     { href: '#', label: 'Watch' },
     { href: '#', label: 'AirPods' },
-    { href: '#', label: 'TV & Home' },
     { href: '#', label: 'Entertainment' },
     { href: '#', label: 'Accessories' },
     { href: '#', label: 'Support' },
