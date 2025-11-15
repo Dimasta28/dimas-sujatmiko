@@ -75,7 +75,7 @@ export default function Home() {
           </div>
           <div className="absolute bottom-0 w-full h-2/3">
             <Image
-              src={`https://picsum.photos/seed/${iphoneAir.seed}/${iphoneAir.width}/${iphoneAir.height}`}
+              src="https://www.apple.com/v/iphone-air/d/images/overview/welcome/hero_endframe__e89wrlp1kjee_xlarge_2x.jpg"
               alt="iPhone Air"
               fill
               objectFit="contain"
