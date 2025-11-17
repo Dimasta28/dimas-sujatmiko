@@ -128,7 +128,7 @@ export default function Home() {
                     A beautiful and modern digital wedding invitation platform.
                   </p>
                   <Button variant="link" className="p-0" asChild>
-                    <Link href="http://www.ningratwedding.id" target="_blank">
+                    <Link href="https://ningratwedding.id/" target="_blank">
                       View Project <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
