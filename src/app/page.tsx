@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -13,14 +14,16 @@ export default function Home() {
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="container mx-auto px-4 py-24 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold mb-4">Your Name</h1>
+          <h1 className="text-5xl md:text-7xl font-bold mb-4">Dimas Sujatmiko</h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-            Your Professional Title | Web Developer, Designer, etc.
+            Web Developer & Digital Creator
           </p>
           <div className="flex justify-center gap-4">
-            <Button size="lg">View My Work</Button>
-            <Button size="lg" variant="outline">
-              Get In Touch
+            <Button size="lg" asChild>
+              <Link href="#projects">View My Work</Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+               <Link href="#contact">Get In Touch</Link>
             </Button>
           </div>
         </section>
@@ -32,9 +35,10 @@ export default function Home() {
             <div className="w-48 h-48 md:w-64 md:h-64 relative rounded-full overflow-hidden flex-shrink-0">
               <Image
                 src="https://picsum.photos/seed/profile/400/400"
-                alt="Your Name"
+                alt="Dimas Sujatmiko"
                 fill
-                objectFit="cover"
+                style={{objectFit: "cover"}}
+                data-ai-hint="profile picture"
               />
             </div>
             <p className="text-lg text-muted-foreground text-center md:text-left">
@@ -57,22 +61,24 @@ export default function Home() {
               <Card>
                 <div className="w-full h-48 relative">
                    <Image
-                    src="https://picsum.photos/seed/project1/600/400"
-                    alt="Project 1"
+                    src="https://picsum.photos/seed/linkstore/600/400"
+                    alt="Linkstore.my.id"
                     fill
-                    objectFit="cover"
+                    style={{objectFit: "cover"}}
+                    data-ai-hint="link aggregation"
                   />
                 </div>
                 <CardHeader>
-                  <CardTitle>Project One</CardTitle>
+                  <CardTitle>Linkstore.my.id</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    A brief description of the project, its purpose, and the
-                    technologies used.
+                    A link-in-bio tool to showcase all your important links in one place. Built with Next.js and Firebase.
                   </p>
-                  <Button variant="link" className="p-0">
-                    View Project <ArrowRight className="w-4 h-4 ml-2" />
+                  <Button variant="link" className="p-0" asChild>
+                    <Link href="https://linkstore.my.id" target="_blank">
+                      View Project <ArrowRight className="w-4 h-4 ml-2" />
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -84,7 +90,7 @@ export default function Home() {
                     src="https://picsum.photos/seed/project2/600/400"
                     alt="Project 2"
                     fill
-                    objectFit="cover"
+                    style={{objectFit: "cover"}}
                   />
                 </div>
                 <CardHeader>
@@ -108,7 +114,7 @@ export default function Home() {
                     src="https://picsum.photos/seed/project3/600/400"
                     alt="Project 3"
                     fill
-                    objectFit="cover"
+                    style={{objectFit: "cover"}}
                   />
                 </div>
                 <CardHeader>
@@ -127,11 +133,19 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+         {/* Contact Section */}
+        <section id="contact" className="container mx-auto px-4 py-16">
+           <h2 className="text-4xl font-bold text-center mb-12">Get In Touch</h2>
+           <p className="text-lg text-muted-foreground text-center max-w-2xl mx-auto">
+             I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out to me.
+           </p>
+        </section>
       </main>
 
       {/* Footer */}
       <footer className="container mx-auto px-4 py-6 text-center text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} Your Name. All Rights Reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Dimas Sujatmiko. All Rights Reserved.</p>
       </footer>
     </div>
   );
