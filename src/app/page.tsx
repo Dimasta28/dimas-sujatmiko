@@ -61,7 +61,7 @@ export default function Home() {
               <Card>
                 <div className="w-full h-48 relative">
                    <Image
-                    src="https://picsum.photos/seed/linkstore/600/400"
+                    src="/linkstore.png"
                     alt="Linkstore.my.id"
                     fill
                     style={{objectFit: "cover"}}
