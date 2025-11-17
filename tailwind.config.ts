@@ -97,6 +97,18 @@ const config = {
             opacity: "1",
             filter: "blur(0px) contrast(1)",
           },
+        },
+        "blur-zoom-in": {
+          "0%": {
+            opacity: "0",
+            filter: "blur(8px)",
+            transform: "scale(0.95)",
+          },
+          "100%": {
+            opacity: "1",
+            filter: "blur(0px)",
+            transform: "scale(1)",
+          },
         }
       },
       animation: {
@@ -106,6 +118,7 @@ const config = {
         "fade-in-up": 'fade-in-up 0.5s ease-out forwards',
         "typing-h1": "typing-h1 2s steps(15, end), blink-caret .75s step-end infinite",
         "grainy-fade-in": "grainy-fade-in 1s ease-out forwards",
+        "blur-zoom-in": "blur-zoom-in 1.5s ease-out forwards",
       },
     },
   },
