@@ -61,7 +61,7 @@ export default function Home() {
               <Card>
                 <div className="w-full h-48 relative">
                    <Image
-                    src="/linkstore.png"
+                    src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Flinkstore-57c91b11-0ced-4352-b8f6-57a41b905f5b.png?alt=media&token=d50a56a6-4427-4b44-bf79-9ea0cfb4d504"
                     alt="Linkstore.my.id"
                     fill
                     style={{objectFit: "cover"}}
