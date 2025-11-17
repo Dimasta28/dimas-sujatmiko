@@ -113,22 +113,24 @@ export default function Home() {
               <Card>
                 <div className="w-full h-48 relative">
                    <Image
-                    src="https://picsum.photos/seed/project3/600/400"
-                    alt="Project 3"
+                    src="https://picsum.photos/seed/ningrat/600/400"
+                    alt="Ningrat Wedding"
                     fill
                     style={{objectFit: "cover"}}
+                    data-ai-hint="wedding invitation"
                   />
                 </div>
                 <CardHeader>
-                  <CardTitle>Project Three</CardTitle>
+                  <CardTitle>Ningrat Wedding</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    A brief description of the project, its purpose, and the
-                    technologies used.
+                    A beautiful and modern digital wedding invitation platform.
                   </p>
-                  <Button variant="link" className="p-0">
-                    View Project <ArrowRight className="w-4 h-4 ml-2" />
+                  <Button variant="link" className="p-0" asChild>
+                    <Link href="http://www.ningratwedding.id" target="_blank">
+                      View Project <ArrowRight className="w-4 h-4 ml-2" />
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>
