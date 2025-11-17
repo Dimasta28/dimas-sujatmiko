@@ -87,22 +87,24 @@ export default function Home() {
               <Card>
                 <div className="w-full h-48 relative">
                    <Image
-                    src="https://picsum.photos/seed/project2/600/400"
-                    alt="Project 2"
+                    src="https://picsum.photos/seed/kemasid/600/400"
+                    alt="Kemasid"
                     fill
                     style={{objectFit: "cover"}}
+                    data-ai-hint="packaging platform"
                   />
                 </div>
                 <CardHeader>
-                  <CardTitle>Project Two</CardTitle>
+                  <CardTitle>Kemasid</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    A brief description of the project, its purpose, and the
-                    technologies used.
+                    A platform for digitizing packaging for SMEs, built with modern web technologies.
                   </p>
-                  <Button variant="link" className="p-0">
-                    View Project <ArrowRight className="w-4 h-4 ml-2" />
+                  <Button variant="link" className="p-0" asChild>
+                    <Link href="https://kemasid.vercel.app/" target="_blank">
+                      View Project <ArrowRight className="w-4 h-4 ml-2" />
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>
