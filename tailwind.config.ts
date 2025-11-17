@@ -87,6 +87,16 @@ const config = {
         "blink-caret": {
           "from, to": { borderColor: "transparent" },
           "50%": { borderColor: "hsl(var(--primary))" },
+        },
+        "grainy-fade-in": {
+          "0%": {
+            opacity: "0",
+            filter: "blur(4px) contrast(2)",
+          },
+          "100%": {
+            opacity: "1",
+            filter: "blur(0px) contrast(1)",
+          },
         }
       },
       animation: {
@@ -95,6 +105,7 @@ const config = {
         "fade-in-down": 'fade-in-down 0.5s ease-out',
         "fade-in-up": 'fade-in-up 0.5s ease-out',
         "typing-h1": "typing-h1 2s steps(15, end), blink-caret .75s step-end infinite",
+        "grainy-fade-in": "grainy-fade-in 1s ease-out forwards",
       },
     },
   },

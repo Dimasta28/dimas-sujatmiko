@@ -23,7 +23,7 @@ export default function Home() {
               Dimas Sujatmiko
             </span>
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 animate-fade-in-down [animation-delay:200ms]">
+          <p className="text-xl md:text-2xl text-muted-foreground mb-8 animate-grainy-fade-in [animation-delay:2s]">
             Web Developer & Digital Creator
           </p>
           <div className="flex justify-center gap-4 animate-fade-in-up [animation-delay:400ms]">
