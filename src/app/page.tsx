@@ -134,6 +134,32 @@ export default function Home() {
                   </Button>
                 </CardContent>
               </Card>
+
+              {/* Project Card 4 */}
+              <Card>
+                <div className="w-full h-48 relative">
+                   <Image
+                    src="https://picsum.photos/seed/visualkitha/600/400"
+                    alt="Visualkitha"
+                    fill
+                    style={{objectFit: "cover"}}
+                    data-ai-hint="creative agency"
+                  />
+                </div>
+                <CardHeader>
+                  <CardTitle>Visualkitha</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    A creative digital agency service for branding and web development.
+                  </p>
+                  <Button variant="link" className="p-0" asChild>
+                    <Link href="https://www.visualkitha.id/" target="_blank">
+                      View Project <ArrowRight className="w-4 h-4 ml-2" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </section>
