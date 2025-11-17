@@ -73,7 +73,7 @@ export default function Home() {
         <section className="w-full h-[600px] md:h-[700px] relative text-black text-center flex flex-col items-center justify-start pt-16 md:pt-20 bg-white">
           <div className="relative z-10 p-4">
             <h2 className="text-4xl md:text-6xl font-semibold">iPhone Air</h2>
-            <p className="text-xl md:text-2xl mt-2">The thinnest iPhone ever. With the power of pro instincts.</p>
+            <p className="text-xl md:text-2xl mt-2 max-w-md mx-auto">The thinnest iPhone ever. With the power of pro instincts.</p>
             <div className="mt-4 flex space-x-6 justify-center items-center">
               <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6">Learn more</Button>
               <Link href="#" className="text-blue-500 hover:underline flex items-center text-lg">
@@ -111,7 +111,8 @@ export default function Home() {
                 src="https://www.apple.com/v/airpods-pro/r/images/overview/welcome/hero__b0eal3mn03ua_small_2x.jpg"
                 alt="AirPods Pro 3"
                 fill
-                objectFit="cover"
+                objectFit="contain"
+                objectPosition="bottom"
                 className="z-0"
                 data-ai-hint={airpodsPro3.hint}
               />
