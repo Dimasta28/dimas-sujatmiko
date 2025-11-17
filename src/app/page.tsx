@@ -151,7 +151,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    Visual Kitha adalah penyedia layanan sewa videotron profesional yang hadir untuk ngangkat level visual acara kamu jadi lebih epic, eye-catching, dan impactful.
+                    Visual Kitha is a professional videotron rental service provider that elevates your event's visuals to be more epic, eye-catching, and impactful.
                   </p>
                   <Button variant="link" className="p-0" asChild>
                     <Link href="https://www.visualkitha.id/" target="_blank">
