@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
@@ -9,52 +9,46 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   
   const navLinks = [
-    { href: '#', label: 'Store' },
-    { href: '#', label: 'Mac' },
-    { href: '#', label: 'iPad' },
-    { href: '#', label: 'iPhone' },
-    { href: '#', label: 'Watch' },
-    { href: '#', label: 'AirPods' },
-    { href: '#', label: 'Entertainment' },
-    { href: '#', label: 'Accessories' },
-    { href: '#', label: 'Support' },
+    { href: '#about', label: 'About' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#contact', label: 'Contact' },
   ];
 
   return (
-    <header className="w-full bg-black/80 backdrop-blur-sm sticky top-0 z-50">
+    <header className="w-full bg-background/80 backdrop-blur-sm sticky top-0 z-50 border-b border-border">
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-12 text-sm">
-          <div className="flex-1 flex items-center justify-start">
-            <Link href="/" className="text-white">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-apple w-4 h-4 fill-current" viewBox="0 0 16 16">
-                <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/>
-              </svg>
+        <div className="flex items-center justify-between h-16">
+          <div className="flex-shrink-0">
+            <Link href="/" className="text-xl font-bold">
+              Your Name
             </Link>
           </div>
 
-          <div className="hidden lg:flex flex-1 items-center justify-center space-x-8">
+          <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <Link key={link.label} href={link.href} className="text-gray-300 hover:text-white">{link.label}</Link>
+              <Link key={link.label} href={link.href} className="text-muted-foreground hover:text-foreground transition-colors">
+                {link.label}
+              </Link>
             ))}
           </div>
 
-          <div className="flex-1 flex items-center justify-end space-x-4 lg:space-x-6">
-            <Link href="#" className="text-gray-300 hover:text-white"><Search className="w-4 h-4" /></Link>
-            <Link href="#" className="text-gray-300 hover:text-white"><ShoppingBag className="w-4 h-4" /></Link>
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-gray-300 hover:text-white lg:hidden">
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          <div className="md:hidden">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-muted-foreground hover:text-foreground">
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
       </nav>
       
+      {/* Mobile Menu */}
       <div className={cn(
-        "absolute top-full left-0 w-full bg-black transition-all duration-500 ease-in-out lg:hidden",
-        isMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
+        "absolute top-full left-0 w-full bg-background border-b border-border md:hidden",
+        "transition-all duration-300 ease-in-out",
+        isMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0 pointer-events-none"
       )}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col space-y-4">
            {navLinks.map((link) => (
-            <Link key={link.label} href={link.href} className="text-gray-300 hover:text-white text-lg" onClick={() => setIsMenuOpen(false)}>
+            <Link key={link.label} href={link.href} className="text-lg text-muted-foreground hover:text-foreground" onClick={() => setIsMenuOpen(false)}>
               {link.label}
             </Link>
           ))}
