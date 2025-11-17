@@ -113,7 +113,7 @@ export default function Home() {
               <Card>
                 <div className="w-full h-48 relative">
                    <Image
-                    src="https://picsum.photos/seed/ningrat/600/400"
+                    src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2FNingratwedding-0e82f9f3-b656-4a6d-ba55-761b490527e4.png?alt=media&token=e87247cc-9839-4af7-a5b8-994c70a127d2"
                     alt="Ningrat Wedding"
                     fill
                     style={{objectFit: "cover"}}
