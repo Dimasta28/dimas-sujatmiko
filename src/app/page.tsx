@@ -34,7 +34,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center gap-12">
             <div className="w-48 h-48 md:w-64 md:h-64 relative rounded-full overflow-hidden flex-shrink-0">
               <Image
-                src="https://picsum.photos/seed/profile/400/400"
+                src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Ffoto%20profil%20dimas%20sujatmiko-d7666e2e-5e17-4e70-9814-2dd0576fb1fd.jpg?alt=media&token=019f95df-5397-4335-bdbc-b3a3620ff6c0"
                 alt="Dimas Sujatmiko"
                 fill
                 style={{objectFit: "cover"}}
