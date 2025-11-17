@@ -18,11 +18,11 @@ export default function Home() {
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="container mx-auto px-4 py-24 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold mb-4">Dimas Sujatmiko</h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8">
+          <h1 className="text-5xl md:text-7xl font-bold mb-4 animate-fade-in-down">Dimas Sujatmiko</h1>
+          <p className="text-xl md:text-2xl text-muted-foreground mb-8 animate-fade-in-down [animation-delay:200ms]">
             Web Developer & Digital Creator
           </p>
-          <div className="flex justify-center gap-4">
+          <div className="flex justify-center gap-4 animate-fade-in-up [animation-delay:400ms]">
             <Button size="lg" asChild>
               <Link href="#projects">View My Work</Link>
             </Button>
@@ -92,7 +92,7 @@ export default function Home() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {/* Project Card 1 */}
-              <Card>
+              <Card className="transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 <div className="w-full h-48 relative">
                    <Image
                     src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Flinkstore-57c91b11-0ced-4352-b8f6-57a41b905f5b.png?alt=media&token=d50a56a6-4427-4b44-bf79-9ea0cfb4d504"
@@ -118,7 +118,7 @@ export default function Home() {
               </Card>
 
               {/* Project Card 2 */}
-              <Card>
+              <Card className="transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 <div className="w-full h-48 relative">
                    <Image
                     src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Fkemasid-89442a9e-8fe9-4683-a496-c9c185a1ca0b.png?alt=media&token=5cb99c1a-d77f-4503-b8c1-d4c6d1651746"
@@ -144,7 +144,7 @@ export default function Home() {
               </Card>
 
               {/* Project Card 3 */}
-              <Card>
+              <Card className="transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 <div className="w-full h-48 relative">
                    <Image
                     src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2FNingratwedding-0e82f9f3-b656-4a6d-ba55-761b490527e4.png?alt=media&token=e87247cc-9839-4af7-a5b8-994c70a127d2"
@@ -170,7 +170,7 @@ export default function Home() {
               </Card>
 
               {/* Project Card 4 */}
-              <Card>
+              <Card className="transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 <div className="w-full h-48 relative">
                    <Image
                     src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Fvisualkitha-105e6abb-bd45-47e9-8700-c2e148dc1d63.png?alt=media&token=be8b38d7-2c4d-49ee-9c24-b4112fd5fc5d"
