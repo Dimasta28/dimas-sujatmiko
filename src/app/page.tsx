@@ -18,7 +18,11 @@ export default function Home() {
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="container mx-auto px-4 py-24 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold mb-4 animate-fade-in-down">Dimas Sujatmiko</h1>
+          <h1 className="text-5xl md:text-7xl font-bold mb-4 inline-block">
+            <span className="inline-block overflow-hidden whitespace-nowrap border-r-4 border-r-primary pr-2 animate-typing-h1">
+              Dimas Sujatmiko
+            </span>
+          </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 animate-fade-in-down [animation-delay:200ms]">
             Web Developer & Digital Creator
           </p>

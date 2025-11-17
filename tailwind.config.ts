@@ -80,12 +80,21 @@ const config = {
           '0%': { opacity: '0', transform: 'translateY(10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        "typing-h1": {
+          from: { width: "0" },
+          to: { width: "15ch" }
+        },
+        "blink-caret": {
+          "from, to": { borderColor: "transparent" },
+          "50%": { borderColor: "hsl(var(--primary))" },
+        }
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in-down": 'fade-in-down 0.5s ease-out',
         "fade-in-up": 'fade-in-up 0.5s ease-out',
+        "typing-h1": "typing-h1 2s steps(15, end), blink-caret .75s step-end infinite",
       },
     },
   },
