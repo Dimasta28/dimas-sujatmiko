@@ -87,7 +87,7 @@ export default function Home() {
               <Card>
                 <div className="w-full h-48 relative">
                    <Image
-                    src="https://picsum.photos/seed/kemasid/600/400"
+                    src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Fkemasid-89442a9e-8fe9-4683-a496-c9c185a1ca0b.png?alt=media&token=5cb99c1a-d77f-4503-b8c1-d4c6d1651746"
                     alt="Kemasid"
                     fill
                     style={{objectFit: "cover"}}
