@@ -151,7 +151,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    A creative digital agency service for branding and web development.
+                    Visual Kitha adalah penyedia layanan sewa videotron profesional yang hadir untuk ngangkat level visual acara kamu jadi lebih epic, eye-catching, dan impactful.
                   </p>
                   <Button variant="link" className="p-0" asChild>
                     <Link href="https://www.visualkitha.id/" target="_blank">
