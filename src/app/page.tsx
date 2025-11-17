@@ -79,7 +79,7 @@ export default function Home() {
                 data-ai-hint="profile picture"
               />
             </div>
-            <p className="text-lg text-muted-foreground text-center md:text-left">
+            <p className="text-lg text-muted-foreground text-center md:text-left animate-grainy-fade-in [animation-delay:3s]">
               Welcome to my portfolio! I am a passionate and creative individual
               with experience in building modern web applications. I specialize in
               React, Next.js, and creating beautiful user interfaces. I also love photography. Feel free
