@@ -44,7 +44,7 @@ export default function Home() {
             <p className="text-lg text-muted-foreground text-center md:text-left">
               Welcome to my portfolio! I am a passionate and creative individual
               with experience in building modern web applications. I specialize in
-              React, Next.js, and creating beautiful user interfaces. Feel free
+              React, Next.js, and creating beautiful user interfaces. I also love photography. Feel free
               to explore my projects and get in touch.
             </p>
           </div>
