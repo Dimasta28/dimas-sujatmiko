@@ -103,7 +103,7 @@ const config = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in-down": 'fade-in-down 0.5s ease-out',
-        "fade-in-up": 'fade-in-up 0.5s ease-out',
+        "fade-in-up": 'fade-in-up 0.5s ease-out forwards',
         "typing-h1": "typing-h1 2s steps(15, end), blink-caret .75s step-end infinite",
         "grainy-fade-in": "grainy-fade-in 1s ease-out forwards",
       },

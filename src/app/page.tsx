@@ -26,7 +26,7 @@ export default function Home() {
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 animate-grainy-fade-in [animation-delay:2s]">
             Web Developer & Digital Creator
           </p>
-          <div className="flex justify-center gap-4 animate-fade-in-up [animation-delay:400ms]">
+          <div className="flex justify-center gap-4 animate-fade-in-up [animation-delay:2.5s]">
             <Button size="lg" asChild>
               <Link href="#projects">View My Work</Link>
             </Button>
@@ -203,11 +203,16 @@ export default function Home() {
         </section>
 
          {/* Contact Section */}
-        <section id="contact" className="container mx-auto px-4 py-16">
-           <h2 className="text-4xl font-bold text-center mb-12">Get In Touch</h2>
-           <p className="text-lg text-muted-foreground text-center max-w-2xl mx-auto">
+        <section id="contact" className="container mx-auto px-4 py-16 text-center">
+           <h2 className="text-4xl font-bold text-center mb-8">Get In Touch</h2>
+           <p className="text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-8">
              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out to me.
            </p>
+            <Button size="lg" asChild>
+               <Link href={whatsappUrl} target="_blank">
+                Contact Me
+              </Link>
+            </Button>
         </section>
       </main>
 
