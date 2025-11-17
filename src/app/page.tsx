@@ -139,7 +139,7 @@ export default function Home() {
               <Card>
                 <div className="w-full h-48 relative">
                    <Image
-                    src="https://picsum.photos/seed/visualkitha/600/400"
+                    src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Fvisualkitha-105e6abb-bd45-47e9-8700-c2e148dc1d63.png?alt=media&token=be8b38d7-2c4d-49ee-9c24-b4112fd5fc5d"
                     alt="Visualkitha"
                     fill
                     style={{objectFit: "cover"}}
