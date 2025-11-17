@@ -3,11 +3,15 @@
 import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageSquare } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Home() {
+  const whatsappNumber = '6282340211624';
+  const whatsappMessage = encodeURIComponent("Halo Dimas, saya melihat portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.");
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
@@ -23,7 +27,10 @@ export default function Home() {
               <Link href="#projects">View My Work</Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
-               <Link href="#contact">Get In Touch</Link>
+               <Link href={whatsappUrl} target="_blank">
+                <MessageSquare className="w-5 h-5 mr-2" />
+                Get In Touch
+              </Link>
             </Button>
           </div>
         </section>
