@@ -1,6 +1,5 @@
-# Firebase Studio
+# Dimas Sujatmiko's Portfolio
 
-This is a NextJS starter in Firebase Studio.
+This is the source code for my personal portfolio website, built with Next.js.
 
-To get started, take a look at src/app/page.tsx.
-# Woku
+To get started, take a look at `src/app/page.tsx`.
