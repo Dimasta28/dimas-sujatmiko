@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
-const inter = Inter({ 
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 });
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-   twitter: {
+  twitter: {
     card: 'summary_large_image',
     title: 'Dimas Sujatmiko - Web Developer & Digital Creator',
     description: 'Explore the portfolio of a passionate web developer and digital creator.',
@@ -54,7 +55,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={cn("min-h-screen bg-background font-sans antialiased", inter.variable)}>
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

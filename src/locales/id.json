@@ -1,0 +1,60 @@
+{
+    "hero": {
+        "subtitle": "Web \u0026 Mobile App Developer | Membangun Solusi Digital Premium",
+        "cta_work": "Lihat Karya Saya",
+        "cta_contact": "Hubungi Saya"
+    },
+    "about": {
+        "title": "Tentang Saya",
+        "bio": "Selamat datang! Saya Dimas Sujatmiko, seorang Web \u0026 Mobile App Developer yang berdedikasi untuk menghadirkan solusi digital inovatif dengan presisi visual yang tinggi. Menggabungkan keahlian mendalam dalam ekosistem React, Next.js, dan React Native, saya fokus pada penciptaan antarmuka pengguna yang elegan, responsif, dan fungsional. Dengan latar belakang kecintaan terhadap fotografi, saya membawa perspektif estetika yang tajam ke dalam setiap baris kode yang saya tulis."
+    },
+    "web_projects": {
+        "title": "Proyek Unggulan",
+        "view_live": "Lihat Situs Langsung",
+        "projects": {
+            "linkstore": {
+                "description": "Solusi cerdas untuk mengelola dan membagikan seluruh tautan penting Anda dalam satu halaman profil yang dipersonalisasi. Dibangun dengan fokus pada kecepatan dan kemudahan akses melalui Next.js dan Firebase."
+            },
+            "kemasid": {
+                "description": "Etalase digital global untuk pemimpin industri pengemasan kosmetik (Kemas PKG). Menampilkan keunggulan dalam manufaktur inovatif, keberlanjutan, dan standar kualitas internasional."
+            },
+            "ningratwedding": {
+                "description": "Platform undangan pernikahan digital modern yang menghadirkan desain eksklusif dan pengalaman pengguna yang mempesona bagi tamu undangan Anda di hari yang tak terlupakan."
+            },
+            "visualkitha": {
+                "description": "Penyedia layanan penyewaan videotron profesional yang mentransformasikan visual acara Anda menjadi lebih epik, ikonik, dan berdampak melalui kualitas layar yang memukau."
+            },
+            "pobsikubar": {
+                "description": "Portal resmi Federasi Olahraga Biliar Seluruh Indonesia di wilayah Kutai Barat, memudahkan pengelolaan turnamen dan manajemen data atlet secara terpusat."
+            },
+            "qiuqiukubar": {
+                "description": "Destinasi gaya hidup eksklusif di Kutai Barat, menghadirkan portal premium untuk bar, lounge, dan sistem keanggotaan (membership) dengan navigasi yang halus dan elegan."
+            }
+        }
+    },
+    "mobile_apps": {
+        "title": "Koleksi Aplikasi Mobile",
+        "apps": {
+            "qiuqiu": {
+                "description": "Aplikasi gaya hidup untuk akses eksklusif bar dan lounge."
+            },
+            "ticket": {
+                "description": "Sistem manajemen tiket efisien untuk berbagai jenis layanan."
+            },
+            "event": {
+                "description": "Platform terpadu untuk pencarian dan pemesanan tiket acara."
+            },
+            "booking": {
+                "description": "Solusi reservasi instan dengan antarmuka yang intuitif."
+            }
+        }
+    },
+    "contact": {
+        "title": "Hubungi Saya",
+        "description": "Saya selalu terbuka untuk mendiskusikan proyek baru, ide kreatif, atau kesempatan untuk menjadi bagian dari visi Anda. Jangan ragu untuk menghubungi saya.",
+        "button": "Hubungi Saya"
+    },
+    "footer": {
+        "rights": "Semua Hak Dilindungi."
+    }
+}

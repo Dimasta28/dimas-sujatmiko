@@ -1,0 +1,60 @@
+{
+    "hero": {
+        "subtitle": "Web \u0026 Mobile App Developer | Building Premium Digital Solutions",
+        "cta_work": "View My Work",
+        "cta_contact": "Get In Touch"
+    },
+    "about": {
+        "title": "About Me",
+        "bio": "Welcome! I am Dimas Sujatmiko, a dedicated Web \u0026 Mobile App Developer committed to delivering innovative digital solutions with high visual precision. Combining deep expertise in the React, Next.js, and React Native ecosystems, I focus on creating elegant, responsive, and functional user interfaces. With a background in photography, I bring a sharp aesthetic perspective to every line of code I write."
+    },
+    "web_projects": {
+        "title": "Featured Projects",
+        "view_live": "View Live Site",
+        "projects": {
+            "linkstore": {
+                "description": "A smart solution to manage and share all your important links in one personalized profile page. Built with a focus on speed and ease of access using Next.js and Firebase."
+            },
+            "kemasid": {
+                "description": "A global digital showcase for cosmetic packaging industry leader (Kemas PKG). Showcasing excellence in innovative manufacturing, sustainability, and international quality standards."
+            },
+            "ningratwedding": {
+                "description": "A modern digital wedding invitation platform featuring exclusive designs and an enchanting user experience for your wedding guests on your unforgettable day."
+            },
+            "visualkitha": {
+                "description": "A professional videotron rental service provider that transforms your event visuals to be more epic, iconic, and impactful through stunning screen quality."
+            },
+            "pobsikubar": {
+                "description": "Official portal of the Billiards Sports Federation of Indonesia in the West Kutai region, facilitating centralized tournament management and athlete data management."
+            },
+            "qiuqiukubar": {
+                "description": "An exclusive lifestyle destination in West Kutai, presenting a premium portal for bars, lounges, and membership systems with smooth and elegant navigation."
+            }
+        }
+    },
+    "mobile_apps": {
+        "title": "Mobile App Collection",
+        "apps": {
+            "qiuqiu": {
+                "description": "A lifestyle application for exclusive bar and lounge access."
+            },
+            "ticket": {
+                "description": "An efficient ticket management system for various types of services."
+            },
+            "event": {
+                "description": "An integrated platform for event ticket search and booking."
+            },
+            "booking": {
+                "description": "An instant reservation solution with an intuitive interface."
+            }
+        }
+    },
+    "contact": {
+        "title": "Get In Touch",
+        "description": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out to me.",
+        "button": "Contact Me"
+    },
+    "footer": {
+        "rights": "All Rights Reserved."
+    }
+}
