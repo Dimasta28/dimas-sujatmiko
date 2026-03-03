@@ -12,6 +12,39 @@ export default function Home() {
   const whatsappMessage = encodeURIComponent("Halo Dimas, saya melihat portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.");
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
+  const projects = [
+    {
+      title: "Linkstore.my.id",
+      description: "Solusi cerdas untuk mengelola dan membagikan seluruh tautan penting Anda dalam satu halaman profil yang dipersonalisasi. Dibangun dengan fokus pada kecepatan dan kemudahan akses melalui Next.js dan Firebase.",
+      url: "https://linkstore.my.id"
+    },
+    {
+      title: "Kemasid",
+      description: "Etalase digital global untuk pemimpin industri pengemasan kosmetik (Kemas PKG). Menampilkan keunggulan dalam manufaktur inovatif, keberlanjutan, dan standar kualitas internasional.",
+      url: "https://kemasid.vercel.app/"
+    },
+    {
+      title: "Ningrat Wedding",
+      description: "Platform undangan pernikahan digital modern yang menghadirkan desain eksklusif dan pengalaman pengguna yang mempesona bagi tamu undangan Anda di hari yang tak terlupakan.",
+      url: "https://ningratwedding.id/"
+    },
+    {
+      title: "Visualkitha",
+      description: "Penyedia layanan penyewaan videotron profesional yang mentransformasikan visual acara Anda menjadi lebih epik, ikonik, dan berdampak melalui kualitas layar yang memukau.",
+      url: "https://www.visualkitha.id/"
+    },
+    {
+      title: "POBSI Kutai Barat",
+      description: "Portal resmi Federasi Olahraga Biliar Seluruh Indonesia di wilayah Kutai Barat, memudahkan pengelolaan turnamen dan manajemen data atlet secara terpusat.",
+      url: "https://pobsikubar.vercel.app/home"
+    },
+    {
+      title: "QiuQiu Kubar",
+      description: "Destinasi gaya hidup eksklusif di Kutai Barat, menghadirkan portal premium untuk bar, lounge, dan sistem keanggotaan (membership) dengan navigasi yang halus dan elegan.",
+      url: "https://qiuqiukubar.com/"
+    }
+  ];
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
@@ -24,14 +57,14 @@ export default function Home() {
             </span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 animate-grainy-fade-in [animation-delay:2s]">
-            Web Developer & Digital Creator
+            Web & Mobile App Developer | Membangun Solusi Digital Premium
           </p>
           <div className="flex justify-center gap-4 animate-fade-in-up [animation-delay:2.5s]">
             <Button size="lg" asChild>
               <Link href="#projects">View My Work</Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
-               <Link href={whatsappUrl} target="_blank">
+              <Link href={whatsappUrl} target="_blank">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 48 48"
@@ -75,15 +108,12 @@ export default function Home() {
                 src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Ffoto%20profil%20dimas%20sujatmiko-d7666e2e-5e17-4e70-9814-2dd0576fb1fd.jpg?alt=media&token=019f95df-5397-4335-bdbc-b3a3620ff6c0"
                 alt="Dimas Sujatmiko"
                 fill
-                style={{objectFit: "cover"}}
+                style={{ objectFit: "cover" }}
                 data-ai-hint="profile picture"
               />
             </div>
             <p className="text-lg text-muted-foreground text-center md:text-left animate-blur-zoom-in [animation-delay:3s]">
-              Welcome to my portfolio! I am a passionate and creative individual
-              with experience in building modern web applications. I specialize in
-              React, Next.js, and creating beautiful user interfaces. I also love photography. Feel free
-              to explore my projects and get in touch.
+              Selamat datang! Saya Dimas Sujatmiko, seorang Web & Mobile App Developer yang berdedikasi untuk menghadirkan solusi digital inovatif dengan presisi visual yang tinggi. Menggabungkan keahlian mendalam dalam ekosistem React, Next.js, dan React Native, saya fokus pada penciptaan antarmuka pengguna yang elegan, responsif, dan fungsional. Dengan latar belakang kecintaan terhadap fotografi, saya membawa perspektif estetika yang tajam ke dalam setiap baris kode yang saya tulis.
             </p>
           </div>
         </section>
@@ -94,125 +124,112 @@ export default function Home() {
             <h2 className="text-4xl font-bold text-center mb-12">
               Featured Projects
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* Project Card 1 */}
-              <Card className="transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                <div className="w-full h-48 relative">
-                   <Image
-                    src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Flinkstore-57c91b11-0ced-4352-b8f6-57a41b905f5b.png?alt=media&token=d50a56a6-4427-4b44-bf79-9ea0cfb4d504"
-                    alt="Linkstore.my.id"
-                    fill
-                    style={{objectFit: "cover"}}
-                    data-ai-hint="link aggregation"
-                  />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              {projects.map((project, index) => (
+                <div key={index} className="flex flex-col gap-4">
+                  <div className="relative group">
+                    {/* Browser-like frame */}
+                    <div className="bg-muted-foreground/10 border border-border rounded-t-xl py-2 px-4 flex items-center gap-2">
+                      <div className="flex gap-1.5">
+                        <div className="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
+                        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
+                        <div className="w-2.5 h-2.5 rounded-full bg-green-500/50"></div>
+                      </div>
+                      <div className="flex-grow mx-4 bg-background/50 rounded-md py-1 px-3 text-[10px] text-muted-foreground truncate border border-border/50 text-center">
+                        {project.url}
+                      </div>
+                    </div>
+                    <div className="w-full aspect-video border-x border-b border-border rounded-b-xl overflow-hidden shadow-lg bg-white relative">
+                      <iframe
+                        src={project.url}
+                        className="w-full h-full border-none"
+                        title={project.title}
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                  <div className="px-2">
+                    <h3 className="text-2xl font-bold mb-1">{project.title}</h3>
+                    <p className="text-muted-foreground mb-4">{project.description}</p>
+                    <Button variant="outline" size="sm" asChild>
+                      <Link href={project.url} target="_blank">
+                        View Live Site <ArrowRight className="w-4 h-4 ml-2" />
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
-                <CardHeader>
-                  <CardTitle>Linkstore.my.id</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-4">
-                    A link-in-bio tool to showcase all your important links in one place. Built with Next.js and Firebase.
-                  </p>
-                  <Button variant="link" className="p-0" asChild>
-                    <Link href="https://linkstore.my.id" target="_blank">
-                      View Project <ArrowRight className="w-4 h-4 ml-2" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-
-              {/* Project Card 2 */}
-              <Card className="transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                <div className="w-full h-48 relative">
-                   <Image
-                    src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Fkemasid-89442a9e-8fe9-4683-a496-c9c185a1ca0b.png?alt=media&token=5cb99c1a-d77f-4503-b8c1-d4c6d1651746"
-                    alt="Kemasid"
-                    fill
-                    style={{objectFit: "cover"}}
-                    data-ai-hint="packaging platform"
-                  />
-                </div>
-                <CardHeader>
-                  <CardTitle>Kemasid</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-4">
-                    A platform for digitizing packaging for SMEs, built with modern web technologies.
-                  </p>
-                  <Button variant="link" className="p-0" asChild>
-                    <Link href="https://kemasid.vercel.app/" target="_blank">
-                      View Project <ArrowRight className="w-4 h-4 ml-2" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-
-              {/* Project Card 3 */}
-              <Card className="transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                <div className="w-full h-48 relative">
-                   <Image
-                    src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2FNingratwedding-0e82f9f3-b656-4a6d-ba55-761b490527e4.png?alt=media&token=e87247cc-9839-4af7-a5b8-994c70a127d2"
-                    alt="Ningrat Wedding"
-                    fill
-                    style={{objectFit: "cover"}}
-                    data-ai-hint="wedding invitation"
-                  />
-                </div>
-                <CardHeader>
-                  <CardTitle>Ningrat Wedding</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-4">
-                    A beautiful and modern digital wedding invitation platform.
-                  </p>
-                  <Button variant="link" className="p-0" asChild>
-                    <Link href="https://ningratwedding.id/" target="_blank">
-                      View Project <ArrowRight className="w-4 h-4 ml-2" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-
-              {/* Project Card 4 */}
-              <Card className="transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                <div className="w-full h-48 relative">
-                   <Image
-                    src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2Fvisualkitha-105e6abb-bd45-47e9-8700-c2e148dc1d63.png?alt=media&token=be8b38d7-2c4d-49ee-9c24-b4112fd5fc5d"
-                    alt="Visualkitha"
-                    fill
-                    style={{objectFit: "cover"}}
-                    data-ai-hint="creative agency"
-                  />
-                </div>
-                <CardHeader>
-                  <CardTitle>Visualkitha</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-4">
-                    Visual Kitha is a professional videotron rental service provider that elevates your event's visuals to be more epic, eye-catching, and impactful.
-                  </p>
-                  <Button variant="link" className="p-0" asChild>
-                    <Link href="https://www.visualkitha.id/" target="_blank">
-                      View Project <ArrowRight className="w-4 h-4 ml-2" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
+              ))}
             </div>
           </div>
         </section>
 
-         {/* Contact Section */}
+
+        {/* Mobile Applications Section */}
+        <section id="mobile-apps" className="container mx-auto px-4 py-16">
+          <h2 className="text-4xl font-bold text-center mb-12">Koleksi Aplikasi Mobile</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="flex flex-col items-center gap-4 text-center">
+              <div className="w-full aspect-[9/16] relative rounded-3xl overflow-hidden border-8 border-muted shadow-2xl transition-transform hover:scale-105">
+                <Image
+                  src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2FQiu%20Qiu%20Kubar-81203061-f3b1-4f1b-ba75-019315358043.png?alt=media&token=60713063-2708-466d-9781-ca41fc021966"
+                  alt="QiuQiu Mobile"
+                  fill
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+              <h3 className="text-xl font-semibold">QiuQiu Mobile</h3>
+              <p className="text-sm text-muted-foreground">Aplikasi gaya hidup untuk akses eksklusif bar dan lounge.</p>
+            </div>
+            <div className="flex flex-col items-center gap-4 text-center">
+              <div className="w-full aspect-[9/16] relative rounded-3xl overflow-hidden border-8 border-muted shadow-2xl transition-transform hover:scale-105">
+                <Image
+                  src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2FTiket%20Bus-1740621419736-6701b13b-852a-4389-9b43-2680e922116b.png?alt=media&token=40713063-2708-466d-9781-ca41fc021966"
+                  alt="Ticket App"
+                  fill
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+              <h3 className="text-xl font-semibold">Ticket App</h3>
+              <p className="text-sm text-muted-foreground">Sistem manajemen tiket efisien untuk berbagai jenis layanan.</p>
+            </div>
+            <div className="flex flex-col items-center gap-4 text-center">
+              <div className="w-full aspect-[9/16] relative rounded-3xl overflow-hidden border-8 border-muted shadow-2xl transition-transform hover:scale-105">
+                <Image
+                  src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2FEvent%20Hub-1740621419736-6701b13b-852a-4389-9b43-2680e922116b.png?alt=media&token=40713063-2708-466d-9781-ca41fc021966"
+                  alt="Event Portal"
+                  fill
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+              <h3 className="text-xl font-semibold">Event Portal</h3>
+              <p className="text-sm text-muted-foreground">Platform terpadu untuk pencarian dan pemesanan tiket acara.</p>
+            </div>
+            <div className="flex flex-col items-center gap-4 text-center">
+              <div className="w-full aspect-[9/16] relative rounded-3xl overflow-hidden border-8 border-muted shadow-2xl transition-transform hover:scale-105">
+                <Image
+                  src="https://firebasestorage.googleapis.com/v0/b/studio-766066183-68f1e.firebasestorage.app/o/Portosaya%2FBooking%20App-1740621419736-6701b13b-852a-4389-9b43-2680e922116b.png?alt=media&token=40713063-2708-466d-9781-ca41fc021966"
+                  alt="Booking System"
+                  fill
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+              <h3 className="text-xl font-semibold">Booking System</h3>
+              <p className="text-sm text-muted-foreground">Solusi reservasi instan dengan antarmuka yang intuitif.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
         <section id="contact" className="container mx-auto px-4 py-16 text-center">
-           <h2 className="text-4xl font-bold text-center mb-8">Get In Touch</h2>
-           <p className="text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-8">
-             I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out to me.
-           </p>
-            <Button size="lg" asChild>
-               <Link href={whatsappUrl} target="_blank">
-                Contact Me
-              </Link>
-            </Button>
+          <h2 className="text-4xl font-bold text-center mb-8">Get In Touch</h2>
+          <p className="text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-8">
+            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out to me.
+          </p>
+          <Button size="lg" asChild>
+            <Link href={whatsappUrl} target="_blank">
+              Contact Me
+            </Link>
+          </Button>
         </section>
       </main>
 
